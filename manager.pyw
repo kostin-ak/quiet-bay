@@ -1,6 +1,6 @@
 import argparse
 import base64
-import baypack
+from studio import baypack
 import ctypes
 import json
 import hashlib
@@ -267,7 +267,7 @@ def make_server(root=ROOT, installed=INSTALLED):
 
     server = ThreadingHTTPServer(('127.0.0.1', 0), Handler)
     server.daemon_threads = True
-    server.panel_url = f'http://127.0.0.1:{server.server_port}/editor.html?token={token}'
+    server.panel_url = f'http://127.0.0.1:{server.server_port}/studio/editor.html?token={token}'
     def watch():
         while not server.finished.wait(1):
             if time.monotonic() - activity[0] >= 180:

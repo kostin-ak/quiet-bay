@@ -1,7 +1,7 @@
 const test = require('node:test'),
   assert = require('node:assert/strict');
 global.window = {};
-require('../wardrobe.js');
+require('../src/actors/wardrobe.js');
 const { resolve } = window.Wardrobe;
 const pick = (climate, kind = 'clear', wind = 3, outfit = {}, variant = 0) =>
   resolve({ climate, kind, wind, gust: wind * 1.5 }, { outfit, variant });

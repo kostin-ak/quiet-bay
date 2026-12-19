@@ -12,7 +12,7 @@ A living mountain lake for Wallpaper Engine on Windows. A painter sets up an eas
 ## Try it
 
 1. Download **QuietBay-0.1.0.zip** from [Releases](https://github.com/kostin-ak/quiet-bay/releases) and extract it into a writable folder. If you use a Git checkout or GitHub's source archive, run `python manager.pyw --pack` first.
-2. Open **studio.html** in a browser for a quick preview. The UI is currently in Russian. The [English guide](docs/guide.en.md) includes the labels to look for.
+2. Open **studio/studio.html** in a browser for a quick preview. The UI is currently in Russian. The [English guide](docs/guide.en.md) includes the labels to look for.
 3. To edit scenarios, run `python manager.pyw` from that folder. Choose a character, place a route on the landscape and select actions at each stop.
 
 ## Install on the desktop
@@ -29,7 +29,7 @@ Omit `-Monitors 0` to apply to every display. To select a different installation
 
 ![A close view of a bird and the bridge reflected in the lake](docs/images/pier.png)
 
-Scroll over the scene in Studio to zoom up to 8×. Drag the background to pan, including while paused. On the desktop, the optional `pythonw desktop_lens.pyw` helper checks double clicks on empty space using Windows accessibility information. It writes a timestamp to the installed wallpaper directory. No network listener is needed. Double click to zoom 3.5× and again to return.
+Scroll over the scene in Studio to zoom up to 8×. Drag the background to pan, including while paused. On the desktop, the optional `pythonw windows/desktop_lens.pyw` helper checks double clicks on empty space using Windows accessibility information. It writes a timestamp to the installed wallpaper directory. No network listener is needed. Double click to zoom 3.5× and again to return.
 
 ## What you can change
 
@@ -44,6 +44,21 @@ Scroll over the scene in Studio to zoom up to 8×. Drag the background to pan, i
 ### Data and privacy
 
 Automatic weather sends the selected coordinates to [Open-Meteo](https://open-meteo.com/) every 15 minutes. The initial default is central Omsk. Choose a manual weather preset to stop updates. Real auroras use the public NOAA forecast. Optional quotes use Coinbase. Weather data is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Studio saves local settings to `settings.local.js`. The wallpaper keeps world history in browser storage. Share a clean release archive to keep your personal profile private.
+
+## Project layout
+
+| Directory | Contents |
+| --- | --- |
+| [src](src/) | Core loop, landscape, weather, actors, persistent world and widgets |
+| [scenarios](scenarios/) | Local stories and cross-display visits |
+| [studio](studio/) | Scenario editor, character designer and settings panels |
+| [characters](characters/) | Character packs and editable SVG sources |
+| [windows](windows/) | Optional desktop hit testing and zoom helper |
+| [tools](tools/) | Manifest generation, scenario discovery and release packaging |
+| [tests](tests/) | Unit tests, browser checks and Windows performance measurements |
+| [docs](docs/) | User guide and sample scenes |
+
+Wallpaper Engine opens `project.json` and `index.html` at the root. Use `manager.pyw` for Studio and `install.ps1` to apply the wallpaper.
 
 ## Development
 

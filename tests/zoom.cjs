@@ -5,7 +5,7 @@ const { pathToFileURL } = require('node:url');
 (async () => {
   const b = await chromium.launch({ channel: 'msedge' });
   try {
-    const p = await b.newPage({ viewport: { width: 960, height: 540 } });
+    const p = await b.newPage({ timezoneId: 'Asia/Omsk', viewport: { width: 960, height: 540 } });
     const errors = [];
     p.on('pageerror', (e) => errors.push(e.message));
     const url = pathToFileURL(path.resolve(__dirname, '../index.html')).href;

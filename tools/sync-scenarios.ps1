@@ -1,10 +1,10 @@
 $ErrorActionPreference = 'Stop'
-$root = Join-Path $PSScriptRoot 'scenarios'
+$root = Join-Path (Split-Path $PSScriptRoot -Parent) 'scenarios'
 $tags = foreach ($file in (Get-ChildItem -LiteralPath $root -File -Filter '*.js' | Sort-Object Name)) {
     $src=[Uri]::EscapeDataString($file.Name)
     '    <script src="scenarios/' + $src + '"></script>'
 }
-$index = Join-Path $PSScriptRoot 'index.html'
+$index = Join-Path (Split-Path $PSScriptRoot -Parent) 'index.html'
 $source = [IO.File]::ReadAllText($index)
 $block = '(?s)<!-- scenarios:start -->.*?<!-- scenarios:end -->'
 if ($source -notmatch $block) {throw 'No scenario placeholders in index.html'}

@@ -19,4 +19,5 @@ Thumbs.db
 # Studio can generate local character bundles. Keep private additions out of git.
 characters.js
 character-downloads.js
-characters/*
+characters/*.baychar
+characters/*.svg

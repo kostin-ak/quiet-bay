@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-require('../calendar.js');
+require('../src/core/calendar.js');
 const { sun, moon, holiday, newYear } = globalThis.Almanac;
 test('Omsk solar position and UTC equivalence', () => {
   const s = sun(new Date('2025-06-21T07:00:00Z'), 55.0084, 73.3686);

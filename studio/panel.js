@@ -198,7 +198,7 @@
         forecast: 'clear', festival: 'none', ...demos[demo], scene: demo, happenings: true };
       for (const [key, value] of Object.entries(presets)) params.set(key, value);
     }
-    const src = `index.html?${params}`;
+    const src = `../index.html?${params}`;
     clearTimeout(previewTimer);
     if (replay || frame.getAttribute('src') !== src) previewTimer = setTimeout(() => { frame.setAttribute('src', src); }, 120);
     get('preview-note').textContent = demo ? `Демонстрация · ${catalog.find(({ id }) => id === demo)?.title || demo}` : 'Текущая обстановка';

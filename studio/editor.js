@@ -2451,7 +2451,7 @@ async function init() {
   );
   await new Promise((resolve) => {
     frame.onload = resolve;
-    frame.src = 'index.html?editor=1&forecast=clear&season=12&hour=14';
+    frame.src = '../index.html?editor=1&forecast=clear&season=12&hour=14';
   });
   win = frame.contentWindow;
   bindSceneNavigation(win.document.documentElement, true);

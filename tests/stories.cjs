@@ -5,7 +5,7 @@ const { chromium } = require('playwright-core'),
 (async () => {
   const browser = await chromium.launch({ channel: 'msedge' });
   try {
-    const page = await browser.newPage({ viewport: { width: 1440, height: 810 } });
+    const page = await browser.newPage({ timezoneId: 'Asia/Omsk', viewport: { width: 1440, height: 810 } });
     const errors = [];
     page.on('pageerror', (e) => errors.push(e.message));
     page.on('console', (m) => {

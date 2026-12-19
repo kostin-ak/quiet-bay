@@ -1,5 +1,5 @@
 'use strict';
-const { Layout, WidgetDefaults, WidgetZones } = require('./schema.js');
+const { Layout, WidgetDefaults, WidgetZones } = require('../src/core/schema.js');
 const fs = require('node:fs');
 const properties = {};
 let order = 0;

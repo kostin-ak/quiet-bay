@@ -6,7 +6,7 @@ const path = require('node:path');
 (async () => {
   const browser = await chromium.launch({ channel: 'msedge', headless: true });
   try {
-    const page = await browser.newPage({ viewport: { width: 2560, height: 1440 } });
+    const page = await browser.newPage({ timezoneId: 'Asia/Omsk', viewport: { width: 2560, height: 1440 } });
     const errors = [];
     page.on('pageerror', (e) => errors.push(e.message));
     await page.addInitScript(() => {
@@ -118,7 +118,7 @@ const path = require('node:path');
     await page.waitForTimeout(250);
     assert.equal(await page.evaluate(() => framesDrawn), before);
     await page.evaluate(() => wallpaperPropertyListener.setPaused(false));
-    await page.goto(pathToFileURL(path.resolve(__dirname, '../studio.html')).href);
+    await page.goto(pathToFileURL(path.resolve(__dirname, '../studio/studio.html')).href);
     await page.getByText('Салют', { exact: true }).click();
     await page.waitForTimeout(400);
     assert.equal(await page.frames()[1].evaluate(() => previewState.fireworks), true);

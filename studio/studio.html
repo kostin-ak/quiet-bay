@@ -84,7 +84,7 @@
       b.onclick = () => {
         document.querySelector('.active')?.classList.remove('active');
         b.classList.add('active');
-        document.querySelector('iframe').src = 'index.html?' + query;
+        document.querySelector('iframe').src = '../index.html?' + query;
       };
       document.querySelector('nav').append(b);
     }

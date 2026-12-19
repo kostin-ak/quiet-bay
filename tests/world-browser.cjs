@@ -10,6 +10,7 @@ const errors = [];
 let context;
 async function start() {
   context = await chromium.launchPersistentContext(profile, {
+    timezoneId: 'Asia/Omsk',
     channel: 'msedge',
     headless: true,
     viewport: { width: 1536, height: 864 },

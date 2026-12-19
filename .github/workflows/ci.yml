@@ -70,5 +70,5 @@ jobs:
           sha256sum -c QuietBay-*.zip.sha256
           gh release create "$GITHUB_REF_NAME" QuietBay-*.zip QuietBay-*.zip.sha256 \
             --repo "$GITHUB_REPOSITORY" --verify-tag --title "Quiet Bay $GITHUB_REF_NAME" \
-            --notes "Download the QuietBay ZIP and extract it. Open studio.html for a preview. See README.md (English) or README.ru.md (Russian) for installation and known limitations." \
+            --notes "Download the QuietBay ZIP and extract it. Open studio/studio.html for a preview. See README.md (English) or README.ru.md (Russian) for installation and known limitations." \
             --generate-notes

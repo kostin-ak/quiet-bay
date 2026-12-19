@@ -17,7 +17,7 @@ if ($Restore) {
         New-Item -ItemType Directory -Path $dest | Out-Null
         New-Item -ItemType File -Path (Join-Path $dest '.quiet-bay') | Out-Null
     }
-    & (Join-Path $PSScriptRoot 'sync-scenarios.ps1')
+    & (Join-Path $PSScriptRoot 'tools/sync-scenarios.ps1')
     $scenarioDir=Join-Path $dest 'scenarios'
     New-Item -ItemType Directory -Path $scenarioDir -Force | Out-Null
     $localSettings=Join-Path $dest 'settings.local.js'
@@ -31,10 +31,19 @@ if ($Restore) {
     }
     python (Join-Path $PSScriptRoot 'manager.pyw') --pack
     if ($LASTEXITCODE -ne 0) {throw 'Character pack failed'}
-    $files = 'rigs.js','characters.js','trips.js','crossing.js','snowman.js','pastimes.js','fauna.js','visitors.js','lightning.js','orchard.js','soil.js','gardening.js','winter-sports.js','trails.js','swim.js','skate.js','ornaments.js','wardrobe.js','LICENSE','NOTICE','director.js','props.js','theme.js','memory.js','display.js','world.js','project.json','preview.jpg','index.html','widgets.css','widgets.js','lens.js','app.js','art.js','shore.js','state.js','calendar.js','weather.js','geomagnetic.js','halloween.js','haunted.js','interaction.js','quotes.js','life.js','fir.js','peaks.js','precip.js','schema.js'
-    $files += @(Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'scenarios') -File -Filter '*.js' | ForEach-Object { 'scenarios\'+$_.Name })
+    $files = 'characters.js','project.json','preview.jpg','index.html','LICENSE','NOTICE'
+    foreach ($folder in 'src','scenarios') {
+        $base = Join-Path $PSScriptRoot $folder
+        $files += @(Get-ChildItem -LiteralPath $base -File -Recurse |
+            Where-Object { $_.Extension -in '.js','.css' } |
+            ForEach-Object { $_.FullName.Substring($PSScriptRoot.Length + 1) })
+    }
     foreach ($file in $files) {
         $source=Join-Path $PSScriptRoot $file
+        $directory = Split-Path (Join-Path $dest $file) -Parent
+        if (!(Test-Path -LiteralPath $directory)) {
+            New-Item -ItemType Directory -Path $directory -Force | Out-Null
+        }
         Copy-Item -LiteralPath $source -Destination (Join-Path $dest $file) -Force
         if ((Get-FileHash -LiteralPath $source).Hash -ne (Get-FileHash -LiteralPath (Join-Path $dest $file)).Hash) {throw "Copy failed: $file"}
     }

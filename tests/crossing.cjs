@@ -4,7 +4,7 @@ const url = require('node:url').pathToFileURL(require('node:path').resolve(__dir
 (async () => {
   const b = await chromium.launch({ channel: 'msedge' });
   try {
-    const context = await b.newContext({ viewport: { width: 800, height: 450 } });
+    const context = await b.newContext({ timezoneId: 'Asia/Omsk', viewport: { width: 800, height: 450 } });
     const errors = [];
     await context.route('https://api.open-meteo.com/**', (r) => r.abort());
     await context.route('**/settings.local.js*', (r) =>

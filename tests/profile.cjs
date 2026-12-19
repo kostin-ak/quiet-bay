@@ -15,7 +15,7 @@ async function run(i) {
     const gpu = (await session.send('SystemInfo.getInfo')).gpu;
     console.log(gpu.devices[0].deviceString, gpu.featureStatus.gpu_compositing);
     const pages = await Promise.all(
-      [2560, 1920].map((width) => b.newPage({ viewport: { width, height: (width * 9) / 16 } })),
+      [2560, 1920].map((width) => b.newPage({ timezoneId: 'Asia/Omsk', viewport: { width, height: (width * 9) / 16 } })),
     );
     const errors = [];
     for (const p of pages) {

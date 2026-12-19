@@ -32,9 +32,9 @@ def build():
         models, _ = json.JSONDecoder().raw_decode(pack.split('(', 1)[1])
         if not models or not all(models.values()):
             raise ValueError('Missing or invalid character')
-        for page in tree.glob('*.html'):
+        for page in tree.rglob('*.html'):
             for src in re.findall(r'<script[^>]+src="([^"]+)"', page.read_text(encoding='utf-8')):
-                if not (tree / src).is_file():
+                if not (page.parent / src).is_file():
                     raise ValueError(f'Missing {src} in {page.name}')
         OUTPUT.mkdir(exist_ok=True)
         archive = OUTPUT / f'QuietBay-{version}.zip'

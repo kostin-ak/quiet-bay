@@ -3,7 +3,7 @@ const { chromium } = require('playwright-core'),
 (async () => {
   const browser = await chromium.launch({ channel: 'msedge' });
   try {
-    const p = await browser.newPage();
+    const p = await browser.newPage({ timezoneId: 'Asia/Omsk' });
     const errors = [];
     p.on('pageerror', (e) => errors.push(e.message));
     await p.goto(

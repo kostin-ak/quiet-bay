@@ -7,7 +7,7 @@ const { chromium } = require('playwright-core'),
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'bay-editor-'));
 const root = path.resolve(__dirname, '..');
 for (const file of fs.readdirSync(root))
-  if (/\.(js|html|css|pyw|py)$/.test(file) || file === 'scenarios' || file === 'characters')
+  if (/\.(js|html|css|pyw|py)$/.test(file) || ['src','studio','scenarios','characters'].includes(file))
     fs.cpSync(path.join(root, file), path.join(tmp, file), { recursive: true });
 fs.writeFileSync(path.join(tmp, 'settings.local.js'), 'window.BaySettings({});');
 const fake = path.join(tmp, 'fake');
@@ -30,8 +30,8 @@ server.stderr.pipe(process.stderr);
       server.stdout.once('data', (v) => resolve(String(v).trim().split(' '))),
     );
     b = await chromium.launch({ channel: 'msedge', headless: true });
-    const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
-    p.setDefaultTimeout(3500);
+    const p = await b.newPage({ timezoneId: 'Asia/Omsk', viewport: { width: 1440, height: 900 } });
+    p.setDefaultTimeout(process.env.CI ? 12000 : 3500);
     const errors = [];
     p.on('pageerror', (e) => {
       errors.push(e.message);

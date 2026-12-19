@@ -1,7 +1,7 @@
 const test = require('node:test'),
   assert = require('node:assert/strict');
 global.window = {};
-require('../snowman.js');
+require('../src/world/snowman.js');
 const { restore, evolve } = window.Snowman;
 const hour = 3600000,
   snow = { climate: -10, night: 0, cloud: 0, kind: 'snow' };

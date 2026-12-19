@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const vm = require('node:vm');
 const fs = require('node:fs');
 const ctx = { window: {}, Path2D: class {} };
-vm.runInNewContext(fs.readFileSync(require.resolve('../fauna.js'), 'utf8'), ctx);
+vm.runInNewContext(fs.readFileSync(require.resolve('../src/actors/fauna.js'), 'utf8'), ctx);
 const { traits, season } = ctx.window.AnimalYear;
 const at = (month, day = 15) => ({ month, date: new Date(2026, month - 1, day) });
 test('winter coat changes gradually and wraps across New Year', () => {

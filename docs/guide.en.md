@@ -10,12 +10,12 @@ Extract the `QuietBay-*.zip` release archive into a writable directory. If you c
 
 | Goal | How to start |
 | --- | --- |
-| Try the landscape in a browser | Open `studio.html`. Choose a season, weather preset or holiday. The clock keeps local time. |
+| Try the landscape in a browser | Open `studio/studio.html`. Choose a season, weather preset or holiday. The clock keeps local time. |
 | Edit and save scenarios | Run `python manager.pyw` in the project root. Use the browser tab the manager opens. |
 | Set the wallpaper | Run the PowerShell installer below with Wallpaper Engine installed. |
-| Inspect the desktop scene up close | After installation, run `pythonw desktop_lens.pyw` on Windows. |
+| Inspect the desktop scene up close | After installation, run `pythonw windows/desktop_lens.pyw` on Windows. |
 
-The manager uses the Python standard library. It serves Studio on the local loopback interface. Opening `editor.html` directly skips this connection, so saving will fail. A prepared web wallpaper can play without Python.
+The manager uses the Python standard library. It serves Studio on the local loopback interface. Opening `studio/editor.html` directly skips this connection, so saving will fail. A prepared web wallpaper can play without Python.
 
 ### Install on Windows
 
@@ -36,7 +36,7 @@ The installer rebuilds the scenario list and character bundle, copies the runtim
 3. Click **Применить** (apply). The manager writes `settings.local.js`. A connected installation normally sees changes within five seconds while running. Show the desktop if Wallpaper Engine has paused it.
 4. To remove overrides for one section, choose **Наследовать** (inherit) and apply again.
 
-Check the save message. If Studio only saved the source copy, verify the installed destination. With a custom Wallpaper Engine folder, check the installation paths in `manager.pyw` and `desktop_lens.pyw`. Both must point at the managed QuietBay directory. Keep `settings.local.js` private when sharing a project. It can contain your location and monitor preferences.
+Check the save message. If Studio only saved the source copy, verify the installed destination. With a custom Wallpaper Engine folder, check the installation paths in `manager.pyw` and `windows/desktop_lens.pyw`. Both must point at the managed QuietBay directory. Keep `settings.local.js` private when sharing a project. It can contain your location and monitor preferences.
 
 ## Set up your desktop
 
@@ -126,7 +126,7 @@ A version 1 `.baychar` file is an unencrypted ZIP of at most 256 KiB. It contain
 | `profile.json` | Kind, motion traits, reactions, habits, palettes and clothing or breeds. |
 | `animations.json` | Gait, poses and clips. Bone keyframes use normalized time, X/Y offsets and rotation in degrees. |
 
-Import from the character gallery or place the package in `characters/` before starting Studio. Use a new ID for an independent variant. For standalone SVG examples with `data-bone` and `data-pivot`, see [character sources](../character-sources/). Rebuild with `python manager.pyw --pack`. The manager generates the JavaScript bundles.
+Import from the character gallery or place the package in `characters/` before starting Studio. Use a new ID for an independent variant. For standalone SVG examples with `data-bone` and `data-pivot`, see [character sources](../characters/sources/). Rebuild with `python manager.pyw --pack`. The manager generates the JavaScript bundles.
 
 ## Extend the simulation
 
@@ -154,9 +154,9 @@ World.register({
 });
 ```
 
-Run `.\sync-scenarios.ps1` before previewing locally. Reinstall to update the desktop copy. Scenario scripts execute as code, so only install trusted files. The canvas uses 1920 × 1080 world coordinates. Time is in seconds. The complete signatures are `start(state, world)` and `draw(context, state, age, dt, world)`. Return `false` to end the scene.
+Run `.\tools/sync-scenarios.ps1` before previewing locally. Reinstall to update the desktop copy. Scenario scripts execute as code, so only install trusted files. The canvas uses 1920 × 1080 world coordinates. Time is in seconds. The complete signatures are `start(state, world)` and `draw(context, state, age, dt, world)`. Return `false` to end the scene.
 
-For a new state rule, start with `state.js`. Static landscape drawing lives in `art.js` and `shore.js`. The animation loop lives in `app.js`. For a text widget, extend `Layout` in `schema.js`, call `show` in `widgets.js`, then run `node build.cjs` to regenerate `project.json` and reinstall.
+For a new state rule, start with `src/core/state.js`. Static landscape drawing lives in `src/landscape/art.js` and `src/landscape/shore.js`. The animation loop lives in `src/core/app.js`. For a text widget, extend `Layout` in `src/core/schema.js`, call `show` in `src/widgets/widgets.js`, then run `node tools/build.cjs` to regenerate `project.json` and reinstall.
 
 ## Keyboard reference
 

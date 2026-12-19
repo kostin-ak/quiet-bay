@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const ctx = vm.createContext({});
 for (const name of ['schema', 'calendar', 'state', 'geomagnetic'])
-  vm.runInContext(fs.readFileSync(require.resolve('../' + name + '.js'), 'utf8'), ctx);
+  vm.runInContext(fs.readFileSync(require.resolve('../src/' + (name === 'geomagnetic' ? 'weather/' : 'core/') + name + '.js'), 'utf8'), ctx);
 const geo = vm.runInContext('Geomagnetic', ctx);
 const bay = vm.runInContext('Bay', ctx);
 const now = Date.parse('2026-12-18T17:00:00Z');

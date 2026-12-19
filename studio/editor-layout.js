@@ -11,7 +11,7 @@
   });
   function save() {
     const data = handles.map((h) => sizes[panel(h)] || 0).join(',');
-    document.cookie = 'bayPanels=' + data + '; Path=/editor.html; SameSite=Strict; Max-Age=31536000';
+    document.cookie = 'bayPanels=' + data + '; Path=/studio/editor.html; SameSite=Strict; Max-Age=31536000';
   }
   function layout() {
     const w = main.clientWidth;
