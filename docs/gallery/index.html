@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0c1721" />
+    <title>Quiet Bay · Gallery</title>
+    <link rel="stylesheet" href="gallery.css" />
+    <script defer src="matrices.js"></script>
+    <script defer src="gallery.js"></script>
+  </head>
+  <body id="top">
+    <header>
+      <a href="https://github.com/kostin-ak/quiet-bay" class="brand">
+        <svg
+          viewBox="0 0 48 36"
+          width="42"
+          height="34"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M2 23 17 4l10 13 7-8 12 14H2Zm10 5h25m-19 5h12M11 12l4 1 3-3 5 3" />
+          <circle cx="27" cy="6" r="3" fill="#ffc991" stroke="none" />
+        </svg>
+        Quiet Bay
+      </a>
+      <a class="repo" href="https://github.com/kostin-ak/quiet-bay">GitHub ↗</a>
+      <nav aria-label="Language">
+        <a href="?lang=en" lang="en" hreflang="en">EN</a>
+        <a href="?lang=ru" lang="ru" hreflang="ru">RU</a>
+      </nav>
+    </header>
+    <main>
+      <h1 id="title">A year at the lake</h1>
+      <p id="intro">
+        Follow a season from dawn to night, or look down a column to watch the landscape change.
+      </p>
+      <nav id="chapters" aria-label="Gallery sections"></nav>
+      <section aria-labelledby="title" id="seasons"></section>
+      <h2 id="events">Weather and celebrations</h2>
+      <section aria-labelledby="events" id="special"></section>
+    </main>
+    <footer>
+      <span>© 2026 Alex Kostin</span
+      ><a id="download" href="https://github.com/kostin-ak/quiet-bay/releases">Download Quiet Bay ↓</a>
+    </footer>
+    <dialog aria-labelledby="caption">
+      <div class="viewer">
+        <div class="toolbar">
+          <h2 id="caption" aria-live="polite"></h2>
+          <span id="counter"></span>
+          <button id="exit">
+            <svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" /></svg>
+          </button>
+        </div>
+        <img id="large" alt="" />
+        <div class="controls">
+          <button id="prev">
+            <svg viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8" /></svg>
+          </button>
+          <span id="hint">Use the arrow keys to browse</span>
+          <button id="next">
+            <svg viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8" /></svg>
+          </button>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>

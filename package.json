@@ -7,8 +7,9 @@
   "scripts": {
     "build": "node tools/build.cjs && python manager.pyw --pack && pwsh -NoProfile -File tools/sync-scenarios.ps1",
     "test": "node --test tests/*.test.cjs",
-    "test:browser": "node tests/trips.cjs && node tests/people.cjs && node tests/zoom.cjs && node tests/crossing.cjs && node tests/lightning.cjs",
+    "test:browser": "node tests/trips.cjs && node tests/people.cjs && node tests/zoom.cjs && node tests/crossing.cjs && node tests/lightning.cjs && node tests/gallery.cjs",
     "test:studio": "node tests/designer.cjs && node tests/editor.cjs",
+    "gallery": "node tools/gallery.cjs",
     "package": "python tools/package.py"
   },
   "devDependencies": {"playwright-core": "1.66.1"}

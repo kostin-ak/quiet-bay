@@ -4,6 +4,19 @@
 
 ![Зимний вечер в бухте](docs/images/bay.jpg)
 
+## [Галерея · 108 кадров](https://kostin-ak.github.io/quiet-bay/?lang=ru)
+
+[Сезоны](https://kostin-ak.github.io/quiet-bay/?lang=ru#seasons) · [Погода](https://kostin-ak.github.io/quiet-bay/?lang=ru#weather) · [Праздники](https://kostin-ak.github.io/quiet-bay/?lang=ru#holidays) · [Истории](https://kostin-ak.github.io/quiet-bay/?lang=ru#stories) · [Животные](https://kostin-ak.github.io/quiet-bay/?lang=ru#wildlife) · [Кот](https://kostin-ak.github.io/quiet-bay/?lang=ru#details)
+
+Нажмите на кадр, чтобы развернуть его. Листайте стрелками или свайпом. Без интернета откройте `docs/gallery/index.html`.
+
+| | Рассвет | День | Сумерки | Ночь |
+|---|---|---|---|---|
+| **Весна** | [![Весна](docs/gallery/images/spring-dawn.jpg)](docs/gallery/images/spring-dawn.jpg) | [![Весна](docs/gallery/images/spring-day.jpg)](docs/gallery/images/spring-day.jpg) | [![Весна](docs/gallery/images/spring-dusk.jpg)](docs/gallery/images/spring-dusk.jpg) | [![Весна](docs/gallery/images/spring-night.jpg)](docs/gallery/images/spring-night.jpg) |
+| **Лето** | [![Лето](docs/gallery/images/summer-dawn.jpg)](docs/gallery/images/summer-dawn.jpg) | [![Лето](docs/gallery/images/summer-day.jpg)](docs/gallery/images/summer-day.jpg) | [![Лето](docs/gallery/images/summer-dusk.jpg)](docs/gallery/images/summer-dusk.jpg) | [![Лето](docs/gallery/images/summer-night.jpg)](docs/gallery/images/summer-night.jpg) |
+| **Осень** | [![Осень](docs/gallery/images/autumn-dawn.jpg)](docs/gallery/images/autumn-dawn.jpg) | [![Осень](docs/gallery/images/autumn-day.jpg)](docs/gallery/images/autumn-day.jpg) | [![Осень](docs/gallery/images/autumn-dusk.jpg)](docs/gallery/images/autumn-dusk.jpg) | [![Осень](docs/gallery/images/autumn-night.jpg)](docs/gallery/images/autumn-night.jpg) |
+| **Зима** | [![Зима](docs/gallery/images/winter-dawn.jpg)](docs/gallery/images/winter-dawn.jpg) | [![Зима](docs/gallery/images/winter-day.jpg)](docs/gallery/images/winter-day.jpg) | [![Зима](docs/gallery/images/winter-dusk.jpg)](docs/gallery/images/winter-dusk.jpg) | [![Зима](docs/gallery/images/winter-night.jpg)](docs/gallery/images/winter-night.jpg) |
+
 ## Быстрый старт
 
 1. Скачайте архив `QuietBay-*.zip` из раздела Releases и распакуйте в отдельную папку. Для запуска из исходников сначала выполните `python manager.pyw --pack`.
@@ -254,7 +267,7 @@ register('rainLights', all(is('kind', 'rain', 'storm'), s => s.night > 0.4), s =
 
 «Сохранить копию» сразу создаёт файл в characters. Свою копию можно обновить. Если файл уже изменён в другом окне, сохраните ещё одну версию. В «Сценариях» нажмите «＋ Персонаж», добавьте модель, настройте путь и нажмите «Применить». Пакет и настройки попадут в установленную копию обоев. Старые постановки сохраняют исходную анимацию по умолчанию. Включение SVG на основной дорожке переводит постановку на маршруты. При специальных действиях жителя с инструментами используется его исходная отрисовка.
 
-Для переноса используйте «Скачать .baychar» в редакторе или «Скачать пакет» в галерее. Импортируйте файл через «＋ Персонаж» или положите его в characters до запуска менеджера. При совпадении идентификаторов пакет не перезаписывается. Для независимой версии поменяйте id или создайте копию в редакторе. Поддерживается также одиночный SVG с data-id, data-name, viewBox и разметкой data-bone, data-pivot. Примеры лежат в character-sources. Рабочая библиотека читается из characters. Изменять сгенерированные characters.js и character-downloads.js вручную не требуется.
+Для переноса используйте «Скачать .baychar» в редакторе или «Скачать пакет» в галерее. Импортируйте файл через «＋ Персонаж» или положите его в characters до запуска менеджера. При совпадении идентификаторов пакет не перезаписывается. Для независимой версии поменяйте id или создайте копию в редакторе. Поддерживается также одиночный SVG с data-id, data-name, viewBox и разметкой data-bone, data-pivot. Примеры лежат в characters/sources. Рабочая библиотека читается из characters. Изменять сгенерированные characters.js и character-downloads.js вручную не требуется.
 
 ### Формат .baychar версии 1
 
@@ -291,3 +304,5 @@ GitHub Actions проверяет изменения в main и запросы �
 ## Лицензия
 
 Автор проекта Alex Kostin ([@kostin-ak](https://github.com/kostin-ak)). Исходный код и оригинальные материалы проекта распространяются по [MPL-2.0](LICENSE). Сведения об авторстве и сторонних данных приведены в [NOTICE](NOTICE).
+
+Команда `npm run gallery` обновляет кадры галереи. Выбор сценариев, камеры и момента съёмки задан в [tools/gallery-scenes.cjs](tools/gallery-scenes.cjs). На GitHub Pages попадает только папка `docs/gallery/`.

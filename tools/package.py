@@ -9,6 +9,8 @@ import sys
 import tempfile
 import zipfile
 
+from check_public import check
+
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / 'dist'
 
@@ -24,9 +26,7 @@ def build():
             raise ValueError('Expected a numeric release version')
         if os.getenv('GITHUB_REF_TYPE') == 'tag' and os.getenv('GITHUB_REF_NAME') != 'v' + version:
             raise ValueError('Tag must match package.json')
-        for path in tree.rglob('*'):
-            if path.is_symlink() or path.name.endswith(('.local.js', '.lnk', '.tmp', '.log', '.mdmp')):
-                raise ValueError(f'Private file or link in index: {path.name}')
+        check(tree)
         subprocess.run([sys.executable, 'manager.pyw', '--pack'], cwd=tree, check=True)
         pack = (tree / 'characters.js').read_text(encoding='utf-8')
         models, _ = json.JSONDecoder().raw_decode(pack.split('(', 1)[1])

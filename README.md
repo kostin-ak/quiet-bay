@@ -1,6 +1,6 @@
 # Quiet Bay
 
-**English** · [Русский](README.ru.md) · [User and creator guide](docs/guide.en.md) · [Downloads](https://github.com/kostin-ak/quiet-bay/releases)
+**English** · [Русский](README.ru.md) · [Gallery](https://kostin-ak.github.io/quiet-bay/) · [User and creator guide](docs/guide.en.md) · [Downloads](https://github.com/kostin-ak/quiet-bay/releases)
 
 [![Build and release](https://github.com/kostin-ak/quiet-bay/actions/workflows/ci.yml/badge.svg)](https://github.com/kostin-ak/quiet-bay/actions/workflows/ci.yml)
 [![License MPL 2.0](https://img.shields.io/badge/license-MPL--2.0-blue)](LICENSE)
@@ -8,6 +8,19 @@
 A living mountain lake for Wallpaper Engine on Windows. A painter sets up an easel by the water and sketches the view you see. Snow covers yesterday's tracks. Neighbours visit across monitors, and the house lights come on as the sky darkens.
 
 ![Quiet Bay on a snowy evening](docs/images/bay.jpg)
+
+## [Gallery · 108 scenes](https://kostin-ak.github.io/quiet-bay/)
+
+[Seasons](https://kostin-ak.github.io/quiet-bay/#seasons) · [Weather](https://kostin-ak.github.io/quiet-bay/#weather) · [Holidays](https://kostin-ak.github.io/quiet-bay/#holidays) · [Stories](https://kostin-ak.github.io/quiet-bay/#stories) · [Wildlife](https://kostin-ak.github.io/quiet-bay/#wildlife) · [The cat](https://kostin-ak.github.io/quiet-bay/#details)
+
+Open a frame for a full-size view. Use the arrow keys or swipe to move between scenes. For offline viewing, open `docs/gallery/index.html`.
+
+| | Dawn | Day | Dusk | Night |
+|---|---|---|---|---|
+| **Spring** | [![Spring](docs/gallery/images/spring-dawn.jpg)](docs/gallery/images/spring-dawn.jpg) | [![Spring](docs/gallery/images/spring-day.jpg)](docs/gallery/images/spring-day.jpg) | [![Spring](docs/gallery/images/spring-dusk.jpg)](docs/gallery/images/spring-dusk.jpg) | [![Spring](docs/gallery/images/spring-night.jpg)](docs/gallery/images/spring-night.jpg) |
+| **Summer** | [![Summer](docs/gallery/images/summer-dawn.jpg)](docs/gallery/images/summer-dawn.jpg) | [![Summer](docs/gallery/images/summer-day.jpg)](docs/gallery/images/summer-day.jpg) | [![Summer](docs/gallery/images/summer-dusk.jpg)](docs/gallery/images/summer-dusk.jpg) | [![Summer](docs/gallery/images/summer-night.jpg)](docs/gallery/images/summer-night.jpg) |
+| **Autumn** | [![Autumn](docs/gallery/images/autumn-dawn.jpg)](docs/gallery/images/autumn-dawn.jpg) | [![Autumn](docs/gallery/images/autumn-day.jpg)](docs/gallery/images/autumn-day.jpg) | [![Autumn](docs/gallery/images/autumn-dusk.jpg)](docs/gallery/images/autumn-dusk.jpg) | [![Autumn](docs/gallery/images/autumn-night.jpg)](docs/gallery/images/autumn-night.jpg) |
+| **Winter** | [![Winter](docs/gallery/images/winter-dawn.jpg)](docs/gallery/images/winter-dawn.jpg) | [![Winter](docs/gallery/images/winter-day.jpg)](docs/gallery/images/winter-day.jpg) | [![Winter](docs/gallery/images/winter-dusk.jpg)](docs/gallery/images/winter-dusk.jpg) | [![Winter](docs/gallery/images/winter-night.jpg)](docs/gallery/images/winter-night.jpg) |
 
 ## Try it
 
@@ -84,3 +97,5 @@ The landscape is composed for 16:9. CI exercises browser rendering and Studio. I
 ## License
 
 Copyright © 2026 [Alex Kostin](https://github.com/kostin-ak). Distributed under the [Mozilla Public License 2.0](LICENSE). See [NOTICE](NOTICE) for attribution and external data providers.
+
+Rebuild the gallery with `npm run gallery`. Scene selection, camera positions and timestamps are in [tools/gallery-scenes.cjs](tools/gallery-scenes.cjs). GitHub Pages publishes only `docs/gallery/`.
