@@ -122,6 +122,12 @@ def pack_characters(root, target=None):
     return revision
 
 
+class StudioServer(ThreadingHTTPServer):
+    # Edge opens parallel connections for editor scripts and the embedded landscape.
+    # The default TCP backlog of five can drop a script during a cold Windows launch.
+    request_queue_size = 64
+
+
 def make_server(root=ROOT, installed=INSTALLED):
     root = Path(root).resolve()
     installed = Path(installed)
@@ -265,7 +271,7 @@ def make_server(root=ROOT, installed=INSTALLED):
             except OSError:
                 return self.reply(500, {'ok': False})
 
-    server = ThreadingHTTPServer(('127.0.0.1', 0), Handler)
+    server = StudioServer(('127.0.0.1', 0), Handler)
     server.daemon_threads = True
     server.panel_url = f'http://127.0.0.1:{server.server_port}/studio/editor.html?token={token}'
     def watch():
