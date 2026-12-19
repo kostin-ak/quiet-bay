@@ -24,7 +24,7 @@ Open a frame for a full-size view. Use the arrow keys or swipe to move between s
 
 ## Try it
 
-1. Download **QuietBay-0.1.0.zip** from [Releases](https://github.com/kostin-ak/quiet-bay/releases) and extract it into a writable folder. If you use a Git checkout or GitHub's source archive, run `python manager.pyw --pack` first.
+1. Download the **QuietBay-*.zip** archive from [Releases](https://github.com/kostin-ak/quiet-bay/releases) and extract it into a writable folder. If you use a Git checkout or GitHub's source archive, run `python manager.pyw --pack` first.
 2. Open **studio/studio.html** in a browser for a quick preview. The UI is currently in Russian. The [English guide](docs/guide.en.md) includes the labels to look for.
 3. To edit scenarios, run `python manager.pyw` from that folder. Choose a character, place a route on the landscape and select actions at each stop.
 

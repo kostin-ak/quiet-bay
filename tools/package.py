@@ -9,7 +9,7 @@ import sys
 import tempfile
 import zipfile
 
-from check_public import check
+from check_public import check, verify
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / 'dist'
@@ -27,7 +27,7 @@ def build():
         if os.getenv('GITHUB_REF_TYPE') == 'tag' and os.getenv('GITHUB_REF_NAME') != 'v' + version:
             raise ValueError('Tag must match package.json')
         check(tree)
-        subprocess.run([sys.executable, 'manager.pyw', '--pack'], cwd=tree, check=True)
+        subprocess.run([sys.executable, '-B', 'manager.pyw', '--pack'], cwd=tree, check=True)
         pack = (tree / 'characters.js').read_text(encoding='utf-8')
         models, _ = json.JSONDecoder().raw_decode(pack.split('(', 1)[1])
         if not models or not all(models.values()):
@@ -47,6 +47,9 @@ def build():
         with zipfile.ZipFile(archive) as out:
             if out.testzip() or out.read('QuietBay/settings.local.js').strip() != b'window.BaySettings({});':
                 raise ValueError('Corrupt package or nonempty local profile')
+            for name in out.namelist():
+                if name != 'QuietBay/settings.local.js':
+                    verify(name, out.read(name))
         checksum = hashlib.sha256(archive.read_bytes()).hexdigest()
         archive.with_suffix('.zip.sha256').write_text(f'{checksum}  {archive.name}\n', encoding='ascii')
         print(f'{archive.name}: {len(models)} characters, SHA-256 {checksum}')
