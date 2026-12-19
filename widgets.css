@@ -1,0 +1,224 @@
+body {
+  --unit: min(1vw, 1.78vh);
+}
+body.inspecting:not(.edit) .widget {
+  visibility: hidden;
+}
+.widget {
+  position: absolute;
+  white-space: nowrap;
+  line-height: 1.25;
+  text-align: center;
+  font-size: var(--unit);
+  color: #fff;
+  letter-spacing: 0.07em;
+  text-shadow:
+    0 0.07em 0.38em #0a1539aa,
+    0 0 1.2em #11245255;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(var(--scale));
+  opacity: var(--opacity);
+  font-variant-numeric: tabular-nums;
+}
+.widget small {
+  font-size: 0.8em;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.86;
+}
+#time {
+  font:
+    200 calc(7.45 * var(--unit))/1.15 'Segoe UI Light',
+    'Segoe UI',
+    sans-serif;
+  letter-spacing: 0.015em;
+  text-shadow: 0 0.02em 0.13em #10264250;
+}
+#date {
+  font-size: calc(0.95 * var(--unit));
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  font-weight: 500;
+}
+#weather svg {
+  vertical-align: -0.29em;
+  width: 1.48em;
+  height: 1.48em;
+  margin-right: 0.48em;
+}
+#track,
+#note,
+#countdown {
+  max-width: 50vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#worldclock .world-time {
+  margin-right: 0.36em;
+  font-size: 1.32em;
+  letter-spacing: 0.02em;
+}
+#quotes small {
+  display: block;
+  margin-top: 0.36em;
+  font-size: 0.72em;
+  letter-spacing: 0.09em;
+  text-transform: none;
+}
+#spectrum {
+  width: 13em;
+  height: 2.5em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  filter: drop-shadow(0 1px 3px #0b183888);
+}
+#spectrum i {
+  background: currentColor;
+  width: 0.23em;
+  height: 100%;
+  border-radius: 0.13em;
+  transform: scaleY(0.055);
+}
+#year div {
+  height: 2px;
+  background: #ffffff55;
+  margin-top: 0.55em;
+}
+#year b {
+  height: 100%;
+  background: currentColor;
+  display: block;
+}
+.widget[hidden],
+[hidden] {
+  display: none !important;
+}
+.edit .widget {
+  cursor: move;
+  pointer-events: auto;
+  touch-action: none;
+  outline: 1px dashed #ffffffe0;
+  outline-offset: 6px;
+  background: #12264444;
+  border-radius: 3px;
+  z-index: 3;
+}
+.edit .selected {
+  outline: 2px solid #ffe398;
+  z-index: 4;
+}
+#panel {
+  position: absolute;
+  top: 3%;
+  right: 2%;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: min(326px, 96vw);
+  max-height: 94%;
+  overflow: auto;
+  background: #0c182eea;
+  border: 1px solid #ffffff30;
+  border-radius: 16px;
+  color: #eaf3ff;
+  padding: clamp(8px, 2vh, 18px);
+  font-size: 14px;
+  z-index: 5;
+  box-shadow: 0 12px 50px #05102b33;
+}
+#panel.left {
+  right: auto;
+  left: 2%;
+}
+#panel header,
+#panel footer,
+#panel label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+#panel header {
+  font-size: 18px;
+  font-weight: 600;
+}
+#panel #profile {
+  margin: 4px 0 6px;
+  font-size: 12px;
+}
+#panel button {
+  background: #ffffff12;
+  border: 0;
+  border-radius: 7px;
+  color: inherit;
+  padding: 5px 9px;
+  font: inherit;
+  cursor: pointer;
+}
+#panel button:hover,
+#panel button.on {
+  background: #ffffff29;
+}
+#panel p {
+  color: #bccce3;
+  font-size: 13px;
+  line-height: 1.45;
+  margin: 4px 0 8px;
+}
+#panel #list {
+  min-height: 68px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+#panel .row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 3px;
+  gap: 9px;
+}
+#panel .row button {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+}
+#panel .row button.on {
+  background: #334863;
+  color: #ffe398;
+}
+#panel input {
+  accent-color: #9fd7ec;
+  cursor: pointer;
+}
+#panel input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+}
+#panel label {
+  margin: 8px 0;
+}
+#panel #size {
+  width: 100%;
+  min-width: 0;
+}
+#panel input:not([type='range'], [type='checkbox']),
+#panel select {
+  box-sizing: border-box;
+  width: 61%;
+  min-width: 0;
+  border: 1px solid #ffffff30;
+  border-radius: 5px;
+  padding: 4px;
+  background: #132640;
+  color: inherit;
+  font: inherit;
+  color-scheme: dark;
+}
+#panel #done {
+  background: #bce5ef;
+  color: #11213a;
+}
+#panel #storage {
+  color: #ffcf92;
+}

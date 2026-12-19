@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-28 -48 56 48" data-id="woodpecker" data-name="Дятел">
+  <metadata>{
+  "kind": "bird",
+  "speed": 135,
+  "stride": 44,
+  "swing": 4,
+  "print": 0,
+  "temper": "curious",
+  "alertness": 1,
+  "period": 3,
+  "lift": 4,
+  "habits": [
+    "look"
+  ]
+}</metadata>
+  <g data-bone="tail" data-pivot="-7 -11">
+    <path fill="#1b2438" d="M-10 -14 L-26 -1 L-19 -3 L-20 0 L-3 -8 Z"/>
+    <path fill="#56647c" d="M-13 -10 L-23 -2 L-17 -5 Z"/>
+  </g>
+  <g data-bone="farFrontLeg" data-pivot="2 -10">
+    <path fill="none" stroke="#514959" stroke-width="1.7" stroke-linecap="round" d="M2 -10 L5 -2 L10 -1 M5 -2 L2 -1"/>
+  </g>
+  <g data-bone="frontLeg" data-pivot="-3 -8">
+    <path fill="none" stroke="#716478" stroke-width="1.7" stroke-linecap="round" d="M-3 -8 L-4 -2 L0 -1 M-4 -2 L-8 -1"/>
+  </g>
+  <path fill="#202d43" d="M-15 -6 Q-11 -22 -2 -34 L10 -34 Q16 -12 1 -6 Z"/>
+  <path fill="#fff0d4" d="M-10 -8 Q5 -17 3 -32 L10 -32 Q16 -13 1 -6 Z"/>
+  <path fill="#d3363c" d="M-14 -6 L-4 -14 L4 -9 Q-3 -3 -14 -6"/>
+  <g data-bone="wing" data-pivot="0 -24">
+    <path fill="#162033" d="M3 -26 Q6 -13 -20 -6 Q-12 -30 3 -26 Z"/>
+    <path fill="#fff9ed" d="M0 -26 Q5 -21 -8 -17 Q-6 -26 0 -26 Z M-13 -17 L-10 -18 L-11 -16 L-14 -15 Z M-10 -15 L-7 -16 L-8 -14 L-11 -13 Z M-16 -12 L-13 -13 L-14 -11 L-17 -10 Z"/>
+  </g>
+  <g data-bone="head" data-pivot="4 -30">
+    <path fill="#182236" d="M-5 -30 Q-9 -43 3 -44 Q13 -44 15 -36 L10 -28 Z"/>
+    <path fill="#df3740" d="M-8 -39 Q-6 -45 4 -45 L1 -40 Z"/>
+    <path fill="#fff6dd" d="M-2 -37 L6 -39 L13 -39 L13 -36 L5 -35 L2 -31 L-2 -32 Z M6 -33 L14 -35 L10 -29 Z"/>
+    <path fill="#39475c" d="M13 -39 L26 -37 L13 -34 Z"/>
+    <path fill="#a2aeba" d="M13 -39 L26 -37 L13 -37 Z"/>
+    <circle fill="#6c372b" cx="8" cy="-37" r="2"/>
+    <circle fill="#0f192a" cx="8.2" cy="-37" r="1.4"/>
+    <circle fill="#ffffff" cx="8.5" cy="-37.6" r=".5"/>
+  </g>
+</svg>

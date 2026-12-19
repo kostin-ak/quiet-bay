@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-28 -64 56 64" data-id="max" data-name="Макс">
+  <metadata>{
+  "kind": "person",
+  "persona": "max",
+  "child": true,
+  "speed": 65,
+  "scale": 0.78,
+  "stride": 39,
+  "swing": 28,
+  "lift": 1.7,
+  "period": 2.4,
+  "print": 3,
+  "habits": [
+    "wave",
+    "look"
+  ],
+  "temper": "curious",
+  "outfit": {
+    "summer": {
+      "coat": "#4a72b2",
+      "hat": "#dc6135",
+      "scarf": "#89d2c5",
+      "trim": "#ffda82",
+      "canopy": "#dc6135"
+    },
+    "winter": {
+      "coat": "#375584",
+      "hat": "#dc6135",
+      "scarf": "#89d2c5",
+      "trim": "#ffda82",
+      "canopy": "#dc6135"
+    },
+    "jacket": {
+      "coat": "#42669f",
+      "hat": "#dc6135",
+      "scarf": "#89d2c5",
+      "trim": "#ffda82",
+      "canopy": "#dc6135"
+    },
+    "raincoat": {
+      "coat": "#4e78bc",
+      "hat": "#dc6135",
+      "scarf": "#89d2c5",
+      "trim": "#ffda82",
+      "canopy": "#dc6135"
+    }
+  }
+}</metadata>
+  <g data-bone="farBackLeg" data-pivot="3 -21">
+    <path fill="#232336" d="M0 -24 H7 L8 -4 H1 Z" />
+    <path fill="#33293a" d="M1 -9 H8 L9 -5 Q14 -5 13 -1 H1 Z" />
+  </g>
+  <g data-bone="backLeg" data-pivot="-3 -21">
+    <path fill="#41495b" d="M-7 -24 H1 V-4 H-7 Z" />
+    <path fill="none" d="M-1 -18 V-9" stroke="#647285" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+    <path fill="#dc6135" d="M-8 -10 H1 V-5 Q7 -4 5 0 H-8 Z" />
+    <path fill="#232336" d="M-8 -1.6 H5 V0 H-8 Z" />
+    <path fill="#89d2c5" d="M-8 -10 H1 V-8 H-8 Z" data-slot="scarf" />
+    <path fill="none" d="M1 -4 H3" stroke="#ffeed7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+  </g>
+  <g data-bone="body" data-pivot="0 -22">
+    <path fill="#304053" d="M-6 -37 Q-15 -38 -15 -31 L-14 -21 Q-13 -18 -6 -20 Z" />
+    <path fill="#dc6135" d="M-9 -32 Q-16 -34 -16 -30 L-15 -23 H-9 Z" data-slot="hat" />
+    <path fill="none" d="M-15 -29 H-10" stroke="#89d2c5" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <g data-bone="farArm" data-pivot="5 -36">
+      <path fill="#2d456c" d="M3 -40 Q10 -40 10 -33 L14 -22 L7 -20 L3 -32 Z" />
+      <ellipse fill="#efb88a" cx="11" cy="-20" rx="3.1" ry="3.1" />
+    </g>
+    <path fill="#2b4267" d="M-9 -19 L-8 -34 Q-7 -43 2 -42 Q10 -42 10 -30 L11 -20 Z" />
+    <path fill="#42669f" d="M-8 -21 L-7 -35 Q-6 -41 1 -41 Q9 -41 9 -32 L10 -21 Q0 -19 -8 -21 Z" data-slot="coat" />
+    <path fill="#5483cc" d="M3 -39 L8 -37 L10 -21 L7 -21 Z" />
+    <path fill="#89d2c5" d="M-7 -32 H9 L10 -27 H-7 Z" data-slot="scarf" />
+    <path fill="#ffda82" d="M4 -34 H9 L6 -30 H9 L2 -24 L4 -29 H1 Z" />
+    <path fill="#89d2c5" d="M-8 -42 Q1 -38 9 -40 L9 -36 Q-2 -34 -8 -38 Z" data-slot="scarf" data-style="jacket winter raincoat" />
+    <g data-bone="head" data-pivot="1 -40">
+      <ellipse fill="#4c342c" cx="0" cy="-46" rx="8.4" ry="8" />
+      <path fill="#efb88a" d="M-3 -50 Q5 -55 8 -49 L8 -45 Q12 -43 8 -42 Q8 -37 1 -39 L-2 -42 Q-6 -42 -5 -46 Q-4 -47 -2 -46 Z" />
+      <ellipse fill="#ed8a78" cx="4" cy="-42.5" rx="1.6" ry="1" />
+      <ellipse fill="#232336" cx="5.3" cy="-45.5" rx="1.1" ry="1.25" />
+      <ellipse fill="#ffffff" cx="5.6" cy="-46" rx="0.32" ry="0.32" />
+      <path fill="none" d="M4.5 -40.8 Q6 -40 7 -41.3" stroke="#7b3c40" stroke-width="0.72" stroke-linejoin="round" stroke-linecap="round" />
+      <path fill="#4c342c" d="M-4 -48 L-2 -43 L1 -48 L3 -47 L4 -51 H-4 Z" />
+      <path fill="#dc6135" d="M-10 -47 Q-9 -56 -2 -56 Q7 -56 8 -50 Z" data-slot="hat" />
+      <path fill="#8f3f22" d="M-5 -49 L8 -52 L15 -49 L8 -48 L2 -49 Z" />
+      <ellipse fill="#89d2c5" cx="1" cy="-53" rx="1.8" ry="1.8" data-slot="scarf" />
+    </g>
+    <g data-bone="arm" data-pivot="-4 -35">
+      <ellipse fill="#efb88a" cx="-2" cy="-19" rx="3.25" ry="3.25" />
+      <path fill="#2b4267" d="M-9 -34 Q-8 -40 -3 -39 Q2 -39 1 -30 L2 -20 L-6 -20 L-9 -29 Z" />
+      <path fill="#42669f" d="M-7 -36 Q1 -40 1 -30 L2 -22 L-4 -22 L-7 -31 Z" data-slot="coat" />
+      <path fill="#89d2c5" d="M-7 -25 L2 -26 L2 -23 L-6 -22 Z" data-slot="scarf" />
+      <path fill="none" d="M-7 -29 L0 -30" stroke="#ffeed7" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+    </g>
+  </g>
+</svg>

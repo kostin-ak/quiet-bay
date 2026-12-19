@@ -1,0 +1,28 @@
+.wp-pane {
+  box-sizing: border-box;
+  width: 100%;
+  color: #e7edf5;
+  background: #151e2a;
+  font: 13px/1.45 "Segoe UI", sans-serif;
+  padding: 12px;
+}
+.wp-pane h2, .wp-pane h3 { margin: 0 0 8px; font-weight: 600; }
+.wp-pane h2 { font-size: 19px; }
+.wp-pane h3 { font-size: 15px; }
+.wp-hint { color: #a9b9ca; margin: 0 0 12px; }
+.wp-list, .wp-controls { background: #202d3d; border-radius: 9px; padding: 8px; margin-bottom: 10px; }
+.wp-row, .wp-toggle, .wp-field { display: flex; align-items: center; gap: 8px; }
+.wp-row { justify-content: space-between; }
+.wp-row button { flex: 1; border: 0; text-align: left; background: transparent; color: inherit; padding: 6px; border-radius: 5px; cursor: pointer; font: inherit; }
+.wp-row button.active { background: #304657; color: #72dfc4; }
+.wp-pane input { accent-color: #72dfc4; }
+.wp-row input, .wp-toggle input { width: 17px; height: 17px; cursor: pointer; }
+.wp-field { flex-wrap: wrap; margin: 9px 0; }
+.wp-field span { flex: 1 0 100%; }
+.wp-field input, .wp-field select { min-width: 0; box-sizing: border-box; max-width: 100%; }
+.wp-field input[type=range] { flex: 1; }
+.wp-field input:not([type=range]), .wp-field select { width: 100%; background: #151e2a; color: #e7edf5; border: 1px solid #465668; border-radius: 5px; padding: 5px; font: inherit; color-scheme: dark; }
+.wp-field output { color: #72dfc4; }
+.wp-toggle { justify-content: space-between; }
+.wp-button { background: #202d3d; color: #e7edf5; border: 1px solid #465668; border-radius: 6px; padding: 6px 9px; font: inherit; cursor: pointer; }
+.wp-button:hover, .wp-row button:hover { color: #72dfc4; }

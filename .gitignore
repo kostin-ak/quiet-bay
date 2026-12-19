@@ -1,0 +1,22 @@
+# Machine-specific state and Windows shortcuts
+settings.local.js
+lens.local.*
+*.lnk
+*.tmp
+*.mdmp
+*.dmp
+*.log
+.env*
+__pycache__/
+*.py[cod]
+node_modules/
+dist/
+previews/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+# Studio can generate local character bundles. Keep private additions out of git.
+characters.js
+character-downloads.js
+characters/*

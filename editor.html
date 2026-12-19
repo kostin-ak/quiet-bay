@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href="data:," />
+    <title>Тихая бухта · Студия</title>
+    <link rel="stylesheet" href="editor.css" />
+    <link rel="stylesheet" href="character-editor.css" />
+    <link rel="stylesheet" href="styles-pane.css" />
+    <link rel="stylesheet" href="widgets-pane.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg width="36" height="36" viewBox="0 0 40 40">
+          <rect width="40" height="40" rx="11" fill="#234448" />
+          <circle cx="27" cy="11" r="4" fill="#ffc480" />
+          <path d="M4 25 15 9 22 19 26 15 36 25Z M8 29H33L25 32H13Z" fill="#72dfc4" />
+        </svg>
+        <div>Тихая бухта<small>СТУДИЯ ОБОЕВ</small></div>
+      </div>
+      <nav id="tabs">
+        <button data-tab="scene">Сценарии</button><button id="charactersOpen">Персонажи</button><button data-tab="style">Стили</button
+        ><button data-tab="weather">Пейзаж</button><button data-tab="yard">Участок</button><button data-tab="cat">Кот</button><button data-tab="tree">Ёлка</button><button data-tab="screens">Экраны</button><button data-tab="widgets">Виджеты</button>
+      </nav>
+      <div class="grow"></div>
+      <select id="screen" aria-label="Профиль экрана"></select>
+      <button title="Отменить (Ctrl+Z)" id="undo">↶</button
+      ><button title="Повторить (Ctrl+Y)" id="redo">↷</button
+      ><button id="save" class="primary" disabled>Применить</button>
+    </header>
+    <main>
+      <aside id="library">
+        <div class="heading">Сценарии <button class="primary" id="new">＋ Создать</button></div>
+        <input id="search" type="search" placeholder="Найти сценарий" aria-label="Поиск сценариев" />
+        <select id="category" aria-label="Раздел библиотеки"></select><select hidden id="tripTheme" aria-label="Тема поездки"></select><div id="list"></div>
+        <div class="files">
+          <button id="import">Импорт</button><button id="export">Экспорт</button
+          ><input type="file" accept=".json" hidden id="file" />
+        </div>
+      </aside>
+      <div class="split" role="separator" tabindex="0" aria-controls="library" aria-label="Ширина библиотеки" aria-orientation="vertical"></div>
+      <section id="center">
+        <div class="bar">
+          <strong id="caption"></strong>
+          <div class="grow"></div>
+          <button id="zoom">＋ Масштаб</button><button id="fit">Развернуть</button
+          ><button id="overlay">Маршрут</button>
+        </div>
+        <div id="castBar"></div><div class="stage">
+          <div id="canvas">
+            <iframe id="view" title="Живая сцена"></iframe><svg viewBox="0 0 1920 1080" id="map"></svg>
+          </div>
+        </div>
+        <div class="bar controls">
+          <button class="primary" id="run">▶ Показать</button
+          ><button id="pause" title="Приостановить">Ⅱ</button
+          ><select id="speed" title="Скорость сценария">
+            <option value=".5">0,5×</option>
+            <option selected value="1">1×</option>
+            <option value="2">2×</option>
+            <option value="4">4×</option>
+          </select>
+          <div class="grow"></div>
+          <select id="month" title="Месяц просмотра"></select
+          ><select id="hour" title="Час просмотра"></select
+          ><select id="sky" title="Погода просмотра"></select>
+        </div>
+        <label id="scrub" hidden>
+          <span id="position"></span
+          ><input type="range" id="seek" min="0" max="1" step=".01" aria-label="Время маршрута"
+        /></label>
+        <div class="split" role="separator" tabindex="0" aria-controls="tray" aria-label="Высота нижней панели" aria-orientation="horizontal"></div>
+        <div id="tray"></div>
+      </section>
+      <div class="split" role="separator" tabindex="0" aria-controls="side" aria-label="Ширина настроек" aria-orientation="vertical"></div>
+      <aside id="side">
+        <div class="heading" id="inspector"></div>
+        <div id="pane"></div>
+      </aside>
+    </main>
+    <div id="pointMenu" hidden></div>
+    <dialog id="keysDialog" aria-labelledby="keysTitle">
+      <div class="heading"><strong id="keysTitle">Горячие клавиши</strong><button id="closeKeys">Закрыть</button></div>
+      <div class="keyGroups"></div><p class="hint">Работают в русской и английской раскладках. В полях ввода сохраняются стандартные команды редактирования.</p>
+    </dialog>
+    <footer>
+      <span id="status" role="status">Подключение…</span>
+      <div class="grow"></div>
+      <span id="debug"></span><button id="keyHelp">F1 · Клавиши</button><a id="panel">Быстрые настройки ↗</a>
+    </footer>
+    <script src="editor-layout.js"></script>
+    <script src="schema.js"></script>
+    <script src="theme.js"></script>
+    <script src="styles-pane.js"></script>
+    <script src="widgets-pane.js"></script>
+    <script src="yard-pane.js"></script>
+    <script src="customize.js"></script><script src="studio-screens.js"></script><script src="studio-objects.js"></script><script src="cat-pane.js"></script><script src="character-downloads.js"></script><script src="rig-look.js"></script><script src="rig-clips.js"></script><script src="character-editor.js"></script><script src="editor.js"></script><script src="hotkeys.js"></script>
+  </body>
+</html>

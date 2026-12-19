@@ -1,0 +1,320 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-40 -46 80 46" data-id="cat" data-name="Кот">
+  <metadata>{
+  "kind": "animal",
+  "speed": 78,
+  "stride": 43,
+  "swing": 24,
+  "print": 1.9,
+  "temper": "curious",
+  "alertness": 1,
+  "period": 2.4,
+  "lift": 1.5,
+  "habits": [
+    "groom",
+    "sit",
+    "pounce",
+    "sleep"
+  ],
+  "pet": {
+    "name": "Рыжик",
+    "breed": "tabby",
+    "temper": "auto",
+    "size": 1,
+    "activity": 1
+  },
+  "breeds": {
+    "tabby": {
+      "name": "Рыжий полосатый",
+      "colors": {
+        "fur": "#e7823d",
+        "stripe": "#a74726",
+        "belly": "#fff0ce",
+        "eyes": "#88ba84",
+        "collar": "#196566"
+      }
+    },
+    "mainecoon": {
+      "name": "Мейн-кун",
+      "colors": {
+        "fur": "#947968",
+        "stripe": "#423638",
+        "belly": "#ecd3b4",
+        "eyes": "#dfb941",
+        "collar": "#207874"
+      }
+    },
+    "siamese": {
+      "name": "Сиамский",
+      "colors": {
+        "fur": "#edd7b6",
+        "stripe": "#503631",
+        "belly": "#fff1dc",
+        "eyes": "#5cbdeb",
+        "collar": "#b7454c"
+      }
+    },
+    "british": {
+      "name": "Британский",
+      "colors": {
+        "fur": "#8896aa",
+        "stripe": "#526077",
+        "belly": "#c0c9d6",
+        "eyes": "#f4b447",
+        "collar": "#83466b"
+      }
+    },
+    "fold": {
+      "name": "Шотландский вислоухий",
+      "colors": {
+        "fur": "#ffffff",
+        "stripe": "#c5cfdd",
+        "belly": "#f5f7ff",
+        "eyes": "#6ac1de",
+        "collar": "#c04557"
+      },
+      "coats": {
+        "white": {
+          "name": "Белый",
+          "colors": {
+            "fur": "#ffffff",
+            "stripe": "#c5cfdd",
+            "belly": "#f5f7ff",
+            "eyes": "#6ac1de",
+            "collar": "#c04557"
+          }
+        },
+        "blue": {
+          "name": "Голубой",
+          "colors": {
+            "fur": "#7f93ab",
+            "stripe": "#54647a",
+            "belly": "#bacadd",
+            "eyes": "#f2ab52",
+            "collar": "#215956"
+          }
+        },
+        "cream": {
+          "name": "Кремовый",
+          "colors": {
+            "fur": "#f5c994",
+            "stripe": "#cb996c",
+            "belly": "#fff3d9",
+            "eyes": "#a8c378",
+            "collar": "#6271ae"
+          }
+        }
+      }
+    }
+  },
+  "motion": {
+    "tail": {
+      "walk": [
+        0,
+        10,
+        0.5,
+        0,
+        -10
+      ],
+      "groom": [
+        -18,
+        8,
+        1
+      ],
+      "sleep": [
+        -46,
+        3,
+        0.5
+      ],
+      "idle": [
+        0,
+        15,
+        1,
+        0,
+        15
+      ]
+    }
+  },
+  "poses": {
+    "sit": {
+      "body": [
+        0,
+        3,
+        -17
+      ],
+      "backLeg": [
+        2,
+        -2,
+        -78
+      ],
+      "farBackLeg": [
+        2,
+        -2,
+        -78
+      ],
+      "head": [
+        0,
+        0,
+        10
+      ],
+      "farFrontLeg": [
+        0,
+        0,
+        17
+      ],
+      "frontLeg": [
+        0,
+        0,
+        17
+      ]
+    },
+    "groom": {
+      "body": [
+        0,
+        3,
+        -17
+      ],
+      "frontLeg": [
+        3,
+        -1,
+        -95,
+        9
+      ],
+      "backLeg": [
+        2,
+        -2,
+        -78
+      ],
+      "farBackLeg": [
+        2,
+        -2,
+        -78
+      ],
+      "head": [
+        0,
+        0,
+        47,
+        10
+      ],
+      "farFrontLeg": [
+        0,
+        0,
+        17
+      ]
+    },
+    "sleep": {
+      "body": [
+        0,
+        9,
+        0
+      ],
+      "head": [
+        0,
+        5,
+        23
+      ],
+      "frontLeg": [
+        0,
+        -3,
+        -68
+      ],
+      "farFrontLeg": [
+        0,
+        -3,
+        -68
+      ],
+      "backLeg": [
+        0,
+        -4,
+        -87
+      ],
+      "farBackLeg": [
+        0,
+        -4,
+        -87
+      ]
+    }
+  }
+}</metadata>
+  <g data-bone="tail" data-pivot="-13 -18">
+    <g data-breed="mainecoon">
+      <path data-slot="fur" fill="#cc6a39" d="M-11 -14 Q-24 -11 -30 -21 L-27 -21 Q-33 -26 -31 -32 L-34 -31 Q-34 -34 -39 -34 C-38 -45 -26 -45 -23 -37 L-22 -40 Q-19 -37 -20 -30 L-18 -32 Q-20 -23 -10 -21 Z" />
+      <path data-slot="stripe" fill="#873e2a" d="M-31 -31 L-27 -32 L-29 -30 L-20 -34 L-20 -30 L-23 -27 L-22 -29 L-30 -26 Z M-27 -22 L-23 -22 L-25 -20 L-19 -24 L-17 -22 L-23 -17 Z" />
+      <path data-slot="belly" fill="#fff1d3" d="M-39 -34 Q-37 -41 -32 -42 L-28 -34 L-31 -35 L-34 -31 Q-34 -34 -39 -34 Z" />
+    </g>
+    <path fill="#b5552d" data-winter="#a45639" d="M-11 -15 C-31 -11 -25 -36 -32 -35 C-39 -33 -38 -41 -32 -41 C-19 -42 -26 -19 -12 -21 Z" data-slot="fur" data-breed="tabby british siamese" />
+    <path data-breed="siamese" data-slot="stripe" fill="#462e31" d="M-19 -16 C-29 -21 -25 -36 -32 -35 C-39 -33 -38 -41 -32 -41 C-21 -42 -26 -27 -17 -21 Z" />
+    <path data-breed="british fold" data-slot="fur" fill="#84909d" d="M-12 -14 C-32 -10 -23 -37 -34 -34 C-41 -34 -38 -43 -31 -42 C-17 -42 -25 -20 -12 -22 Z" />
+    <path fill="#7e382b" d="M-24 -24 L-19 -26 L-18 -24 L-23 -22 Z M-26 -30 L-21 -32 L-20 -29 L-25 -28 Z" data-slot="stripe" data-breed="tabby" />
+    <path fill="#fff0ce" d="M-27 -32 Q-29 -36 -32 -35 C-39 -33 -38 -41 -32 -41 Q-27 -41 -25 -37 Z" data-slot="belly" data-breed="tabby mainecoon" />
+  </g>
+  <g data-bone="farBackLeg" data-pivot="-9 -13">
+    <path fill="#843c2d" d="M-14 -13 Q-8 -5 -9 -1 L-2 -1 Q-1 -3 -5 -4 L-5 -14 Z" data-slot="stripe" />
+  </g>
+  <g data-bone="farFrontLeg" data-pivot="12 -13">
+    <path fill="#98442b" d="M10 -15 L13 -1 L20 -1 Q21 -4 17 -4 L16 -15 Z" data-slot="stripe" />
+    <path fill="#d8b69a" d="M12 -5 L13 -1 L20 -1 Q21 -4 17 -4 L17 -5 Z" data-slot="belly" data-breed="tabby mainecoon british fold" />
+  </g>
+  <ellipse data-breed="british fold" data-slot="fur" fill="#8997a8" cx="-1" cy="-15" rx="19" ry="10.8" />
+  <path fill="#dd773a" data-winter="#c27a4e" d="M-18 -15 Q-18 -24 -6 -22 Q4 -20 11 -25 Q19 -26 18 -15 Q17 -7 8 -8 L-9 -9 Q-17 -7 -18 -15 Z" data-slot="fur" />
+  <path fill="#fff0ce" d="M-9 -11 Q4 -9 10 -17 L9 -23 L19 -23 L18 -13 L19 -14 Q17 -7 10 -8 L11 -7 Q-2 -7 -9 -11 Z" data-slot="belly" data-breed="siamese mainecoon tabby" />
+  <path fill="#a74726" d="M-8 -22 L-4 -22 L-6 -16 Z M-2 -21.6 L2 -21.7 L1 -15 Z M4 -22 L8 -23 L6 -17 Z" data-slot="stripe" data-breed="tabby mainecoon" />
+  <path data-breed="british fold" data-slot="belly" fill="#c3cbd5" d="M-12 -10 Q6 -9 13 -21 L17 -19 C19 -6 1 1 -12 -10 Z" />
+  <ellipse data-action="sit groom" data-slot="fur" fill="#e88742" cx="-11" cy="-13" rx="8.3" ry="8.1"/>
+  <g data-bone="backLeg" data-pivot="-12 -14">
+    <path fill="#e88742" data-winter="#d48955" d="M-18 -15 C-18 -22 -7 -22 -7 -14 Q-7 -11 -11 -8 L-13 -3 Q-9 -3 -10 0 L-18 0 L-16 -9 Z" data-slot="fur" />
+    <path fill="#ac502c" d="M-18 -15 L-11 -14 L-17 -13 Z M-17 -12 L-12 -11 L-16 -10 Z" data-slot="stripe" data-breed="tabby mainecoon" />
+    <path fill="#fff1d4" d="M-17 -5 L-12.3 -5 L-13 -3 Q-9 -3 -10 0 L-18 0 Z" data-slot="belly" data-breed="tabby mainecoon british fold" />
+    <path data-breed="siamese" data-slot="stripe" fill="#493537" d="M-16 -9 Q-15 -7 -11 -8 L-13 -3 Q-9 -3 -10 0 L-18 0 Z" />
+  </g>
+  <g data-bone="frontLeg" data-pivot="8 -15">
+    <path fill="#ea8b44" data-winter="#d48955" d="M4 -15 Q5 -21 11 -18 L10 -3 Q14 -3 13 0 L6 0 Z" data-slot="fur" />
+    <path fill="#ae532d" d="M5 -12 L10 -11 L5 -10 Z M5 -9 L9 -8 L5 -7 Z" data-slot="stripe" data-breed="tabby mainecoon" />
+    <path fill="#fff1d4" d="M5.4 -5 L10 -5 L10 -3 Q14 -3 13 0 L6 0 Z" data-slot="belly" data-breed="tabby mainecoon british fold" />
+    <path data-breed="siamese" data-slot="stripe" fill="#493537" d="M5 -9 Q8 -7 10.5 -9 L10 -3 Q14 -3 13 0 L6 0 Z" />
+  </g>
+  <g data-breed="mainecoon">
+    <path data-slot="fur" fill="#db7736" d="M11 -29 L0 -22 L5 -23 L0 -17 L5 -18 L4 -13 L9 -17 L19 -13 L22 -17 L18 -25 Z" />
+    <path data-slot="belly" fill="#fff1d3" d="M10 -24 L21 -23 L24 -15 L21 -16 L20 -10 L17 -12 L13 -7 L12 -12 L8 -10 L9 -16 L6 -16 Z" />
+  </g>
+  <path fill="#196566" d="M8 -24 L18 -20 L18 -17 L7 -22 Z" data-slot="collar" />
+  <circle cx="16.6" cy="-17.2" r="1.8" fill="#ffc64c" />
+  <circle cx="17" cy="-17.8" r=".6" fill="#fff4bd" />
+  <g data-bone="head" data-pivot="13 -23">
+    <path data-breed="mainecoon" data-slot="stripe" fill="#834231" d="M20 -35 L25 -43 L24 -38 L26 -40 L23 -33 Z" />
+    <path data-breed="tabby mainecoon british siamese" fill="#98442b" d="M16 -31 L23 -38 L23 -28 Z" data-slot="stripe" />
+    <path fill="#ec8b3a" data-winter="#dc8b4b" d="M6 -27 Q7 -34 17 -33 Q22 -33 24 -27 L26 -25 L23 -24 Q20 -18 12 -21 L7 -22 L9 -24 L5 -24 Z" data-slot="fur" />
+    <ellipse data-breed="british fold" data-slot="fur" fill="#8392a5" cx="15" cy="-26.5" rx="11.6" ry="8.7" />
+    <path data-breed="mainecoon" data-slot="fur" fill="#e88742" d="M11 -30 L2 -26 L6 -26 L1 -21 L7 -22 L6 -19 L14 -22 L19 -25 Z" />
+    <path data-breed="siamese" data-slot="stripe" fill="#55373a" d="M12 -29 Q17 -33 20 -30 L22 -32 L26 -25 L23 -22 L17 -23 L14 -26 Z" />
+    <path fill="#ffefd3" d="M10 -23 Q17 -22 20 -27 L25 -26 Q27 -22 21 -21 Q16 -19 10 -23 Z" data-slot="belly" />
+    <path fill="#b45229" d="M14 -33 L17 -33 L17 -29 Z M18 -33 L20 -32 L20 -30 Z M7 -27 L13 -26 L7 -25 Z" data-slot="stripe" data-breed="tabby mainecoon" />
+    <g data-breed="fold">
+      <path data-slot="stripe" fill="#bbc3cd" d="M16 -34 Q23 -37 25 -30 L21 -31Z"/>
+      <path data-slot="fur" fill="#ffffff" d="M16 -34 Q21 -36 24 -31 L20 -30Z"/>
+      <ellipse data-slot="belly" fill="#f5f7ff" cx="21" cy="-23.7" rx="5" ry="3.3"/>
+      <path data-slot="stripe" fill="#d0d4df" d="M6 -24 Q11 -18 19 -19 Q11 -15 6 -24Z"/>
+    </g>
+    <g data-bone="ear" data-pivot="10 -30">
+      <g data-breed="fold">
+        <path data-slot="stripe" fill="#c5cfdd" d="M5 -30 Q5 -36 11 -35 L15 -32 Q15 -28 9 -26Z"/>
+        <path data-slot="fur" fill="#ffffff" d="M5 -31 Q6 -35 11 -34 L14 -32 Q11 -31 9 -27Z"/>
+        <path fill="#d6a6a5" d="M8 -30 L10 -32 L9 -29Z"/>
+      </g>
+      <path data-breed="mainecoon" data-slot="stripe" fill="#883627" d="M6 -35 L2 -45 L6 -40 L5 -44 L11 -36 Z" />
+      <path data-breed="siamese" data-slot="stripe" fill="#533736" d="M7 -29 L4 -41 Q12 -38 15 -31 Z" />
+      <path data-breed="british" data-slot="fur" fill="#7a8796" d="M6 -30 Q5 -43 15 -32 Z" />
+      <path fill="#dd7234" d="M7 -29 L6 -39 Q12 -37 15 -31 Z" data-slot="fur" data-breed="tabby mainecoon" />
+      <path data-breed="tabby mainecoon british siamese" fill="#944537" d="M9 -30 L8 -36 L13 -32 Z" data-slot="stripe" />
+    </g>
+    <g data-exclude="sleep">
+    <ellipse fill="#31242b" cx="18.5" cy="-28" rx="2.3" ry="2.6" />
+    <circle fill="#88ba84" cx="18.5" cy="-27.9" r="1.8" data-slot="eyes" />
+    <ellipse fill="#172831" cx="19.1" cy="-28" rx=".9" ry="1.8" />
+    <circle fill="#ffffff" cx="18" cy="-29" r=".75" />
+    </g>
+    <path data-action="sleep" fill="none" stroke="#372631" stroke-width="1.1" d="M16 -28 Q18 -25 21 -28"/>
+    <path fill="#633537" d="M22 -26 L26 -26 L24 -24 Z" />
+    <path fill="none" stroke="#73362c" stroke-width=".65" stroke-linecap="round" d="M24 -24 Q23 -22 21 -23" />
+    <path fill="none" stroke="#fff6d8" stroke-width=".6" stroke-linecap="round" d="M20 -24 L12 -25 M20 -23 L13 -21 M25 -24 L31 -25 M25 -23 L30 -21" />
+  </g>
+</svg>

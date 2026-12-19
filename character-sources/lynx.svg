@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-46 -53 92 53" data-id="lynx" data-name="Рысь">
+  <metadata>{
+  "kind": "animal",
+  "speed": 112,
+  "stride": 64,
+  "swing": 24,
+  "print": 3,
+  "temper": "wary",
+  "alertness": 1,
+  "period": 3,
+  "lift": 1.5,
+  "habits": [
+    "look",
+    "sniff"
+  ]
+}</metadata>
+  <g data-bone="farBackLeg" data-pivot="-17 -22">
+    <path fill="#72452d" d="M-24 -23L-20 -11L-17 -1H-7Q-5 -6 -13 -6L-15 -13L-8 -24Z"/>
+  </g>
+  <g data-bone="farFrontLeg" data-pivot="20 -23">
+    <path fill="#72452d" d="M15 -25L21 -3L22 -1H32Q33 -6 26 -6L26 -23Z"/>
+  </g>
+  <g data-bone="tail" data-pivot="-27 -22">
+    <path fill="#d28d48" data-winter="#af9280" d="M-24 -26Q-33 -29 -40 -19L-36 -14L-25 -19Z"/>
+    <path fill="#302329" d="M-33 -25Q-47 -20 -40 -14Q-35 -12 -32 -17Z"/>
+  </g>
+  <path fill="#c88043" data-winter="#a38876" d="M-32 -21Q-31 -36 -18 -35L5 -33Q22 -38 27 -27L21 -16L12 -12L-6 -15L-24 -13Z"/>
+  <path fill="#efa758" data-winter="#c5ac95" d="M-31 -27Q-28 -36 -17 -35L6 -33L18 -35L15 -30L-19 -32Z"/>
+  <path fill="#ffe2b7" d="M-19 -20L-5 -19L-7 -21L11 -18L17 -22L15 -12L-6 -14L-18 -13Z"/>
+  <path fill="#603627" d="M-15 -31l4 1 -2 3 -3 -2ZM-6 -28l3 -1 1 3 -3 1ZM3 -31l4 1 -1 3 -3 -1ZM-11 -23l3 -1 1 3 -4 1ZM1 -22l3 -2 2 3 -3 1Z"/>
+  <g data-bone="backLeg" data-pivot="-23 -25">
+    <path fill="#c88043" data-winter="#a38876" d="M-31 -26Q-24 -37 -15 -28L-14 -20L-23 -12L-21 -4H-28L-30 -13L-27 -17Z"/>
+    <path fill="#ffe2b7" d="M-28 -6Q-16 -10 -16 -1H-28Z"/>
+    <path fill="#603627" d="M-30 -24L-24 -24L-26 -21ZM-23 -28L-20 -29L-19 -25L-23 -26ZM-29 -14L-24 -13L-26 -11Z"/>
+  </g>
+  <g data-bone="frontLeg" data-pivot="14 -24">
+    <path fill="#c88043" data-winter="#a38876" d="M7 -24Q10 -34 21 -28L18 -15L17 -4H11L10 -16Z"/>
+    <path fill="#ffe2b7" d="M11 -6Q23 -10 23 -1H11Z"/>
+    <path fill="#603627" d="M10 -22L15 -23L13 -19ZM11 -15L17 -16L15 -13ZM11 -10L15 -11L13 -8Z"/>
+  </g>
+  <g data-bone="head" data-pivot="24 -28">
+    <path fill="#43292a" d="M26 -35L34 -50L33 -44L35 -45L34 -33Z"/>
+    <path fill="#d18b47" data-winter="#ae8e75" d="M13 -30Q18 -42 33 -36L39 -29L43 -27L39 -21L28 -18L23 -14L22 -17L16 -14L17 -19L11 -18L14 -24L10 -24Z"/>
+    <g data-bone="ear" data-pivot="20 -34">
+      <path fill="#31222a" d="M16 -31L12 -49L16 -45L14 -52L24 -35Z"/>
+      <path fill="#f1b37a" d="M17 -34L15 -43L22 -36Z"/>
+    </g>
+    <path fill="#ffedc8" d="M14 -26L21 -27L19 -30L27 -26L35 -27L42 -26L39 -21L28 -18L23 -14L22 -17L16 -14L17 -19L11 -18L18 -23Z"/>
+    <path fill="#563128" d="M17 -31L25 -29L20 -28ZM19 -24L26 -23L21 -21ZM26 -36L30 -36L28 -32Z"/>
+    <path fill="#241e23" d="M27 -31L35 -31L33 -27L30 -27ZM37 -28L43 -28L41 -25L39 -25Z"/>
+    <ellipse fill="#ffce50" cx="32" cy="-29" rx="1.8" ry="1.5"/>
+    <ellipse fill="#211d24" cx="32.5" cy="-29" rx=".7" ry="1.5"/>
+    <path fill="none" stroke="#674035" stroke-width=".9" stroke-linecap="round" stroke-linejoin="round" d="M40 -25L38 -23L35 -23M32 -24L25 -24M32 -23L26 -21"/>
+  </g>
+</svg>

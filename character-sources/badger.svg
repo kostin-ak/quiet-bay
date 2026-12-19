@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-49 -37 98 37" data-id="badger" data-name="Барсук">
+  <metadata>{
+  "kind": "animal",
+  "speed": 68,
+  "stride": 42,
+  "swing": 24,
+  "print": 2,
+  "temper": "calm",
+  "alertness": 1,
+  "period": 3,
+  "lift": 1.5,
+  "habits": [
+    "look",
+    "sniff"
+  ]
+}</metadata>
+  <g data-bone="tail" data-pivot="-24.4 -16">
+    <path d="M-21.6 -19.7 Q-33.8 -26.3 -41.4 -12.2 Q-35.7 -16 -31 -12.2 L-20.7 -16Z" fill="#727776" data-winter="#818788"/>
+    <path d="M-28.2 -18.8 Q-34.8 -18.8 -41.4 -12.2 L-34.8 -14.1Z" fill="#ece6d2"/>
+  </g>
+  <g data-bone="farBackLeg" data-pivot="-15 -10.3">
+    <path d="M-18.8 -10.3 Q-16.9 -5.6 -15 -1.9 L-11.3 -1.9 Q-11.3 -6.6 -11.3 -10.3Z" fill="#323337"/>
+    <ellipse cx="-11.3" cy="-1.9" rx="4" ry="1.9" fill="#323337"/>
+  </g>
+  <g data-bone="farFrontLeg" data-pivot="20.7 -10.3">
+    <path d="M16.9 -10.3 Q18.8 -5.6 16.9 -1.9 L20.7 -1.9 Q20.7 -6.6 24.4 -10.3Z" fill="#323337"/>
+    <ellipse cx="20.7" cy="-1.9" rx="4" ry="1.9" fill="#323337"/>
+  </g>
+  <path d="M-29.1 -11.3 Q-32 -18.8 -26.3 -26.3 Q-17.9 -33.8 -3.8 -31 Q8.5 -31 17.9 -27.3 Q28.2 -23.5 26.3 -16 Q21.6 -10.3 14.1 -10.3 Q-8.5 -6.6 -24.4 -8.5Z" fill="#727776" data-winter="#818788"/>
+  <path d="M-28.2 -19.7 Q-25.4 -30.1 -11.3 -31 Q3.8 -32 16.9 -27.3 L21.6 -22.6 L14.1 -18.8 L7.5 -19.7 L0.9 -16.9 Q-14.1 -14.1 -23.5 -16.9Z" fill="#a1a193" data-winter="#b1afa5"/>
+  <g data-bone="backLeg" data-pivot="-17.9 -10.3">
+    <path d="M-21.6 -10.3 Q-19.7 -5.6 -21.6 -1.9 L-17.9 -1.9 Q-17.9 -6.6 -14.1 -10.3Z" fill="#323337"/>
+    <ellipse cx="-17.9" cy="-1.9" rx="4" ry="1.9" fill="#323337"/>
+  </g>
+  <g data-bone="frontLeg" data-pivot="17.9 -10.3">
+    <path d="M14.1 -10.3 Q16 -5.6 17.9 -1.9 L21.6 -1.9 Q21.6 -6.6 21.6 -10.3Z" fill="#323337"/>
+    <ellipse cx="21.6" cy="-1.9" rx="4" ry="1.9" fill="#323337"/>
+  </g>
+  <g data-bone="head" data-pivot="17.9 -14.1">
+    <path d="M10.3 -13.2 Q8.5 -22.6 15 -26.3 Q21.6 -30.1 29.1 -23.5 L37.6 -18.8 Q43.2 -16.9 41.4 -13.2 Q38.5 -9.4 32 -9.4 L23.5 -6.6 Q14.1 -6.6 10.3 -13.2Z" fill="#ece6d2"/>
+    <path d="M13.2 -22.6 Q19.7 -27.3 28.2 -21.6 L37.6 -16.9 L40.4 -15 L35.7 -12.2 L29.1 -14.1 L26.3 -16 L19.7 -16 L14.1 -14.1Z" fill="#323337"/>
+    <g data-bone="ear" data-pivot="15 -22.6">
+      <ellipse cx="15" cy="-24.4" rx="4.7" ry="4.7" fill="#ece6d2"/>
+      <ellipse cx="15" cy="-24.4" rx="3.5" ry="3.8" fill="#323337"/>
+    </g>
+    <ellipse cx="26.3" cy="-18.8" rx="2.3" ry="2.3" fill="#d49d51"/>
+    <ellipse cx="26.3" cy="-18.8" rx="1.4" ry="1.5" fill="#191e25"/>
+    <ellipse cx="26.9" cy="-19.5" rx="0.6" ry="0.6" fill="#fffcf2"/>
+    <ellipse cx="40.4" cy="-14.1" rx="2.3" ry="1.7" fill="#191e25"/>
+  </g>
+</svg>

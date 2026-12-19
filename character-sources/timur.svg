@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-28 -64 56 64" data-id="timur" data-name="Тимур">
+  <metadata>{
+  "kind": "person",
+  "persona": "timur",
+  "child": false,
+  "speed": 63,
+  "scale": 1.05,
+  "stride": 44,
+  "swing": 22,
+  "lift": 1.35,
+  "period": 3.2,
+  "print": 4,
+  "habits": [
+    "wave",
+    "look"
+  ],
+  "temper": "calm",
+  "outfit": {
+    "summer": {
+      "coat": "#316456",
+      "hat": "#db7940",
+      "scarf": "#96ccb4",
+      "trim": "#ffda82",
+      "canopy": "#db7940"
+    },
+    "winter": {
+      "coat": "#254a40",
+      "hat": "#db7940",
+      "scarf": "#96ccb4",
+      "trim": "#ffda82",
+      "canopy": "#db7940"
+    },
+    "jacket": {
+      "coat": "#2c594d",
+      "hat": "#db7940",
+      "scarf": "#96ccb4",
+      "trim": "#ffda82",
+      "canopy": "#db7940"
+    },
+    "raincoat": {
+      "coat": "#34695b",
+      "hat": "#db7940",
+      "scarf": "#96ccb4",
+      "trim": "#ffda82",
+      "canopy": "#db7940"
+    }
+  }
+}</metadata>
+  <g data-bone="farBackLeg" data-pivot="3 -21">
+    <path fill="#232336" d="M0 -24 H7 L8 -4 H1 Z" />
+    <path fill="#33293a" d="M1 -9 H8 L9 -5 Q14 -5 13 -1 H1 Z" />
+  </g>
+  <g data-bone="backLeg" data-pivot="-3 -21">
+    <path fill="#41495b" d="M-7 -24 H1 V-4 H-7 Z" />
+    <path fill="none" d="M-1 -18 V-9" stroke="#647285" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+    <path fill="#523841" d="M-8 -10 H1 V-5 Q7 -4 5 0 H-8 Z" />
+    <path fill="#232336" d="M-8 -1.6 H5 V0 H-8 Z" />
+    <path fill="#96ccb4" d="M-8 -10 H1 V-8 H-8 Z" data-slot="scarf" />
+    <path fill="none" d="M1 -4 H3" stroke="#ffeed7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+  </g>
+  <g data-bone="body" data-pivot="0 -22">
+    <path fill="#304053" d="M-6 -37 Q-15 -38 -15 -31 L-14 -21 Q-13 -18 -6 -20 Z" />
+    <path fill="#db7940" d="M-9 -32 Q-16 -34 -16 -30 L-15 -23 H-9 Z" data-slot="hat" />
+    <path fill="none" d="M-15 -29 H-10" stroke="#96ccb4" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <g data-bone="farArm" data-pivot="5 -36">
+      <path fill="#1e3d34" d="M3 -40 Q10 -40 10 -33 L14 -22 L7 -20 L3 -32 Z" />
+      <ellipse fill="#b87b54" cx="11" cy="-20" rx="3.1" ry="3.1" />
+    </g>
+    <path fill="#1d3a32" d="M-9 -19 L-8 -34 Q-7 -43 2 -42 Q10 -42 10 -30 L11 -20 Z" />
+    <path fill="#2c594d" d="M-8 -21 L-7 -35 Q-6 -41 1 -41 Q9 -41 9 -32 L10 -21 Q0 -19 -8 -21 Z" data-slot="coat" />
+    <path fill="#387263" d="M3 -39 L8 -37 L10 -21 L7 -21 Z" />
+    <path fill="#172c39" d="M-8 -35 L-10 -40 Q-2 -46 8 -40 L6 -35 Z" />
+    <path fill="none" d="M4 -36 L5 -30 M7 -36 L9 -31" stroke="#96ccb4" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" />
+    <path fill="#23473e" d="M-4 -23 L1 -28 H6 L9 -23 Z" />
+    <path fill="#96ccb4" d="M-8 -42 Q1 -38 9 -40 L9 -36 Q-2 -34 -8 -38 Z" data-slot="scarf" data-style="jacket winter raincoat" />
+    <g data-bone="head" data-pivot="1 -40">
+      <ellipse fill="#292331" cx="0" cy="-46" rx="7.6" ry="8" />
+      <path fill="#b87b54" d="M-3 -50 Q5 -55 8 -49 L8 -45 Q12 -43 8 -42 Q8 -37 1 -39 L-2 -42 Q-6 -42 -5 -46 Q-4 -47 -2 -46 Z" />
+      <ellipse fill="#ce7567" cx="4" cy="-42.5" rx="1.6" ry="1" />
+      <ellipse fill="#232336" cx="5.3" cy="-45.5" rx="0.94" ry="1.08" />
+      <ellipse fill="#ffffff" cx="5.6" cy="-46" rx="0.32" ry="0.32" />
+      <path fill="none" d="M4.5 -40.8 Q6 -40 7 -41.3" stroke="#7b3c40" stroke-width="0.72" stroke-linejoin="round" stroke-linecap="round" />
+      <ellipse fill="#292331" cx="-6" cy="-50" rx="3.6" ry="3.6" />
+      <ellipse fill="#292331" cx="-5" cy="-53" rx="3.6" ry="3.6" />
+      <ellipse fill="#292331" cx="-1" cy="-54" rx="3.6" ry="3.6" />
+      <ellipse fill="#292331" cx="3" cy="-54" rx="3.6" ry="3.6" />
+      <ellipse fill="#292331" cx="6" cy="-53" rx="3.6" ry="3.6" />
+      <ellipse fill="#292331" cx="7" cy="-51" rx="3.6" ry="3.6" />
+      <ellipse fill="#292331" cx="-7" cy="-47" rx="3.6" ry="3.6" />
+      <path fill="none" d="M-4 -46 Q-7 -54 1 -56" stroke="#db7940" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" />
+      <ellipse fill="#232336" cx="-4" cy="-45" rx="4.4" ry="4.4" />
+      <ellipse fill="#db7940" cx="-4" cy="-45" rx="3.3" ry="3.3" data-slot="hat" />
+      <ellipse fill="#96ccb4" cx="-4" cy="-45" rx="1.5" ry="1.5" data-slot="scarf" />
+    </g>
+    <g data-bone="arm" data-pivot="-4 -35">
+      <ellipse fill="#b87b54" cx="-2" cy="-19" rx="3.25" ry="3.25" />
+      <path fill="#1d3a32" d="M-9 -34 Q-8 -40 -3 -39 Q2 -39 1 -30 L2 -20 L-6 -20 L-9 -29 Z" />
+      <path fill="#2c594d" d="M-7 -36 Q1 -40 1 -30 L2 -22 L-4 -22 L-7 -31 Z" data-slot="coat" />
+      <path fill="#96ccb4" d="M-7 -25 L2 -26 L2 -23 L-6 -22 Z" data-slot="scarf" />
+      <path fill="none" d="M-7 -29 L0 -30" stroke="#ffeed7" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+    </g>
+  </g>
+</svg>

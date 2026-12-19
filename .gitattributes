@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.baychar binary
+*.jpg binary
+*.png binary

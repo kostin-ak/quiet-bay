@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-42 -58 84 58" data-id="squirrel" data-name="Белка">
+  <metadata>{
+  "kind": "animal",
+  "speed": 139,
+  "stride": 33,
+  "swing": 30,
+  "print": 1,
+  "temper": "curious",
+  "alertness": 1,
+  "period": 3,
+  "lift": 1.5,
+  "habits": [
+    "look",
+    "sniff"
+  ],
+  "motion": {
+    "tail": {
+      "all": [
+        0,
+        15,
+        2,
+        0,
+        8
+      ]
+    }
+  }
+}</metadata>
+  <g data-bone="tail" data-pivot="-11.5 -12.3">
+    <path d="M-9.8 -11.5 Q-25.4 -9.8 -32.8 -23 Q-41 -39.4 -28.7 -49.2 Q-17.2 -57.4 -9.8 -45.9 Q-7.4 -39.4 -15.6 -34.4 Q-20.5 -29.5 -16.4 -24.6 Q-11.5 -20.5 -9.8 -11.5Z" fill="#ae4826" data-winter="#816557"/>
+    <path d="M-18 -19.7 Q-31.2 -24.6 -32 -36.1 Q-32.8 -45.1 -24.6 -47.6 Q-16.4 -50 -14.8 -43.5 Q-23 -41.8 -25.4 -33.6 Q-26.2 -26.2 -18 -19.7Z" fill="#de8240" data-winter="#a2886a"/>
+  </g>
+  <g data-bone="farBackLeg" data-pivot="-6.6 -8.2">
+    <path d="M-9.8 -8.2 Q-8.2 -4.9 -6.6 -1.6 L-3.3 -1.6 Q-3.3 -5.7 -3.3 -8.2Z" fill="#542e2a"/>
+    <ellipse cx="-3.3" cy="-1.6" rx="3.5" ry="1.6" fill="#542e2a"/>
+  </g>
+  <g data-bone="farFrontLeg" data-pivot="11.5 -8.2">
+    <path d="M8.2 -8.2 Q9.8 -4.9 8.2 -1.6 L11.5 -1.6 Q11.5 -5.7 14.8 -8.2Z" fill="#542e2a"/>
+    <ellipse cx="11.5" cy="-1.6" rx="3.5" ry="1.6" fill="#542e2a"/>
+  </g>
+  <path d="M-15.6 -8.2 Q-19.7 -12.3 -15.6 -19.7 Q-11.5 -27.1 -3.3 -24.6 Q2.5 -23 4.1 -18 Q12.3 -18.9 14.8 -11.5 Q17.2 -6.6 8.2 -3.3 Q-4.9 0 -15.6 -8.2Z" fill="#ae4826" data-winter="#816557"/>
+  <ellipse cx="-7.4" cy="-13.9" rx="7.4" ry="7.4" fill="#de8240" data-winter="#a2886a"/>
+  <path d="M0 -18.9 Q6.6 -23 11.5 -21.3 L13.1 -9 L3.3 -8.2Z" fill="#ae4826" data-winter="#816557"/>
+  <ellipse cx="5.7" cy="-11.5" rx="4.9" ry="7.4" fill="#fde5bd"/>
+  <g data-bone="backLeg" data-pivot="-9 -8.2">
+    <path d="M-12.3 -8.2 Q-10.7 -4.9 -12.3 -1.6 L-9 -1.6 Q-9 -5.7 -5.7 -8.2Z" fill="#ae4826" data-winter="#816557"/>
+    <ellipse cx="-9" cy="-1.6" rx="3.5" ry="1.6" fill="#fde5bd"/>
+  </g>
+  <g data-bone="frontLeg" data-pivot="9 -8.2">
+    <path d="M5.7 -8.2 Q7.4 -4.9 9 -1.6 L12.3 -1.6 Q12.3 -5.7 12.3 -8.2Z" fill="#ae4826" data-winter="#816557"/>
+    <ellipse cx="12.3" cy="-1.6" rx="3.5" ry="1.6" fill="#fde5bd"/>
+  </g>
+  <g data-bone="head" data-pivot="5.7 -19.7">
+    <path d="M6.6 -27.5 Q2.5 -31.8 4 -40.2 L5.2 -42.8 L6.6 -39.6 Q11.2 -38 12.8 -30.4Z" fill="#542e2a"/>
+    <path d="M0 -20.5 Q-2.5 -27.9 3.3 -32 Q9 -36.1 15.6 -29.5 L22.1 -25.4 Q25.4 -23.8 23.8 -20.5 L17.2 -16.4 Q12.3 -13.1 6.6 -16.4 Q1.6 -16.4 0 -20.5Z" fill="#ae4826" data-winter="#816557"/>
+    <g data-bone="ear" data-pivot="4.1 -28.7">
+      <path d="M1.7 -25.4 Q-4.7 -29.4 -5.5 -40.3 L-4.9 -43.9 L-2.1 -40.5 Q4.1 -39.9 8.6 -30.9Z" fill="#de8240" data-winter="#a2886a"/>
+    </g>
+    <ellipse cx="16.4" cy="-19.7" rx="4.9" ry="2.5" fill="#fde5bd"/>
+    <ellipse cx="13.1" cy="-26.2" rx="2" ry="2" fill="#191e25"/>
+    <ellipse cx="13.1" cy="-26.2" rx="1.2" ry="1.3" fill="#191e25"/>
+    <ellipse cx="13.6" cy="-26.8" rx="0.5" ry="0.5" fill="#fffcf2"/>
+    <ellipse cx="23" cy="-22.1" rx="2" ry="1.5" fill="#191e25"/>
+  </g>
+</svg>

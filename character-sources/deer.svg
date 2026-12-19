@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-54 -88 108 88" data-id="deer" data-name="Косуля">
+  <metadata>{
+  "kind": "animal",
+  "speed": 96,
+  "stride": 75,
+  "swing": 22,
+  "print": 3,
+  "temper": "wary",
+  "alertness": 1,
+  "period": 3,
+  "lift": 1.5,
+  "habits": [
+    "look",
+    "sniff"
+  ],
+  "temperament": {
+    "summer": "bold"
+  }
+}</metadata>
+  <g data-bone="farBackLeg" data-pivot="-16 -33">
+    <path fill="#54413b" d="M-23 -33L-18 -15L-13 -1H-8L-11 -5L-15 -16L-9 -33Z"/>
+  </g>
+  <g data-bone="farFrontLeg" data-pivot="21 -32">
+    <path fill="#54413b" d="M16 -35L22 -17L24 -1H30L27 -5L26 -17L28 -36Z"/>
+  </g>
+  <g data-bone="tail" data-pivot="-28 -36">
+    <path fill="#724532" d="M-27 -40Q-37 -41 -38 -31L-28 -33Z"/>
+    <path fill="#fff0cf" d="M-37 -31L-28 -38L-28 -33Z"/>
+  </g>
+  <path fill="#bb703e" data-winter="#83756d" d="M-32 -31Q-34 -45 -19 -46L9 -44Q30 -49 28 -34Q26 -18 9 -23L-8 -26L-22 -23Z"/>
+  <path fill="#eb9c5d" data-winter="#a69585" d="M-30 -41Q-25 -49 -9 -45L13 -45L4 -40L-17 -43Z"/>
+  <path fill="#ffeace" d="M-26 -24Q-39 -37 -24 -42L-18 -31Z"/>
+  <path fill="#f5c492" data-winter="#cab6a0" d="M-18 -31Q7 -25 20 -29L14 -22Q-4 -26 -19 -25Z"/>
+  <g data-bone="backLeg" data-pivot="-21 -34">
+    <path fill="#bb703e" data-winter="#83756d" d="M-29 -35Q-20 -50 -12 -33L-13 -27L-23 -14H-27L-25 -21Z"/>
+    <path fill="#864932" data-winter="#5d5149" d="M-27 -33L-21 -24L-24 -15H-27L-25 -21Z"/>
+    <path fill="#694437" d="M-27 -16H-24L-22 -3H-25Z"/>
+    <path fill="#281f26" d="M-25 -4H-22L-19 -1H-26Z"/>
+  </g>
+  <g data-bone="frontLeg" data-pivot="16 -34">
+    <path fill="#bb703e" data-winter="#83756d" d="M10 -34Q11 -45 23 -37L19 -14H16L14 -25Z"/>
+    <path fill="#e69a58" data-winter="#a59686" d="M18 -38L21 -36L18 -18Z"/>
+    <path fill="#694437" d="M16 -15H19V-3H16Z"/>
+    <path fill="#281f26" d="M16 -4H19L22 -1H15Z"/>
+  </g>
+  <g data-bone="neck" data-pivot="17 -35">
+    <path fill="#b26438" data-winter="#807067" d="M8 -44Q21 -46 28 -63L37 -55L28 -30L22 -24L16 -27L19 -39Z"/>
+    <path fill="#f3be88" data-winter="#bfab99" d="M26 -43L32 -60L38 -55L28 -30L23 -27L27 -37L24 -34Z"/>
+    <g data-bone="head" data-pivot="32 -59">
+      <g data-antlers="mature">
+        <path fill="none" stroke="#664634" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M32 -63L28 -76L31 -85M28 -76L22 -83M30 -70L35 -78"/>
+        <path fill="none" stroke="#b0835d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M30 -63L20 -74L17 -85M20 -74L13 -78M24 -70L24 -80"/>
+        <path fill="none" stroke="#ffe4b3" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" d="M17 -85L18 -82M24 -80V-78M13 -78L15 -77"/>
+      </g>
+      <g data-antlers="velvet">
+        <path fill="none" stroke="#966342" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M31 -62L27 -78M28 -73L24 -76"/>
+        <path fill="none" stroke="#bb946c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M30 -63L19 -74M23 -70L22 -76"/>
+      </g>
+      <path fill="#814936" d="M36 -62Q34 -70 43 -75Q44 -65 36 -62Z"/>
+      <g data-bone="ear" data-pivot="28 -60">
+        <path fill="#a15730" data-winter="#766256" d="M32 -61Q25 -72 11 -70Q14 -58 31 -58Z"/>
+        <path fill="#ffe4b3" d="M29 -61Q23 -67 14 -69Q20 -60 29 -61Z"/>
+        <path fill="#804432" d="M26 -62L17 -67L23 -62Z"/>
+      </g>
+      <path fill="#b36939" data-winter="#817167" d="M24 -60Q30 -70 40 -65L44 -59L52 -54L50 -50L43 -50L37 -54Q27 -51 24 -60Z"/>
+      <path fill="#ffdfb4" d="M29 -56Q35 -59 44 -54L51 -53L50 -50L43 -50L37 -54L31 -52Z"/>
+      <path fill="#f1b979" data-winter="#c5ab94" d="M32 -62Q38 -67 42 -60L38 -62Z"/>
+      <ellipse fill="#241e26" cx="38" cy="-60" rx="2.3" ry="2.1"/>
+      <ellipse fill="#ffffff" cx="38.8" cy="-60.6" rx=".8" ry=".8"/>
+      <path fill="#241e26" d="M47 -56L52 -55L51 -52H48Z"/>
+    </g>
+  </g>
+</svg>

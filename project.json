@@ -1,0 +1,1164 @@
+{
+  "title": "Тихая бухта",
+  "description": "Горное озеро в течение года. Время, погода и подвижные виджеты. Weather data by Open-Meteo (CC BY 4.0).",
+  "file": "index.html",
+  "type": "web",
+  "preview": "preview.jpg",
+  "visibility": "private",
+  "contentrating": "Everyone",
+  "tags": [
+    "Landscape",
+    "Relaxing"
+  ],
+  "general": {
+    "properties": {
+      "schemecolor": {
+        "order": 0,
+        "type": "color",
+        "text": "Основной цвет",
+        "value": "0.09 0.16 0.3"
+      },
+      "edit": {
+        "order": 1,
+        "type": "bool",
+        "text": "Редактор на рабочем столе",
+        "value": false
+      },
+      "seconds": {
+        "order": 2,
+        "type": "bool",
+        "text": "Показывать секунды",
+        "value": true
+      },
+      "forecast": {
+        "order": 3,
+        "type": "combo",
+        "text": "Погода",
+        "value": "auto",
+        "options": [
+          {
+            "label": "Open-Meteo",
+            "value": "auto"
+          },
+          {
+            "label": "Ясно",
+            "value": "clear"
+          },
+          {
+            "label": "Облачно",
+            "value": "clouds"
+          },
+          {
+            "label": "Туман",
+            "value": "fog"
+          },
+          {
+            "label": "Дождь",
+            "value": "rain"
+          },
+          {
+            "label": "Гроза",
+            "value": "storm"
+          },
+          {
+            "label": "Снег",
+            "value": "snow"
+          }
+        ]
+      },
+      "placegroup": {
+        "order": 4,
+        "type": "group",
+        "text": "Место и время"
+      },
+      "latitude": {
+        "order": 5,
+        "type": "textinput",
+        "text": "Широта",
+        "value": "54.99"
+      },
+      "longitude": {
+        "order": 6,
+        "type": "textinput",
+        "text": "Долгота",
+        "value": "73.37"
+      },
+      "season": {
+        "order": 7,
+        "type": "combo",
+        "text": "Месяц пейзажа",
+        "value": "0",
+        "options": [
+          {
+            "label": "По календарю",
+            "value": "0"
+          },
+          {
+            "label": "Январь",
+            "value": "1"
+          },
+          {
+            "label": "Февраль",
+            "value": "2"
+          },
+          {
+            "label": "Март",
+            "value": "3"
+          },
+          {
+            "label": "Апрель",
+            "value": "4"
+          },
+          {
+            "label": "Май",
+            "value": "5"
+          },
+          {
+            "label": "Июнь",
+            "value": "6"
+          },
+          {
+            "label": "Июль",
+            "value": "7"
+          },
+          {
+            "label": "Август",
+            "value": "8"
+          },
+          {
+            "label": "Сентябрь",
+            "value": "9"
+          },
+          {
+            "label": "Октябрь",
+            "value": "10"
+          },
+          {
+            "label": "Ноябрь",
+            "value": "11"
+          },
+          {
+            "label": "Декабрь",
+            "value": "12"
+          }
+        ]
+      },
+      "hour": {
+        "order": 8,
+        "type": "slider",
+        "text": "Час освещения (−1 по часам)",
+        "value": -1,
+        "min": -1,
+        "max": 23,
+        "precision": 0,
+        "editable": true
+      },
+      "festival": {
+        "order": 9,
+        "type": "combo",
+        "text": "Праздники",
+        "value": "auto",
+        "options": [
+          {
+            "label": "По календарю",
+            "value": "auto"
+          },
+          {
+            "label": "14 февраля",
+            "value": "hearts"
+          },
+          {
+            "label": "День защиты детей",
+            "value": "kites"
+          },
+          {
+            "label": "Хэллоуин",
+            "value": "pumpkins"
+          },
+          {
+            "label": "Выключить",
+            "value": "none"
+          },
+          {
+            "label": "Зимние украшения",
+            "value": "winter"
+          },
+          {
+            "label": "Новый год",
+            "value": "newyear"
+          },
+          {
+            "label": "Рождество",
+            "value": "christmas"
+          },
+          {
+            "label": "8 марта",
+            "value": "flowers"
+          },
+          {
+            "label": "День космонавтики",
+            "value": "space"
+          },
+          {
+            "label": "Первомай",
+            "value": "labour"
+          },
+          {
+            "label": "День знаний",
+            "value": "knowledge"
+          },
+          {
+            "label": "День музыки",
+            "value": "music"
+          },
+          {
+            "label": "День семьи",
+            "value": "family"
+          },
+          {
+            "label": "Пасха",
+            "value": "easter"
+          },
+          {
+            "label": "Вечерний салют",
+            "value": "fireworks"
+          }
+        ]
+      },
+      "snow": {
+        "order": 10,
+        "type": "slider",
+        "text": "Снег на земле (−1 автоматически)",
+        "value": -1,
+        "min": -1,
+        "max": 100,
+        "precision": 0,
+        "editable": true
+      },
+      "fxgroup": {
+        "order": 11,
+        "type": "group",
+        "text": "Анимация и нагрузка"
+      },
+      "quality": {
+        "order": 12,
+        "type": "combo",
+        "text": "Качество эффектов",
+        "value": "1",
+        "options": [
+          {
+            "label": "Обычное",
+            "value": "1"
+          },
+          {
+            "label": "Экономное",
+            "value": "0.5"
+          },
+          {
+            "label": "Высокое",
+            "value": "1.5"
+          }
+        ]
+      },
+      "fps": {
+        "order": 13,
+        "type": "slider",
+        "text": "Ограничение кадров в секунду",
+        "value": 24,
+        "min": 10,
+        "max": 60,
+        "precision": 0,
+        "editable": true
+      },
+      "lightning": {
+        "order": 14,
+        "type": "bool",
+        "text": "Вспышки молний",
+        "value": true
+      },
+      "aurora": {
+        "order": 15,
+        "type": "bool",
+        "text": "Северное сияние",
+        "value": true
+      },
+      "hallowdecor": {
+        "order": 16,
+        "type": "bool",
+        "text": "Хэллоуин · дом, пугало и луна",
+        "value": true
+      },
+      "haunting": {
+        "order": 17,
+        "type": "bool",
+        "text": "Хэллоуин · летучие мыши и дух озера",
+        "value": true
+      },
+      "pumpkincount": {
+        "order": 18,
+        "type": "slider",
+        "text": "Хэллоуин · тыквы",
+        "value": 20,
+        "min": 0,
+        "max": 20,
+        "precision": 0,
+        "editable": true
+      },
+      "costume": {
+        "order": 19,
+        "type": "combo",
+        "text": "Хэллоуин · костюмы",
+        "value": "auto",
+        "options": [
+          {
+            "label": "Разные",
+            "value": "auto"
+          },
+          {
+            "label": "Ведьма",
+            "value": "witch"
+          },
+          {
+            "label": "Вампир",
+            "value": "vampire"
+          },
+          {
+            "label": "Чёрный кот",
+            "value": "cat"
+          },
+          {
+            "label": "Тыквоголовый",
+            "value": "pumpkin"
+          },
+          {
+            "label": "Без костюмов",
+            "value": "off"
+          }
+        ]
+      },
+      "auroramode": {
+        "order": 20,
+        "type": "combo",
+        "text": "Источник сияния",
+        "value": "sim",
+        "options": [
+          {
+            "label": "Имитация",
+            "value": "sim"
+          },
+          {
+            "label": "Прогноз NOAA OVATION и Kp",
+            "value": "real"
+          }
+        ]
+      },
+      "auroranights": {
+        "order": 21,
+        "type": "slider",
+        "text": "Сияние, максимум ночей в месяц",
+        "value": 3,
+        "min": 0,
+        "max": 8,
+        "precision": 0,
+        "editable": true
+      },
+      "view": {
+        "order": 22,
+        "type": "combo",
+        "text": "Вид на бухту",
+        "value": "auto",
+        "options": [
+          {
+            "label": "По монитору",
+            "value": "auto"
+          },
+          {
+            "label": "Дом справа",
+            "value": "normal"
+          },
+          {
+            "label": "Дом слева",
+            "value": "mirror"
+          }
+        ]
+      },
+      "lake": {
+        "order": 23,
+        "type": "combo",
+        "text": "Поверхность озера",
+        "value": "auto",
+        "options": [
+          {
+            "label": "По сезону и температуре",
+            "value": "auto"
+          },
+          {
+            "label": "Открытая вода",
+            "value": "water"
+          },
+          {
+            "label": "Лёд",
+            "value": "ice"
+          }
+        ]
+      },
+      "breeze": {
+        "order": 24,
+        "type": "slider",
+        "text": "Ветер, м/с (−1 автоматически)",
+        "value": -1,
+        "min": -1,
+        "max": 25,
+        "precision": 0,
+        "editable": true
+      },
+      "happenings": {
+        "order": 25,
+        "type": "bool",
+        "text": "События в бухте",
+        "value": true
+      },
+      "frequency": {
+        "order": 26,
+        "type": "slider",
+        "text": "Частота событий, %",
+        "value": 100,
+        "min": 25,
+        "max": 200,
+        "precision": 0,
+        "editable": true
+      },
+      "interactive": {
+        "order": 27,
+        "type": "bool",
+        "text": "Отклик на курсор",
+        "value": true
+      },
+      "wildlife": {
+        "order": 28,
+        "type": "bool",
+        "text": "Птицы и светлячки",
+        "value": true
+      },
+      "layoutgroup": {
+        "order": 29,
+        "type": "group",
+        "text": "Раскладка виджетов"
+      },
+      "layoutprofile": {
+        "order": 30,
+        "type": "combo",
+        "text": "Профиль раскладки",
+        "value": "auto",
+        "options": [
+          {
+            "label": "По монитору",
+            "value": "auto"
+          },
+          {
+            "label": "Профиль 1",
+            "value": "1"
+          },
+          {
+            "label": "Профиль 2",
+            "value": "2"
+          },
+          {
+            "label": "Профиль 3",
+            "value": "3"
+          },
+          {
+            "label": "Профиль 4",
+            "value": "4"
+          }
+        ]
+      },
+      "opacity": {
+        "order": 31,
+        "type": "slider",
+        "text": "Непрозрачность виджетов, %",
+        "value": 100,
+        "min": 15,
+        "max": 100,
+        "precision": 0,
+        "editable": true
+      },
+      "timegroup": {
+        "order": 32,
+        "type": "group",
+        "text": "Часы"
+      },
+      "time": {
+        "order": 33,
+        "type": "bool",
+        "text": "Показывать",
+        "value": true
+      },
+      "timex": {
+        "order": 34,
+        "type": "slider",
+        "text": "По горизонтали, %",
+        "value": 50,
+        "min": 0,
+        "max": 100,
+        "precision": 0,
+        "editable": true
+      },
+      "timey": {
+        "order": 35,
+        "type": "slider",
+        "text": "По вертикали, %",
+        "value": 25,
+        "min": 0,
+        "max": 100,
+        "precision": 0,
+        "editable": true
+      },
+      "timesize": {
+        "order": 36,
+        "type": "slider",
+        "text": "Размер, %",
+        "value": 100,
+        "min": 40,
+        "max": 220,
+        "precision": 0,
+        "editable": true
+      },
+      "dategroup": {
+        "order": 37,
+        "type": "group",
+        "text": "Дата"
+      },
+      "date": {
+        "order": 38,
+        "type": "bool",
+        "text": "Показывать",
+        "value": true
+      },
+      "datex": {
+        "order": 39,
+        "type": "slider",
+        "text": "По горизонтали, %",
+        "value": 50,
+        "min": 0,
+        "max": 100,
+        "precision": 0,
+        "editable": true
+      },
+      "datey": {
+        "order": 40,
+        "type": "slider",
+        "text": "По вертикали, %",
+        "value": 35,
+        "min": 0,
+        "max": 100,
+        "precision": 0,
+        "editable": true
+      },
+      "datesize": {
+        "order": 41,
+        "type": "slider",
+        "text": "Размер, %",
+        "value": 100,
+        "min": 40,
+        "max": 220,
+        "precision": 0,
+        "editable": true
+      },
+      "weathergroup": {
+        "order": 42,
+        "type": "group",
+        "text": "Погода"
+      },
+      "weather": {
+        "order": 43,
+        "type": "bool",
+        "text": "Показывать",
+        "value": true
+      },
+      "weatherx": {
+        "order": 44,
+        "type": "slider",
+        "text": "По горизонтали, %",
+        "value": 50,
+        "min": 0,
+        "max": 100,
+        "precision": 0,
+        "editable": true
+      },
+      "weathery": {
+        "order": 45,
+        "type": "slider",
+        "text": "По вертикали, %",
+        "value": 39,
+        "min": 0,
+        "max": 100,
+        "precision": 0,
+        "editable": true
+      },
+      "weathersize": {
+        "order": 46,
+        "type": "slider",
+        "text": "Размер, %",
+        "value": 100,
+        "min": 40,
+        "max": 220,
+        "precision": 0,
+        "editable": true
+      },
+      "spectrumgroup": {
+        "order": 47,
+        "type": "group",
+        "text": "Аудиоспектр"
+      },
+      "spectrum": {
+        "order": 48,
+        "type": "bool",
+        "text": "Показывать",
+        "value": true
+      },
+      "gain": {
+        "order": 49,
+        "type": "slider",
+        "text": "Чувствительность, %",
+        "value": 100,
+        "min": 10,
+        "max": 250,
+        "precision": 0,
+        "editable": true
+      },
+      "spectrumx": {
+        "order": 50,
+        "type": "slider",
+        "text": "По горизонтали, %",
+        "value": 50,
+        "min": 0,
+        "max": 100,
+        "precision": 0,
+        "editable": true
+      },
+      "spectrumy": {
+        "order": 51,
+        "type": "slider",
+        "text": "По вертикали, %",
+        "value": 89,
+        "min": 0,
+        "max": 100,
+        "precision": 0,
+        "editable": true
+      },
+      "spectrumsize": {
+        "order": 52,
+        "type": "slider",
+        "text": "Размер, %",
+        "value": 100,
+        "min": 40,
+        "max": 220,
+        "precision": 0,
+        "editable": true
+      },
+      "trackgroup": {
+        "order": 53,
+        "type": "group",
+        "text": "Музыка"
+      },
+      "track": {
+        "order": 54,
+        "type": "bool",
+        "text": "Показывать",
+        "value": false
+      },
+      "trackx": {
+        "order": 55,
+        "type": "slider",
+        "text": "По горизонтали, %",
+        "value": 50,
+        "min": 0,
+        "max": 100,
+        "precision": 0,
+        "editable": true
+      },
+      "tracky": {
+        "order": 56,
+        "type": "slider",
+        "text": "По вертикали, %",
+        "value": 94,
+        "min": 0,
+        "max": 100,
+        "precision": 0,
+        "editable": true
+      },
+      "tracksize": {
+        "order": 57,
+        "type": "slider",
+        "text": "Размер, %",
+        "value": 100,
+        "min": 40,
+        "max": 220,
+        "precision": 0,
+        "editable": true
+      },
+      "sungroup": {
+        "order": 58,
+        "type": "group",
+        "text": "Восход и закат"
+      },
+      "sun": {
+        "order": 59,
+        "type": "bool",
+        "text": "Показывать",
+        "value": false
+      },
+      "sunx": {
+        "order": 60,
+        "type": "slider",
+        "text": "По горизонтали, %",
+        "value": 81,
+        "min": 0,
+        "max": 100,
+        "precision": 0,
+        "editable": true
+      },
+      "suny": {
+        "order": 61,
+        "type": "slider",
+        "text": "По вертикали, %",
+        "value": 16,
+        "min": 0,
+        "max": 100,
+        "precision": 0,
+        "editable": true
+      },
+      "sunsize": {
+        "order": 62,
+        "type": "slider",
+        "text": "Размер, %",
+        "value": 100,
+        "min": 40,
+        "max": 220,
+        "precision": 0,
+        "editable": true
+      },
+      "moongroup": {
+        "order": 63,
+        "type": "group",
+        "text": "Луна"
+      },
+      "moon": {
+        "order": 64,
+        "type": "bool",
+        "text": "Показывать",
+        "value": false
+      },
+      "moonx": {
+        "order": 65,
+        "type": "slider",
+        "text": "По горизонтали, %",
+        "value": 81,
+        "min": 0,
+        "max": 100,
+        "precision": 0,
+        "editable": true
+      },
+      "moony": {
+        "order": 66,
+        "type": "slider",
+        "text": "По вертикали, %",
+        "value": 23,
+        "min": 0,
+        "max": 100,
+        "precision": 0,
+        "editable": true
+      },
+      "moonsize": {
+        "order": 67,
+        "type": "slider",
+        "text": "Размер, %",
+        "value": 100,
+        "min": 40,
+        "max": 220,
+        "precision": 0,
+        "editable": true
+      },
+      "windgroup": {
+        "order": 68,
+        "type": "group",
+        "text": "Ветер и облачность"
+      },
+      "wind": {
+        "order": 69,
+        "type": "bool",
+        "text": "Показывать",
+        "value": false
+      },
+      "windx": {
+        "order": 70,
+        "type": "slider",
+        "text": "По горизонтали, %",
+        "value": 81,
+        "min": 0,
+        "max": 100,
+        "precision": 0,
+        "editable": true
+      },
+      "windy": {
+        "order": 71,
+        "type": "slider",
+        "text": "По вертикали, %",
+        "value": 30,
+        "min": 0,
+        "max": 100,
+        "precision": 0,
+        "editable": true
+      },
+      "windsize": {
+        "order": 72,
+        "type": "slider",
+        "text": "Размер, %",
+        "value": 100,
+        "min": 40,
+        "max": 220,
+        "precision": 0,
+        "editable": true
+      },
+      "yeargroup": {
+        "order": 73,
+        "type": "group",
+        "text": "Ход года"
+      },
+      "year": {
+        "order": 74,
+        "type": "bool",
+        "text": "Показывать",
+        "value": false
+      },
+      "yearx": {
+        "order": 75,
+        "type": "slider",
+        "text": "По горизонтали, %",
+        "value": 21,
+        "min": 0,
+        "max": 100,
+        "precision": 0,
+        "editable": true
+      },
+      "yeary": {
+        "order": 76,
+        "type": "slider",
+        "text": "По вертикали, %",
+        "value": 17,
+        "min": 0,
+        "max": 100,
+        "precision": 0,
+        "editable": true
+      },
+      "yearsize": {
+        "order": 77,
+        "type": "slider",
+        "text": "Размер, %",
+        "value": 100,
+        "min": 40,
+        "max": 220,
+        "precision": 0,
+        "editable": true
+      },
+      "notegroup": {
+        "order": 78,
+        "type": "group",
+        "text": "Своя надпись"
+      },
+      "note": {
+        "order": 79,
+        "type": "bool",
+        "text": "Показывать",
+        "value": false
+      },
+      "caption": {
+        "order": 80,
+        "type": "textinput",
+        "text": "Текст",
+        "value": "Моя заметка"
+      },
+      "notex": {
+        "order": 81,
+        "type": "slider",
+        "text": "По горизонтали, %",
+        "value": 50,
+        "min": 0,
+        "max": 100,
+        "precision": 0,
+        "editable": true
+      },
+      "notey": {
+        "order": 82,
+        "type": "slider",
+        "text": "По вертикали, %",
+        "value": 12,
+        "min": 0,
+        "max": 100,
+        "precision": 0,
+        "editable": true
+      },
+      "notesize": {
+        "order": 83,
+        "type": "slider",
+        "text": "Размер, %",
+        "value": 100,
+        "min": 40,
+        "max": 220,
+        "precision": 0,
+        "editable": true
+      },
+      "worldclockgroup": {
+        "order": 84,
+        "type": "group",
+        "text": "Вторые часы"
+      },
+      "worldclock": {
+        "order": 85,
+        "type": "bool",
+        "text": "Показывать",
+        "value": false
+      },
+      "worldzone": {
+        "order": 86,
+        "type": "combo",
+        "text": "Часовой пояс",
+        "value": "Europe/Moscow",
+        "options": [
+          {
+            "label": "Москва",
+            "value": "Europe/Moscow"
+          },
+          {
+            "label": "Калининград",
+            "value": "Europe/Kaliningrad"
+          },
+          {
+            "label": "Самара",
+            "value": "Europe/Samara"
+          },
+          {
+            "label": "Екатеринбург",
+            "value": "Asia/Yekaterinburg"
+          },
+          {
+            "label": "Омск",
+            "value": "Asia/Omsk"
+          },
+          {
+            "label": "Новосибирск",
+            "value": "Asia/Novosibirsk"
+          },
+          {
+            "label": "Иркутск",
+            "value": "Asia/Irkutsk"
+          },
+          {
+            "label": "Якутск",
+            "value": "Asia/Yakutsk"
+          },
+          {
+            "label": "Владивосток",
+            "value": "Asia/Vladivostok"
+          },
+          {
+            "label": "Магадан",
+            "value": "Asia/Magadan"
+          },
+          {
+            "label": "Петропавловск-Камчатский",
+            "value": "Asia/Kamchatka"
+          },
+          {
+            "label": "UTC",
+            "value": "UTC"
+          },
+          {
+            "label": "Лондон",
+            "value": "Europe/London"
+          },
+          {
+            "label": "Париж",
+            "value": "Europe/Paris"
+          },
+          {
+            "label": "Стамбул",
+            "value": "Europe/Istanbul"
+          },
+          {
+            "label": "Дубай",
+            "value": "Asia/Dubai"
+          },
+          {
+            "label": "Дели",
+            "value": "Asia/Kolkata"
+          },
+          {
+            "label": "Шанхай",
+            "value": "Asia/Shanghai"
+          },
+          {
+            "label": "Токио",
+            "value": "Asia/Tokyo"
+          },
+          {
+            "label": "Сидней",
+            "value": "Australia/Sydney"
+          },
+          {
+            "label": "Нью-Йорк",
+            "value": "America/New_York"
+          },
+          {
+            "label": "Чикаго",
+            "value": "America/Chicago"
+          },
+          {
+            "label": "Лос-Анджелес",
+            "value": "America/Los_Angeles"
+          },
+          {
+            "label": "Сан-Паулу",
+            "value": "America/Sao_Paulo"
+          }
+        ]
+      },
+      "worldclockx": {
+        "order": 87,
+        "type": "slider",
+        "text": "По горизонтали, %",
+        "value": 20,
+        "min": 0,
+        "max": 100,
+        "precision": 0,
+        "editable": true
+      },
+      "worldclocky": {
+        "order": 88,
+        "type": "slider",
+        "text": "По вертикали, %",
+        "value": 25,
+        "min": 0,
+        "max": 100,
+        "precision": 0,
+        "editable": true
+      },
+      "worldclocksize": {
+        "order": 89,
+        "type": "slider",
+        "text": "Размер, %",
+        "value": 100,
+        "min": 40,
+        "max": 220,
+        "precision": 0,
+        "editable": true
+      },
+      "countdowngroup": {
+        "order": 90,
+        "type": "group",
+        "text": "Дни до события"
+      },
+      "countdown": {
+        "order": 91,
+        "type": "bool",
+        "text": "Показывать",
+        "value": false
+      },
+      "eventtitle": {
+        "order": 92,
+        "type": "textinput",
+        "text": "Название события",
+        "value": "Событие"
+      },
+      "eventdate": {
+        "order": 93,
+        "type": "textinput",
+        "text": "Дата события (ГГГГ-ММ-ДД)",
+        "value": ""
+      },
+      "countdownx": {
+        "order": 94,
+        "type": "slider",
+        "text": "По горизонтали, %",
+        "value": 20,
+        "min": 0,
+        "max": 100,
+        "precision": 0,
+        "editable": true
+      },
+      "countdowny": {
+        "order": 95,
+        "type": "slider",
+        "text": "По вертикали, %",
+        "value": 33,
+        "min": 0,
+        "max": 100,
+        "precision": 0,
+        "editable": true
+      },
+      "countdownsize": {
+        "order": 96,
+        "type": "slider",
+        "text": "Размер, %",
+        "value": 100,
+        "min": 40,
+        "max": 220,
+        "precision": 0,
+        "editable": true
+      },
+      "quotesgroup": {
+        "order": 97,
+        "type": "group",
+        "text": "Курсы BTC и ETH"
+      },
+      "quotes": {
+        "order": 98,
+        "type": "bool",
+        "text": "Показывать",
+        "value": false
+      },
+      "quotesx": {
+        "order": 99,
+        "type": "slider",
+        "text": "По горизонтали, %",
+        "value": 20,
+        "min": 0,
+        "max": 100,
+        "precision": 0,
+        "editable": true
+      },
+      "quotesy": {
+        "order": 100,
+        "type": "slider",
+        "text": "По вертикали, %",
+        "value": 41,
+        "min": 0,
+        "max": 100,
+        "precision": 0,
+        "editable": true
+      },
+      "quotessize": {
+        "order": 101,
+        "type": "slider",
+        "text": "Размер, %",
+        "value": 100,
+        "min": 40,
+        "max": 220,
+        "precision": 0,
+        "editable": true
+      },
+      "endgroup": {
+        "order": 102,
+        "type": "groupend",
+        "text": ""
+      },
+      "credits": {
+        "order": 103,
+        "type": "text",
+        "text": "Погода от [Open-Meteo](https://open-meteo.com/). В режиме «Open-Meteo» сервис получает указанные координаты. Если вы закрыли редактор, выключите и снова включите его переключатель."
+      }
+    },
+    "supportsaudioprocessing": true
+  }
+}
