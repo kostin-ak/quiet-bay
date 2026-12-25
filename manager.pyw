@@ -1,6 +1,5 @@
 import argparse
 import base64
-from studio import baypack
 import ctypes
 import json
 import hashlib
@@ -16,9 +15,12 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import unquote, urlsplit
 import webbrowser
 
+from studio import shipped, baypack, blockpack, collection, installation
+
 ROOT = Path(__file__).resolve().parent
-INSTALLED = Path(r'C:\Program Files\Wallpaper Engine\projects\myprojects\QuietBay')
 LIMIT = 1048576
+BUILDER_ENDPOINTS = {'/api/blocks/export', '/api/blocks/unpack', '/api/blocks/save',
+                     '/api/scenes/export', '/api/scenes/unpack', '/api/scenes/wallpaper'} | collection.ENDPOINTS
 
 
 def monitors():
@@ -63,6 +65,7 @@ def read_settings(root):
             if isinstance(value, dict):
                 value.pop('__monitors', None)
                 value.pop('__rigs', None)
+                value.pop('__blocks', None)
                 return value
     except (OSError, ValueError):
         pass
@@ -122,16 +125,30 @@ def pack_characters(root, target=None):
     return revision
 
 
+def block_bundle(root):
+    catalog = blockpack.catalog(root)
+    blocks = (catalog.blocks[key] for key in sorted(catalog.blocks))
+    return blockpack.blocks_script(blocks, catalog.templates)
+
+
+def pack_blocks(root, target=None, *, bundle=None):
+    data, revision = bundle if bundle is not None else block_bundle(root)
+    atomic_write(target or root, 'blocks.js', data)
+    return revision
+
+
 class StudioServer(ThreadingHTTPServer):
     # Edge opens parallel connections for editor scripts and the embedded landscape.
     # The default TCP backlog of five can drop a script during a cold Windows launch.
     request_queue_size = 64
 
 
-def make_server(root=ROOT, installed=INSTALLED):
+def make_server(root=ROOT, installed=None):
     root = Path(root).resolve()
-    installed = Path(installed)
+    installed = installation.find_installed(root) if installed is None else Path(installed).resolve()
     pack_characters(root)
+    pack_blocks(root)
+    builtins = shipped.prepare(root, atomic_write)
     token = secrets.token_urlsafe(32)
     lock = threading.Lock()
     activity = [time.monotonic()]
@@ -172,38 +189,108 @@ def make_server(root=ROOT, installed=INSTALLED):
                     return self.reply(403, {})
                 with lock:
                     return self.reply(200, {'settings': read_settings(root), 'monitors': monitors(), 'packs': 2})
+            # The preview gets its profile via the authenticated settings API.
+            # Do not expose local settings as a public script on the loopback server.
+            if path == '/settings.local.js':
+                return self.reply(200,b'window.BaySettings({});', 'application/javascript')
             if chr(92) in path or chr(0) in path or any(p in ('.', '..') or p.startswith('.') for p in path.split('/') if p):
                 return self.reply(404, {})
             try:
                 target = (root / path.lstrip('/')).resolve()
                 target.relative_to(root)
-                if target.suffix.lower() not in {'.html', '.js', '.css', '.jpg'} or not target.is_file():
+                if target.name.lower().endswith('.local.js') or target.suffix.lower() not in {'.html', '.js', '.css', '.jpg'} or not target.is_file():
                     return self.reply(404, {})
                 data = target.read_bytes()
             except (OSError, ValueError):
                 return self.reply(404, {})
             return self.reply(200, data, mimetypes.guess_type(str(target))[0] or 'application/octet-stream')
 
+        def builder_post(self, endpoint, data):
+            if endpoint in collection.ENDPOINTS:
+                # Import changes the Studio library. Applying it to live displays stays explicit.
+                def refresh_library():
+                    return {'revision': pack_blocks(root), 'rigs': pack_characters(root) or ''}
+
+                result = collection.request(root, endpoint, data, refresh_library)
+                if endpoint == '/api/packs/list' and builtins:
+                    result['builtin'] = builtins
+                if isinstance(result, bytes):
+                    return self.reply(200, result, 'application/zip')
+                return self.reply(200, result)
+            if endpoint == '/api/blocks/unpack':
+                archive = blockpack.decode_base64(data.get('archive'), blockpack.MAX_BLOCK)
+                return self.reply(200, {'block': blockpack.unpack_block(archive)})
+            if endpoint == '/api/blocks/export':
+                return self.reply(200, blockpack.pack_block(data.get('block')), 'application/zip')
+            if endpoint == '/api/blocks/save':
+                batch = 'blocks' in data
+                blockpack.require(data.keys() <= ({'blocks'} if batch else {'block', 'prior'}),
+                                  'Неверный запрос на сохранение блока')
+
+                def publish():
+                    bundle = block_bundle(root)
+                    revision = pack_blocks(root, bundle=bundle)
+                    if installation.has_marker(installed):
+                        try:
+                            pack_blocks(root, installed, bundle=bundle)
+                        except OSError:
+                            pass
+                    return revision
+
+                blocks = data.get('blocks') if batch else [data.get('block')]
+                saved, revision = blockpack.save_local(root, blocks, data.get('prior'), publish)
+                result = {'blocks': saved} if batch else {'block': saved[0]}
+                return self.reply(200, {**result, 'revision': revision})
+            catalog = blockpack.catalog(root)
+            if endpoint == '/api/scenes/export':
+                archive = blockpack.pack_scene(data.get('project'), catalog.blocks, data.get('blocks', []))
+                return self.reply(200, archive, 'application/zip')
+            if endpoint == '/api/scenes/wallpaper':
+                from studio import export_runtime
+                blockpack.require(data.keys() <= {'project', 'blocks', 'include_characters'},
+                                  'Неверный запрос на экспорт обоев')
+                try:
+                    archive = blockpack.pack_wallpaper(root, data.get('project'), catalog.blocks,
+                                                       data.get('blocks', []),
+                                                       include_characters=data.get('include_characters', []))
+                except export_runtime.CharacterConsent as exc:
+                    return self.reply(400, {'error': str(exc), 'required_characters': exc.characters})
+                return self.reply(200, archive, 'application/zip')
+            archive = blockpack.decode_base64(data.get('archive'), blockpack.MAX_SCENE)
+            project, blocks = blockpack.unpack_scene(archive)
+            project, blocks = blockpack.remap_scene(project, blocks, catalog.blocks, catalog.occupied)
+            return self.reply(200, {'project': project, 'blocks': blocks})
+
         def do_POST(self):
             endpoint = urlsplit(self.path).path
-            if endpoint not in ('/api/settings', '/api/character', '/api/unpack', '/api/export'):
+            builder_request = endpoint in BUILDER_ENDPOINTS
+            if not builder_request and endpoint not in ('/api/settings', '/api/character', '/api/unpack', '/api/export'):
                 return self.reply(404, {})
             if not self.authorized():
                 return self.reply(403, {})
             if self.headers.get_content_type() != 'application/json':
                 return self.reply(415, {})
             try:
-                length = int(self.headers.get('Content-Length', '-1'))
-                if length < 0 or length > LIMIT:
-                    return self.reply(413, {})
+                try:
+                    length = int(self.headers.get('Content-Length', '-1'))
+                except ValueError:
+                    return self.reply(400, {'error': 'Неверный размер запроса'} if builder_request else {})
+                limit = blockpack.MAX_REQUEST if builder_request else LIMIT
+                if endpoint in collection.ENDPOINTS:
+                    limit = collection.MAX_REQUEST
+                if length < 0 or length > limit:
+                    return self.reply(413, {'error': 'Слишком большой запрос'} if builder_request else {})
                 self.connection.settimeout(10)
                 data = self.rfile.read(length)
                 if len(data) != length:
                     return self.reply(400, {})
-                settings = json.loads(data, parse_constant=lambda value: (_ for _ in ()).throw(ValueError()))
+                settings = (blockpack.read_json(data) if builder_request else
+                            json.loads(data, parse_constant=blockpack.invalid_constant))
                 if not isinstance(settings, dict):
                     return self.reply(400, {})
                 with lock:
+                    if builder_request:
+                        return self.builder_post(endpoint, settings)
                     if endpoint == '/api/unpack':
                         svg = baypack.checked(base64.b64decode(settings.get('archive',''), validate=True))
                         return self.reply(200, {'svg':svg})
@@ -251,25 +338,32 @@ def make_server(root=ROOT, installed=INSTALLED):
                         pack_characters(root)
                         return self.reply(200, {'ok': True,'svg':normal})
                     settings.pop('__rigs', None)
+                    settings.pop('__blocks', None)
                     settings.pop('__monitors', None)
                     stored = {**settings, '__monitors': monitors()}
                     revision = pack_characters(root)
                     if revision:
                         stored['__rigs'] = revision
+                    bundle = block_bundle(root)
+                    stored['__blocks'] = pack_blocks(root, bundle=bundle)
                     write_settings(root, stored)
                     synced = False
-                    if (installed / '.quiet-bay').is_file():
+                    if installation.has_marker(installed):
                         try:
                             pack_characters(root, installed)
+                            pack_blocks(root, installed, bundle=bundle)
                             write_settings(installed, stored)
                             synced = True
                         except OSError:
                             pass
                 return self.reply(200, {'ok': True, 'installed': synced})
-            except (ValueError, UnicodeError):
-                return self.reply(400, {})
+            except blockpack.Conflict as exc:
+                return self.reply(409, {'error': str(exc)})
+            except (ValueError, UnicodeError) as exc:
+                return self.reply(400, {'error': str(exc)} if builder_request else {})
             except OSError:
-                return self.reply(500, {'ok': False})
+                result = {'error': 'Не удалось прочитать или сохранить архив'} if builder_request else {'ok': False}
+                return self.reply(500, result)
 
     server = StudioServer(('127.0.0.1', 0), Handler)
     server.daemon_threads = True
@@ -297,6 +391,8 @@ def main():
         pass
     if args.pack:
         pack_characters(ROOT)
+        pack_blocks(ROOT)
+        shipped.prepare(ROOT, atomic_write)
         return
     server = make_server()
     print(server.panel_url, flush=True)

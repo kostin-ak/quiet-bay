@@ -7,7 +7,7 @@ const { chromium } = require('playwright-core'),
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'bay-editor-'));
 const root = path.resolve(__dirname, '..');
 for (const file of fs.readdirSync(root))
-  if (/\.(js|html|css|pyw|py)$/.test(file) || ['src','studio','scenarios','characters'].includes(file))
+  if (/\.(js|html|css|pyw|py)$/.test(file) || ['src','content','studio','scenarios','characters','blocks'].includes(file))
     fs.cpSync(path.join(root, file), path.join(tmp, file), { recursive: true });
 fs.writeFileSync(path.join(tmp, 'settings.local.js'), 'window.BaySettings({});');
 const fake = path.join(tmp, 'fake');

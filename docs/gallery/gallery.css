@@ -3,6 +3,7 @@
   --soft: #acc1cd;
   --accent: #9ce3d8;
   --line: #9bc6dc30;
+  --world: var(--accent);
   background: #0b141d;
   color: #f2f6fa;
   font:
@@ -38,6 +39,21 @@ button {
   outline: 3px solid var(--accent);
   outline-offset: 4px;
 }
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 4;
+  transform: translateY(-160%);
+  padding: 9px 14px;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #102731;
+}
+.skip-link:focus {
+  transform: none;
+  color: #102731;
+}
 header,
 footer,
 .brand,
@@ -59,14 +75,39 @@ header {
   font-weight: 600;
   letter-spacing: -0.04em;
   margin-right: auto;
+  white-space: nowrap;
 }
-.brand svg {
-  color: var(--accent);
+.brand img {
+  flex: 0 0 auto;
+}
+.site-links {
+  gap: clamp(5px, 1.6vw, 22px);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  font-size: 14px;
+}
+.site-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 36px;
+  padding: 4px 5px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+.language-nav {
+  justify-self: end;
 }
 .repo,
 footer {
   color: var(--soft);
   font-size: 14px;
+}
+.site-links .repo {
+  border-left: 1px solid var(--line);
+  padding-left: 12px;
+  border-radius: 0 6px 6px 0;
 }
 nav {
   padding: 3px;
@@ -295,6 +336,38 @@ dialog svg {
     gap: 8px;
   }
 }
+@media (max-width: 650px) {
+  header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 5px 12px;
+    padding: 12px 0 6px;
+  }
+  .brand {
+    font-size: 19px;
+  }
+  .brand img {
+    width: 35px;
+    height: 35px;
+  }
+  .site-links {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    gap: 16px;
+  }
+  .site-links a {
+    padding-inline: 5px;
+  }
+  .site-links .repo {
+    margin-left: auto;
+    border-left: 0;
+  }
+}
+@media (max-width: 410px) {
+  .site-links .repo {
+    display: none;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .picture img {
     transition: none;
@@ -332,8 +405,8 @@ dialog svg {
   line-height: 1;
   color: var(--accent);
 }
-section {
-  scroll-margin-top: 76px;
+:is(section, #events) {
+  scroll-margin-top: calc(var(--chapter-height, 56px) + 20px);
 }
 .matrix {
   margin-top: 58px;
@@ -371,9 +444,6 @@ section {
     grid-area: 1/4/3/5;
     margin: 0;
   }
-  section {
-    scroll-margin-top: 104px;
-  }
   .matrix {
     margin-top: 36px;
   }
@@ -387,7 +457,7 @@ section {
   #chapters {
     position: static;
   }
-  section {
+  :is(section, #events) {
     scroll-margin-top: 10px;
   }
 }

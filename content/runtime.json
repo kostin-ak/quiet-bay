@@ -1,0 +1,14 @@
+{
+  "vector": [],
+  "particles": [
+    "content/effects/particles.js"
+  ],
+  "train": [
+    "content/bay/landscape/palette.js",
+    "content/bay/transport/railway.js"
+  ],
+  "rail-line": [
+    "content/bay/landscape/palette.js",
+    "content/bay/transport/railway.js"
+  ]
+}

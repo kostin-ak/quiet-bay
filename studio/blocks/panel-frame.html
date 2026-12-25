@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src 'none'; font-src data:; connect-src 'none'; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root{color-scheme:dark;font:13px 'Segoe UI',sans-serif;color:#f1f7ff;--mint:#71dec0}
+    *{box-sizing:border-box}body{margin:0;overflow-wrap:anywhere}button,input,select{font:inherit;max-width:100%;accent-color:var(--mint)}
+    button{border:1px solid #477686;border-radius:6px;padding:.5em 1em;color:inherit;background:#203349;cursor:pointer}
+  </style>
+</head>
+<body>
+  <main id="panel"></main>
+  <script>
+    'use strict';
+    // The parent transfers a fresh port only after the user permits this panel.
+    // The iframe has an opaque origin. No session token is used in this document.
+    addEventListener('message',function bootstrap(event) {
+      if(event.source!==parent || event.data?.type!=='bay-panel' || !event.ports[0])return;
+      removeEventListener('message',bootstrap);
+      const bridge=event.ports[0],root=document.getElementById('panel');
+      const send=data=>bridge.postMessage(data);
+      const {html,css,js}=event.data.source;
+      const listeners=new Set();
+      let state=event.data.state;
+      const report=err=>send({op:'error',message:String(err?.message||err).slice(0,320)});
+      addEventListener('error',e=>report(e.error||e.message));
+      addEventListener('unhandledrejection',e=>report(e.reason));
+      const api=Object.freeze({
+        version:1,
+        get values(){return Object.freeze({...state.values});},
+        get env(){return Object.freeze({...state.env});},
+        get:key=>state.values[key],
+        has:key=>state.keys.includes(key),
+        set:(key,value)=>send({op:'patch',patch:{[key]:value}}),
+        patch:values=>send({op:'patch',patch:values}),
+        invoke:key=>send({op:'invoke',key}),
+        onChange(fn){
+          if(typeof fn!=='function')throw TypeError('Expected a function');
+          listeners.add(fn);fn(api.values,api.env);
+          return ()=>listeners.delete(fn);
+        },
+        bind(key,selector){
+          const input=typeof selector==='string'?root.querySelector(selector):selector;
+          if(!input)throw Error('Missing input for '+key);
+          const change=()=>api.set(key,input.type==='checkbox'?input.checked:
+            ['number','range'].includes(input.type)?input.valueAsNumber:input.value);
+          input.addEventListener('input',change);
+          const detach=api.onChange(values=>{
+            input.disabled=!api.has(key);
+            if(input.type==='checkbox')input.checked=!!values[key];
+            else if(input!==document.activeElement&&values[key]!=null)input.value=values[key];
+          });
+          return ()=>{detach();input.removeEventListener('input',change);};
+        },
+        resize:height=>send({op:'resize',height}),
+      });
+      Object.defineProperty(window,'SceneHarbor',{value:api});
+      Object.defineProperty(window,'QuietBay',{value:api}); // Compatibility with pre-rename panels.
+      bridge.onmessage=e=>{
+        if(e.data?.type!=='state')return;
+        state=e.data.state;
+        for(const fn of listeners)try{fn(api.values,api.env);}catch(err){report(err);}
+      };
+      const styles=document.createElement('style');styles.textContent=css;document.head.append(styles);
+      const template=document.createElement('template');template.innerHTML=html;
+      for(const node of template.content.querySelectorAll('script,iframe,object,embed,base,meta,link'))node.remove();
+      for(const node of template.content.querySelectorAll('*'))for(const attr of [...node.attributes])
+        if(/^on/i.test(attr.name))node.removeAttribute(attr.name);
+      root.append(template.content);
+      document.addEventListener('click',e=>{if(e.target.closest?.('a'))e.preventDefault();},true);
+      document.addEventListener('submit',e=>e.preventDefault(),true);
+      if(js){
+        const script=document.createElement('script');
+        script.textContent=js;
+        document.body.append(script);
+      }
+      new ResizeObserver(()=>api.resize(Math.ceil(root.getBoundingClientRect().height)+8)).observe(root);
+      send({op:'ready'});
+    });
+  </script>
+</body>
+</html>

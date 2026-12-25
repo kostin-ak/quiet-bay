@@ -1,12 +1,12 @@
-# Quiet Bay user and creator guide
+# Scene Harbor user and creator guide
 
-[Project home](../README.md) · [Русская версия](../README.ru.md)
+[Project home](../README.md) · [Русская версия](guide.ru.md)
 
-Quiet Bay is a web wallpaper for Wallpaper Engine on Windows. The landscape uses a 16:9 composition. Studio and the wallpaper controls currently use Russian labels. This guide pairs them with English instructions.
+Scene Harbor is a wallpaper engine and visual editor for Wallpaper Engine on Windows. It comes with seven 16:9 worlds, including Quiet Bay. Studio and the wallpaper controls currently use Russian labels. This guide pairs them with English instructions.
 
-## Choose how to run Quiet Bay
+## Choose how to run Scene Harbor
 
-Extract the `QuietBay-*.zip` release archive into a writable directory. If you cloned the repository, run `python manager.pyw --pack` first to generate the character library. Use Python 3.12 for the installation and editing steps.
+Extract the `SceneHarbor-*.zip` release archive into a writable directory. If you cloned the repository, run `python manager.pyw --pack` first to generate the character, scene and panel libraries. Use Python 3.12 for the installation and editing steps.
 
 | Goal | How to start |
 | --- | --- |
@@ -19,7 +19,7 @@ The manager uses the Python standard library. It serves Studio on the local loop
 
 ### Install on Windows
 
-Open PowerShell in the project root. Running the installer without a monitor list applies Quiet Bay to **all connected displays**.
+Open PowerShell in the project root. Running the installer without a monitor list applies the current profile to **all connected displays**.
 
 ```powershell
 .\install.ps1
@@ -27,7 +27,7 @@ Open PowerShell in the project root. Running the installer without a monitor lis
 
 To target only the first display, use `.\install.ps1 -Monitors 0`. To select a different Wallpaper Engine folder, supply `-Engine` followed by the full path to the directory containing `wallpaper64.exe` in quotes.
 
-The installer rebuilds the scenario list and character bundle, copies the runtime to `projects/myprojects/QuietBay` inside Wallpaper Engine and verifies the copied files. It preserves the installed settings on subsequent runs. The hidden marker `.quiet-bay` identifies a managed installation. If the installer reports an unrelated directory, check its contents before choosing a destination.
+The installer rebuilds the scenario list and character bundle, copies the runtime to `projects/myprojects/SceneHarbor` inside Wallpaper Engine and verifies the copied files. It keeps an existing managed `QuietBay` directory and preserves the installed settings on subsequent runs. Use `-FilesOnly` to copy files without switching wallpapers. The installer remembers a custom folder for Studio and the desktop helper in `installation.local.json`. To switch back, choose another wallpaper in Wallpaper Engine or use `-Restore -RestoreProject "Folder name"` for a local project. The hidden marker `.quiet-bay` identifies a managed installation. If the installer reports an unrelated directory, check its contents before choosing a destination.
 
 ### Save an edit
 
@@ -36,7 +36,37 @@ The installer rebuilds the scenario list and character bundle, copies the runtim
 3. Click **Применить** (apply). The manager writes `settings.local.js`. A connected installation normally sees changes within five seconds while running. Show the desktop if Wallpaper Engine has paused it.
 4. To remove overrides for one section, choose **Наследовать** (inherit) and apply again.
 
-Check the save message. If Studio only saved the source copy, verify the installed destination. With a custom Wallpaper Engine folder, check the installation paths in `manager.pyw` and `windows/desktop_lens.pyw`. Both must point at the managed QuietBay directory. Keep `settings.local.js` private when sharing a project. It can contain your location and monitor preferences.
+Check the save message. If Studio only saved the source copy, verify the installed destination. If the application moved, run the installer again with `-Engine` and `-FilesOnly` from this same directory. Keep `settings.local.js` private when sharing a project. It can contain your location and monitor preferences.
+
+## Build a scene
+
+Press **B** or choose **Конструктор** (builder). The title above **Слои** (layers) opens the template picker. Try [Fjord Station in the gallery](https://kostin-ak.github.io/scene-harbor/?world=rail&episode=green-signal&light=dusk#world-fjord) and download the editable scene from its section. The same template ships with Studio.
+
+![Choosing a starting project in Studio](images/studio-worlds.jpg)
+
+1. Select **Все экраны** (all screens) to set the fallback, or a particular screen to edit its own scene. Each screen with a project keeps an independent copy. **Проект** (project) lets you copy from another display, switch between displays or restore inheritance. Copying a scene creates a snapshot.
+2. Open **Блоки** (blocks) and search by label, group or identifier. Click a block to add it. Choose **Свой блок** for vector art and custom controls. Drag on the canvas to position a layer. Use the handles for scaling and rotation. Ctrl+D duplicates a selection. The arrows nudge it. Ctrl+Z undoes an edit.
+3. Reorder layers in **Слои**. Link a child to a parent to inherit its motion, opacity and visibility. Set the stacking order separately. Lock a background to keep it out of the way while positioning a person or a small prop.
+4. Open **Сезон, время и погода** (variants) for the selected layer. Choices within one condition are alternatives, different conditions must match together. Later matching variants override earlier values. To use a manual value in place of a shipped variant, disable the original rules on that instance. Use **Формулы слоя** (formulas) for continuous changes like rotation, color and drift.
+5. The month, hour and weather controls below the canvas are temporary. To keep them on the desktop, choose **Проект → Условия на этом экране**. **Проверка** (test) sends pointer input to the scene. **Править** (edit) restores the selection handles.
+
+![Inspecting Lantern Reef and the block library](images/studio-reef.jpg)
+
+### Events and routes
+
+Choose an object, select an effect next to **+ Событие** (add event) and open the event card under the canvas. Set a trigger, its source, duration and conditions. Add tracks for different targets. Move their start and end points or scrub the playhead to check the timing. A preview of a property change is reversible. Scrubbing skips commands that place an object or start a story.
+
+Try the red signal in Fjord Station. In test mode, click it to start the express. In edit mode, select the train. Under **Маршрут и отправление** (route and departure), choose a track or use a custom path. Move the two amber handles to bend the shared line. All trains attached to it follow that curve. The red express, steam, night, freight and local trains are separate blocks. Set the train's motion to match the source of its movement, such as a recurring service or an event track.
+
+**Сценарии** (stories) becomes available when the scene contains the Quiet Bay story system. Use it for multiple actors, their gestures, conditions and linked stories. Save a route or timeline as `.bayevent` to reuse it. A route can refer to an earlier story and can require the track, prop or actor system. The exporter collects linked layers and event dependencies. Use [a pack](collections.en.md) to include custom character files with your scenes.
+
+### Save, share and import
+
+- **Файлы → Сохранить проект** downloads a `.bayscene` archive. **Открыть архив** replaces the current composition. **Добавить из другой сцены** merges it with your existing layers. Undo lets you check the result before applying.
+- **Проект → Оформление в архиве** lets you opt into the palette, tree, cat, yard and widget appearance groups on compatible scenes. Subsequent visual edits stay in the project. Clearing a checkbox restores the display's look. Nicknames, note text, calendar entries and coordinates remain private. Any text you type into layers or scripts is part of the project.
+- **Файлы → Экспорт в Wallpaper Engine** builds a standalone ZIP with local runtime assets. Extract it and open `index.html` in the Wallpaper Engine editor. Its conditions start offline. A pure vector project omits the Quiet Bay simulation and character library. If a custom model is required, Studio asks before embedding it.
+- **Паки** (packs) lets you inspect a collection, install it into the local library or build your own. Try [Gallery Studies](https://kostin-ak.github.io/scene-harbor/player/downloads/studies.baypack), then search the template picker for `oasismoon`. Installing a pack leaves your desktop unchanged until you apply a scene.
+- The [Sky Atlas example](../content/panels/sky-atlas/) is an HTML, CSS and JavaScript Studio panel with named bindings. The panel runs only after you enable it. Review its source first. See the [panel guide](panels.en.md) and [extension model](architecture.en.md).
 
 ## Set up your desktop
 
@@ -96,7 +126,7 @@ To make a sequel, use **Условия → После какого сценар�
 | **Кот** (cat) | Pick a household pet, coat and temperament for the selected screen. |
 | **Участок** (yard) | Preview planting, watering, weeding, harvesting or snow clearing. Adjust snowman settling and melting. |
 | **Ёлка** (holiday tree) | Change the lights, baubles, topper, presents and display period. |
-| **Горная железная дорога** (mountain railway scenario) | Choose trains and their appearance. |
+| **Маршрут и отправление** (select a train layer) | Assign a track, direction, service or manual event. |
 
 Restart an animal's preview after changing the month to refresh coat and antler stages. For a winter test, search for **Житель с лопатой** (resident with a shovel). To inspect a power flicker, preview **Перебои света после молнии**. The test flash alone only demonstrates lighting.
 
@@ -156,13 +186,15 @@ World.register({
 
 Run `.\tools/sync-scenarios.ps1` before previewing locally. Reinstall to update the desktop copy. Scenario scripts execute as code, so only install trusted files. The canvas uses 1920 × 1080 world coordinates. Time is in seconds. The complete signatures are `start(state, world)` and `draw(context, state, age, dt, world)`. Return `false` to end the scene.
 
-For a new state rule, start with `src/core/state.js`. Static landscape drawing lives in `src/landscape/art.js` and `src/landscape/shore.js`. The animation loop lives in `src/core/app.js`. For a text widget, extend `Layout` in `src/core/schema.js`, call `show` in `src/widgets/widgets.js`, then run `node tools/build.cjs` to regenerate `project.json` and reinstall.
+The [extension guide](architecture.en.md) explains how to add a content module. When changing a trusted source file, run `npm run build` to refresh the archived copies before reinstalling.
 
 ## Keyboard reference
 
 | Keys | Studio action |
 | --- | --- |
 | F1 | Open command help |
+| B | Switch to the builder |
+| Ctrl+D | Duplicate a layer in the builder |
 | Ctrl+F | Find a scenario |
 | Ctrl+Enter | Start or stop a preview |
 | Space | Pause or resume |
@@ -171,4 +203,4 @@ For a new state rule, start with `src/core/state.js`. Static landscape drawing l
 | Ctrl+Z / Ctrl+Y | Undo / redo |
 | Ctrl+S | Apply the profile |
 
-If animation is expensive, try **Экономное** (economy) and 15 FPS. Quiet Bay respects the lower of its own frame limit and Wallpaper Engine's limit. For a local measurement, run `.\tests\measure.ps1 -Seconds 15 -Runs 3 -ShowDesktop` in PowerShell. This temporarily minimizes windows. Keep the same screens visible when comparing runs.
+If animation is expensive, try **Экономное** (economy) and 15 FPS. Scene Harbor respects the lower of its own frame limit and Wallpaper Engine's limit. For a local measurement, run `.\tests\measure.ps1 -Seconds 15 -Runs 3 -ShowDesktop` in PowerShell. This temporarily minimizes windows. Keep the same screens visible when comparing runs.

@@ -1,16 +1,21 @@
 {
-  "name": "quiet-bay",
-  "version": "0.1.2",
+  "name": "scene-harbor",
+  "version": "0.2.0",
   "private": true,
   "license": "MPL-2.0",
   "author": "Alex Kostin",
   "scripts": {
-    "build": "node tools/build.cjs && python manager.pyw --pack && pwsh -NoProfile -File tools/sync-scenarios.ps1",
+    "build": "node tools/build.cjs && pwsh -NoProfile -File tools/sync-scenarios.ps1 && python -B tools/blocks.py && node tools/worlds/build.cjs && python -B tools/packs.py && python -B manager.pyw --pack",
     "test": "node --test tests/*.test.cjs",
-    "test:browser": "node tests/trips.cjs && node tests/people.cjs && node tests/zoom.cjs && node tests/crossing.cjs && node tests/lightning.cjs && node tests/gallery.cjs",
+    "test:browser": "npm run gallery:player && node tests/preview.cjs && node tests/gallery-player.cjs && node tests/episodes.cjs && node tests/trips.cjs && node tests/people.cjs && node tests/zoom.cjs && node tests/crossing.cjs && node tests/lightning.cjs && node tests/gallery.cjs",
     "test:studio": "node tests/designer.cjs && node tests/editor.cjs",
-    "gallery": "node tools/gallery.cjs",
-    "package": "python tools/package.py"
+    "profile:scenes": "node tests/scene-profile.cjs",
+    "gallery": "node tools/gallery.cjs && node tools/gallery-builder.cjs && npm run gallery:player",
+    "package": "python tools/package.py",
+    "test:python": "python -B -m unittest discover -s tests -p \"*_test.py\"",
+    "test:builder": "node tests/blocks.cjs && node tests/appearance.cjs && node tests/quick.cjs && node tests/idle.cjs && node tests/studio-shell.cjs && node tests/block-designer.cjs && node tests/trains.cjs && node tests/fjord.cjs && node tests/rail-editor.cjs && node tests/sky.cjs && node tests/sky-atlas.cjs && node tests/particles-browser.cjs && node tests/collections.cjs && node tests/scene-cards.cjs && node tests/web-panels.cjs && node tests/project-stories.cjs && node tests/standalone.cjs",
+    "test:extended": "node tests/browser.cjs && node tests/world-browser.cjs && node tests/stories.cjs",
+    "gallery:player": "python -B tools/gallery-player.py"
   },
   "devDependencies": {
     "playwright-core": "1.66.1"

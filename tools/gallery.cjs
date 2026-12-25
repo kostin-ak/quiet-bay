@@ -81,11 +81,24 @@ fs.mkdirSync(out, { recursive: true });
       await capture('special-christmas', 12, 'evening', 'snow', 'winter');
     }
     const matrices = require('./gallery-scenes.cjs');
+    const catalogue = new Map((await page.evaluate(() => World.catalog())).map(s=>[s.id,s]));
+    const forMonth = month => ['winter','spring','summer','autumn'][Math.floor(month % 12 / 3)];
     for (const group of matrices) {
       for (const row of group.rows)
         for (const cell of row.cells) {
           const { file, shot } = cell;
           delete cell.shot;
+          if(group.id==='weather') {
+            cell.live={world:'bay',weather:shot[2],light:shot[1],season:forMonth(shot[0])};
+          } else {
+            const d=catalogue.get(file);
+            const [month,hour,weather='clear']=d.sample;
+            const light=hour<5||hour>=21?'night':hour<8?'dawn':hour>=18?'dusk':'day';
+            cell.live={world:'bay',episode:file,light,weather,season:forMonth(month)};
+            const [,x,y,z]=shot;
+            cell.preset={month,focus:[x,y,Math.round(Math.min(z*.73,5)*10)/10]};
+            if(d.festival)cell.preset.festival=d.festival;
+          }
           if (requested.size && !requested.has(file)) continue;
           if (group.id === 'weather') {
             await capture(file, ...shot);

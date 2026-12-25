@@ -4,7 +4,7 @@ const test = require('node:test'),
   vm = require('node:vm');
 const ctx = vm.createContext({});
 for (const name of ['schema', 'calendar', 'state'])
-  vm.runInContext(fs.readFileSync(require.resolve('../src/' + (name === 'geomagnetic' ? 'weather/' : 'core/') + name + '.js'), 'utf8'), ctx);
+  vm.runInContext(fs.readFileSync(require.resolve('../content/environment/' + name + '.js'), 'utf8'), ctx);
 const bay = vm.runInContext('Bay', ctx);
 const state = (when, opts = {}, report = null, pack = 0) =>
   bay.resolve(new Date(when), { ...bay.defaults, ...opts }, report, pack);
@@ -95,7 +95,7 @@ test('thermal lake follows sustained weather without changing observations for p
     },
   });
   for (const name of ['schema', 'calendar', 'state'])
-    vm.runInContext(fs.readFileSync(require.resolve('../src/' + (name === 'geomagnetic' ? 'weather/' : 'core/') + name + '.js'), 'utf8'), context);
+    vm.runInContext(fs.readFileSync(require.resolve('../content/environment/' + name + '.js'), 'utf8'), context);
   const b = vm.runInContext('Bay', context);
   const start = Date.UTC(2026, 6, 15);
   const resolve = (hours, temp, opts = {}, stale = false) =>

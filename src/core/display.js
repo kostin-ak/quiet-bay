@@ -10,28 +10,6 @@ const Display = (() => {
     mirror = false,
     id = '0,0',
     variant = 0;
-  const keys = [
-    'view',
-    'season',
-    'hour',
-    'festival',
-    'costume',
-    'hallowdecor',
-    'haunting',
-    'pumpkincount',
-    'forecast',
-    'frequency',
-    'happenings',
-    'interactive',
-    'breeze',
-    'lake',
-    'snow',
-    'wildlife',
-    'aurora',
-    'auroramode',
-    'auroranights',
-    'lightning',
-  ];
   function identify() {
     const x = screen.availLeft ?? window.screenX ?? 0,
       y = screen.availTop ?? window.screenY ?? 0;
@@ -51,14 +29,36 @@ const Display = (() => {
         : x === 0 && y === 0
           ? 0
           : 1 + 2 * (Math.abs(x * 5 + y * 3) % 5);
-    prefs = preview ? {} : { ...data['*'], ...data[id] };
-    const fingerprint = JSON.stringify([id, variant, prefs]);
+    const template = preview && query.get('template');
+    const raw = preview ? (template ? {template} : {}) : { ...data['*'], ...data[id] };
+    const next = window.BayBlocks ? BayBlocks.appearance(raw) : raw;
+    const fingerprint = JSON.stringify([id, variant, next]);
     if (fingerprint !== last) {
+      // Polling the same settings file must not create another scene identity.
+      // A minute tick, resize or weather change should keep the running timeline.
+      prefs = next;
       last = fingerprint;
       apply?.();
     }
   }
+  let requestedBlocks;
   window.BaySettings = (value) => {
+    if (!preview && window.BayBlocks && value?.__blocks && value.__blocks !== BayBlocks.revision &&
+        value.__blocks !== requestedBlocks) {
+      requestedBlocks = value.__blocks;
+      const script = document.createElement('script');
+      script.src = 'blocks.js?revision=' + encodeURIComponent(value.__blocks);
+      script.onload = () => {
+        script.remove();
+        if (value.__blocks === requestedBlocks) {
+          last = '';
+          window.BaySettings(value);
+        }
+      };
+      script.onerror = () => { script.remove(); requestedBlocks = null; };
+      document.head.appendChild(script);
+      return;
+    }
     if (
       !preview &&
       window.BayRigs &&
@@ -90,26 +90,15 @@ const Display = (() => {
   }
   function compose(base) {
     const result = { ...base };
-    result.previewAurora =
-      preview &&
-      (prefs.previewAurora === true || query.get('showAurora') === '1' || query.get('scene') === 'auroraarc');
-    for (const key of keys) if (Object.hasOwn(prefs, key)) result[key] = prefs[key];
-    for (const [key, limit] of [
-      ['latitude', 90],
-      ['longitude', 180],
-    ]) {
-      if (Number.isFinite(prefs[key]) && Math.abs(prefs[key]) <= limit) result[key] = prefs[key];
-    }
-    for (const [k, v] of Object.entries(prefs.widgets || {}))
-      if (k !== 'edit' && Object.hasOwn(WidgetDefaults, k)) result[k] = v;
-    mirror = result.view === 'mirror' || (result.view === 'auto' && variant % 2 === 1);
+    BayEngine.dispatch("preferences",result,prefs,preview,query);
+    mirror = result.view === 'mirror' || (result.view === 'auto' && !prefs.project && variant % 2 === 1);
     root.style.transform = mirror ? 'scaleX(-1)' : 'none';
     return result;
   }
   function watch(fn) {
     apply = fn;
     identify();
-    if (!preview) {
+    if (!preview && !window.BayStandalone) {
       window.addEventListener('resize', identify);
       document.addEventListener('visibilitychange', refresh);
       setInterval(refresh, 5000);
@@ -118,7 +107,7 @@ const Display = (() => {
   identify();
   return {
     previewSettings(value) {
-      if (preview) prefs = value;
+      if (preview) prefs = BayBlocks.appearance(value);
     },
     watch,
     compose,

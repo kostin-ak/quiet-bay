@@ -1,4 +1,4 @@
-"""Quiet Bay character exchange format v1. Archives are read in memory, never extracted."""
+"""Scene Harbor character exchange format v1. Archives are read in memory, never extracted."""
 import io
 import json
 import math

@@ -16,6 +16,9 @@ async function start() {
     viewport: { width: 1536, height: 864 },
   });
   const page = context.pages()[0];
+  await page.route('**/settings.local.js*', r => r.fulfill({
+      contentType: 'application/javascript', body: 'window.BaySettings({});'
+    }));
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => {
     if (m.text().includes('Scenario disabled')) errors.push(m.text());

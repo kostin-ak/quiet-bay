@@ -1,15 +1,18 @@
 <!doctype html>
 <html lang="ru">
   <head>
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="frame-src 'self'; object-src 'none'; base-uri 'none'">
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="referrer" content="no-referrer" />
     <link rel="icon" href="data:," />
-    <title>Тихая бухта · Студия</title>
+    <title>Scene Harbor Studio</title>
     <link rel="stylesheet" href="editor.css" />
     <link rel="stylesheet" href="characters/character-editor.css" />
-    <link rel="stylesheet" href="panels/styles-pane.css" />
-    <link rel="stylesheet" href="panels/widgets-pane.css" />
+    <link rel="stylesheet" href="../studio-modules.css" />
+    <link rel="stylesheet" href="blocks/studio.css" />
+    <link rel="stylesheet" href="blocks/collections.css" />
+    <link rel="stylesheet" href="blocks/designer.css" />
   </head>
   <body>
     <header>
@@ -19,11 +22,11 @@
           <circle cx="27" cy="11" r="4" fill="#ffc480" />
           <path d="M4 25 15 9 22 19 26 15 36 25Z M8 29H33L25 32H13Z" fill="#72dfc4" />
         </svg>
-        <div>Тихая бухта<small>СТУДИЯ ОБОЕВ</small></div>
+        <div>Scene Harbor<small>СТУДИЯ ОБОЕВ</small></div>
       </div>
       <nav id="tabs">
-        <button data-tab="scene">Сценарии</button><button id="charactersOpen">Персонажи</button><button data-tab="style">Стили</button
-        ><button data-tab="weather">Пейзаж</button><button data-tab="yard">Участок</button><button data-tab="cat">Кот</button><button data-tab="tree">Ёлка</button><button data-tab="screens">Экраны</button><button data-tab="widgets">Виджеты</button>
+        <button data-tab="blocks" title="Конструктор обоев (B)">Конструктор</button>
+        <button id="charactersOpen">Персонажи</button>
       </nav>
       <div class="grow"></div>
       <select id="screen" aria-label="Профиль экрана"></select>
@@ -33,18 +36,19 @@
     </header>
     <main>
       <aside id="library">
+        <section id="blockLibrary"></section>
         <div class="heading">Сценарии <button class="primary" id="new">＋ Создать</button></div>
         <input id="search" type="search" placeholder="Найти сценарий" aria-label="Поиск сценариев" />
         <select id="category" aria-label="Раздел библиотеки"></select><select hidden id="tripTheme" aria-label="Тема поездки"></select><div id="list"></div>
         <div class="files">
           <button id="import">Импорт</button><button id="export">Экспорт</button
-          ><input type="file" accept=".json" hidden id="file" />
+          ><input type="file" accept=".json,.bayevent" hidden id="file" />
         </div>
       </aside>
       <div class="split" role="separator" tabindex="0" aria-controls="library" aria-label="Ширина библиотеки" aria-orientation="vertical"></div>
       <section id="center">
         <div class="bar">
-          <strong id="caption"></strong>
+          <strong id="caption"></strong><div id="blockToolbar"></div>
           <div class="grow"></div>
           <button id="zoom">＋ Масштаб</button><button id="fit">Развернуть</button
           ><button id="overlay">Маршрут</button>
@@ -52,6 +56,7 @@
         <div id="castBar"></div><div class="stage">
           <div id="canvas">
             <iframe id="view" title="Живая сцена"></iframe><svg viewBox="0 0 1920 1080" id="map"></svg>
+            <svg id="blockSurface" viewBox="0 0 1920 1080" tabindex="0" aria-label="Расположение блоков"></svg>
           </div>
         </div>
         <div class="bar controls">
@@ -89,14 +94,25 @@
     <footer>
       <span id="status" role="status">Подключение…</span>
       <div class="grow"></div>
-      <span id="debug"></span><button id="keyHelp">F1 · Клавиши</button><a id="panel">Быстрые настройки ↗</a>
+      <span id="debug"></span><button id="keyHelp">F1 · Клавиши</button><a id="panel" hidden></a>
     </footer>
     <script src="editor-layout.js"></script>
-    <script src="../src/core/schema.js"></script>
-    <script src="../src/landscape/theme.js"></script>
-    <script src="panels/styles-pane.js"></script>
-    <script src="panels/widgets-pane.js"></script>
-    <script src="panels/yard-pane.js"></script>
-    <script src="panels/customize.js"></script><script src="panels/studio-screens.js"></script><script src="panels/studio-objects.js"></script><script src="panels/cat-pane.js"></script><script src="../character-downloads.js"></script><script src="characters/rig-look.js"></script><script src="characters/rig-clips.js"></script><script src="characters/character-editor.js"></script><script src="editor.js"></script><script src="hotkeys.js"></script>
+    <script src="../content/environment/schema.js"></script>
+    <script src="slots.js"></script>
+    <script src="../character-downloads.js"></script><script src="characters/rig-look.js"></script><script src="characters/rig-clips.js"></script><script src="characters/character-editor.js"></script><script src="blocks/fields.js"></script>
+    <script src="blocks/surface.js"></script>
+    <script src="blocks/files.js"></script>
+    <script src="blocks/panel-host.js"></script>
+    <script src="blocks/collections.js"></script>
+    <script src="blocks/pack-author.js"></script>
+    <script src="blocks/sequence.js"></script>
+    <script src="blocks/events.js"></script>
+    <script src="blocks/designer.js"></script>
+    <script src="blocks/templates.js"></script>
+    <script src="blocks/studio.js"></script>
+    <script src="editor.js"></script>
+    <script src="../studio-modules.js"></script>
+    <script src="hotkeys.js"></script>
+    <script src="launch.js"></script>
   </body>
 </html>

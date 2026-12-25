@@ -4,7 +4,7 @@ const path = require('node:path');
 const test = require('node:test');
 const vm = require('node:vm');
 
-const source = fs.readFileSync(path.resolve(__dirname, '../src/weather/weather.js'), 'utf8');
+const source = fs.readFileSync(path.resolve(__dirname, '../content/environment/weather.js'), 'utf8');
 const minute = 60_000;
 const startTime = Date.UTC(2026, 11, 19);
 

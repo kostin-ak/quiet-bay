@@ -7,6 +7,9 @@ const { chromium } = require('playwright-core'),
   try {
     const page = await browser.newPage({ timezoneId: 'Asia/Omsk', viewport: { width: 1440, height: 810 } });
     const errors = [];
+    await page.route('**/settings.local.js*', r => r.fulfill({
+      contentType: 'application/javascript', body: 'window.BaySettings({});'
+    }));
     page.on('pageerror', (e) => errors.push(e.message));
     page.on('console', (m) => {
       if (m.type() === 'error') errors.push(m.text());
@@ -239,7 +242,7 @@ const { chromium } = require('playwright-core'),
       const after = Trails.grooves;
       if (Journal.count || Trails.dense) throw Error('packed path survived fresh snow');
       const now = Date.now();
-      Trails.weather({ ...s, ground: 0, kind: 'rain' }, 1, now);
+      Trails.weather({ ...s, ground: 0, kind: 'rain' }, 1, 0, now);
       const mud = [0, 30, 60].map((m) => Trails.wetness(now + m * 60000));
       const record = Trails.snapshot();
       Trails.restore({ ...record, grass: record.grass.map(([key, [n, time]]) => [key, [n, time - 6000]]) });
@@ -248,25 +251,25 @@ const { chromium } = require('playwright-core'),
     });
     assert.deepEqual(cycles, [1, 0, 1, 0.5, 0, 0]);
     const fade = await page.evaluate(() => {
-      const s = { frozen: true },
+      const s = { ...previewState, frozen: true, ground: 0 },
         t = Date.now();
       const marks = Array.from({ length: 500 }, (_, i) => [400, 830, 406, 831, 0, t + i]);
       Trails.restore({ edges: marks });
-      Trails.weather(s, 0, t + 1000);
+      Trails.weather(s, 0, 0, t + 1000);
       const c = document.createElement('canvas');
       c.width = 1920;
       c.height = 340;
       const ink = c.getContext('2d');
       const opacity = (dt) => {
         ink.clearRect(0, 0, 1920, 340);
-        Trails.ice(ink, 0, () => {}, t + dt);
+        Trails.inkSegments(ink, s, Imprints.context(s, dt / 1000, 0), 0, 0, 0, () => {}, t + dt);
         return ink.getImageData(403, 89, 1, 1).data[3];
       };
       const n = Trails.blades;
       Trails.restore({ edges: [marks[0]] });
       const fresh = opacity(0),
         old = opacity(150000);
-      Trails.weather(s, 0, t + 181000);
+      Trails.weather(s, 0, 0, t + 181000);
       return [n, fresh, old, Trails.blades];
     });
     console.log('skate fade', fade);

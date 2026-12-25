@@ -1,101 +1,84 @@
-# Quiet Bay
+# Scene Harbor
 
-**English** · [Русский](README.ru.md) · [Gallery](https://kostin-ak.github.io/quiet-bay/) · [User and creator guide](docs/guide.en.md) · [Downloads](https://github.com/kostin-ak/quiet-bay/releases)
+**English** · [Русский](README.ru.md) · [Interactive gallery](https://kostin-ak.github.io/scene-harbor/) · [Download for Windows](https://github.com/kostin-ak/scene-harbor/releases/latest) · [Creator guide](docs/guide.en.md)
 
-[![Build and release](https://github.com/kostin-ak/quiet-bay/actions/workflows/ci.yml/badge.svg)](https://github.com/kostin-ak/quiet-bay/actions/workflows/ci.yml)
-[![License MPL 2.0](https://img.shields.io/badge/license-MPL--2.0-blue)](LICENSE)
+Scene Harbor is a live wallpaper engine and visual editor for Wallpaper Engine. Build a scene from reusable blocks, give its characters something to do, and choose a different world for each display. **Quiet Bay** is the original world, included with six more.
 
-A living mountain lake for Wallpaper Engine on Windows. A painter sets up an easel by the water and sketches the view you see. Snow covers yesterday's tracks. Neighbours visit across monitors, and the house lights come on as the sky darkens.
+[![Leviathan's rings over an orbital station at dusk](docs/gallery/images/builder/orbit-blue-hour.jpg)](https://kostin-ak.github.io/scene-harbor/?world=orbit&episode=call-courier&light=dusk#world-orbit)
 
-![Quiet Bay on a snowy evening](docs/images/bay.jpg)
+## Try a scene in your browser
 
-## [Gallery · 108 scenes](https://kostin-ak.github.io/quiet-bay/)
+Pick an image to start an episode. Switch the light, weather or season, then use **Copy link** to share the result. The [gallery](https://kostin-ak.github.io/scene-harbor/#builder) has 217 stills, seven live worlds and four compositions made by combining their blocks. The player runs on demand with simulated conditions.
 
-[Seasons](https://kostin-ak.github.io/quiet-bay/#seasons) · [Weather](https://kostin-ak.github.io/quiet-bay/#weather) · [Holidays](https://kostin-ak.github.io/quiet-bay/#holidays) · [Stories](https://kostin-ak.github.io/quiet-bay/#stories) · [Wildlife](https://kostin-ak.github.io/quiet-bay/#wildlife) · [The cat](https://kostin-ak.github.io/quiet-bay/#details)
+| [Dispatch the express](https://kostin-ak.github.io/scene-harbor/?world=rail&episode=green-signal&light=dusk#world-fjord) | [Look inside the tower clock](https://kostin-ak.github.io/scene-harbor/?world=town&episode=show-clockwork#world-town) |
+| --- | --- |
+| [![Fjord Station](docs/gallery/images/builder/fjord-dusk.jpg)](https://kostin-ak.github.io/scene-harbor/?world=rail&episode=green-signal&light=dusk#world-fjord) | [![Clock Tower Square](docs/gallery/images/builder/town-day.jpg)](https://kostin-ak.github.io/scene-harbor/?world=town&episode=show-clockwork#world-town) |
+| [**Wake the cat**](https://kostin-ak.github.io/scene-harbor/?world=attic&episode=cat-wakes#world-attic) | [**Follow the caravan**](https://kostin-ak.github.io/scene-harbor/?world=dunes&episode=caravan#world-dunes) |
+| [![The Attic](docs/gallery/images/builder/attic-rain.jpg)](https://kostin-ak.github.io/scene-harbor/?world=attic&episode=cat-wakes#world-attic) | [![The Copper Dunes](docs/gallery/images/builder/dunes-day.jpg)](https://kostin-ak.github.io/scene-harbor/?world=dunes&episode=caravan#world-dunes) |
+| [**Signal the jellyfish**](https://kostin-ak.github.io/scene-harbor/?world=reef&episode=flare#world-reef) | [**Join the family at Quiet Bay**](https://kostin-ak.github.io/scene-harbor/?world=bay&episode=family_breakfast#world-bay) |
+| [![Lantern Reef](docs/gallery/images/builder/reef-sunlit.jpg)](https://kostin-ak.github.io/scene-harbor/?world=reef&episode=flare#world-reef) | [![Quiet Bay](docs/gallery/images/builder/bay-dusk.jpg)](https://kostin-ak.github.io/scene-harbor/?world=bay&episode=family_breakfast#world-bay) |
 
-Open a frame for a full-size view. Use the arrow keys or swipe to move between scenes. For offline viewing, open `docs/gallery/index.html`.
+## Start building
 
-| | Dawn | Day | Dusk | Night |
-|---|---|---|---|---|
-| **Spring** | [![Spring](docs/gallery/images/spring-dawn.jpg)](docs/gallery/images/spring-dawn.jpg) | [![Spring](docs/gallery/images/spring-day.jpg)](docs/gallery/images/spring-day.jpg) | [![Spring](docs/gallery/images/spring-dusk.jpg)](docs/gallery/images/spring-dusk.jpg) | [![Spring](docs/gallery/images/spring-night.jpg)](docs/gallery/images/spring-night.jpg) |
-| **Summer** | [![Summer](docs/gallery/images/summer-dawn.jpg)](docs/gallery/images/summer-dawn.jpg) | [![Summer](docs/gallery/images/summer-day.jpg)](docs/gallery/images/summer-day.jpg) | [![Summer](docs/gallery/images/summer-dusk.jpg)](docs/gallery/images/summer-dusk.jpg) | [![Summer](docs/gallery/images/summer-night.jpg)](docs/gallery/images/summer-night.jpg) |
-| **Autumn** | [![Autumn](docs/gallery/images/autumn-dawn.jpg)](docs/gallery/images/autumn-dawn.jpg) | [![Autumn](docs/gallery/images/autumn-day.jpg)](docs/gallery/images/autumn-day.jpg) | [![Autumn](docs/gallery/images/autumn-dusk.jpg)](docs/gallery/images/autumn-dusk.jpg) | [![Autumn](docs/gallery/images/autumn-night.jpg)](docs/gallery/images/autumn-night.jpg) |
-| **Winter** | [![Winter](docs/gallery/images/winter-dawn.jpg)](docs/gallery/images/winter-dawn.jpg) | [![Winter](docs/gallery/images/winter-day.jpg)](docs/gallery/images/winter-day.jpg) | [![Winter](docs/gallery/images/winter-dusk.jpg)](docs/gallery/images/winter-dusk.jpg) | [![Winter](docs/gallery/images/winter-night.jpg)](docs/gallery/images/winter-night.jpg) |
+1. Download **SceneHarbor-*.zip** from [Releases](https://github.com/kostin-ak/scene-harbor/releases/latest) and extract it to a writable folder. Open `studio/studio.html` for an offline preview. For a source checkout, run `python manager.pyw --pack` first.
+2. With Python 3.12 installed, run `python manager.pyw`. Studio opens in your browser. The interface currently uses Russian labels. The [English guide](docs/guide.en.md) explains them.
+3. Pick a display at the top. Press **B** for the builder, then click the scene title to choose a template or **Чистый холст** (blank canvas). Add a block, drag it into place and try an event on the timeline.
+4. Choose **Файлы** (files) to save an editable scene or a standalone Wallpaper Engine ZIP. For the managed desktop installation, use **Применить** (apply) to save your profile and sync it to the wallpaper.
 
-## Try it
+[![Editing a curved railway and two trains in Scene Harbor Studio](docs/images/studio-rail.jpg)](docs/guide.en.md)
 
-1. Download the **QuietBay-*.zip** archive from [Releases](https://github.com/kostin-ak/quiet-bay/releases) and extract it into a writable folder. If you use a Git checkout or GitHub's source archive, run `python manager.pyw --pack` first.
-2. Open **studio/studio.html** in a browser for a quick preview. The UI is currently in Russian. The [English guide](docs/guide.en.md) includes the labels to look for.
-3. To edit scenarios, run `python manager.pyw` from that folder. Choose a character, place a route on the landscape and select actions at each stop.
+### Install on the desktop
 
-## Install on the desktop
-
-Use Windows, Wallpaper Engine, Python 3.12 and PowerShell. Run the following from the extracted folder to replace the wallpaper on **monitor 0**.
+On Windows with Wallpaper Engine and Python installed, run the following in PowerShell from the extracted directory. This selects the wallpaper on **monitor 0**.
 
 ```powershell
-.\\install.ps1 -Monitors 0
+.\install.ps1 -Monitors 0
 ```
 
-Omit `-Monitors 0` to apply to every display. To select a different installation path, add `-Engine 'D:\\SteamLibrary\\steamapps\\common\\wallpaper_engine'`. Studio live sync and the optional desktop zoom helper currently target `C:\\Program Files\\Wallpaper Engine`. For a custom path, save the Studio profile before the first install. To restore other wallpapers, select them in Wallpaper Engine.
+Omit `-Monitors` to apply it to all displays. Use `-Engine 'D:\SteamLibrary\steamapps\common\wallpaper_engine'` for a custom installation. The `-FilesOnly` option updates files without asking Wallpaper Engine to switch wallpapers. The installer recognizes an existing managed QuietBay directory. Keep your original folder and profile when upgrading. See [installation and display setup](docs/guide.en.md#install-on-windows).
 
-### Zoom in
+### What travels with a project
 
-![A close view of a bird and the bridge reflected in the lake](docs/images/pier.png)
+| File | Contents | Guide |
+| --- | --- | --- |
+| `.bayblock` | One object or effect, its controls, drawings, formulas and conditional variants | [Block API](docs/block-api.en.md) |
+| `.bayevent` | A reusable timeline or story with the layers it needs | [Events and routes](docs/guide.en.md#events-and-routes) |
+| `.baychar` | An SVG character, bones, clips, appearance and behavior | [Character design](docs/guide.en.md#design-a-character) |
+| `.bayscene` | A composition with its blocks, bindings, events and optional visual settings | [Scene editing](docs/guide.en.md#build-a-scene) |
+| `.baypack` | A collection of scenes, blocks, events, characters and Studio panels | [Collections](docs/collections.en.md) · [Panel API](docs/panels.en.md) |
 
-Scroll over the scene in Studio to zoom up to 8×. Drag the background to pan, including while paused. On the desktop, the optional `pythonw windows/desktop_lens.pyw` helper checks double clicks on empty space using Windows accessibility information. It writes a timestamp to the installed wallpaper directory. No network listener is needed. Double click to zoom 3.5× and again to return.
+Try [the four gallery studies](https://kostin-ak.github.io/scene-harbor/player/downloads/studies.baypack) in **Паки** (packs). Imported objects use a bounded expression language. Developers can also write trusted rendering modules in JavaScript and build opt-in HTML, CSS and JavaScript panels. See the [extension model](docs/architecture.en.md), [particle fields](docs/particles.en.md) and [footprints and ski tracks](docs/imprints.en.md).
 
-## What you can change
+Quiet Bay includes 25 character models, 720 local scenarios and 301 cross-display visits. Its widgets include a clock with seconds and a small audio spectrum. The optional [Windows helper](windows/desktop_lens.pyw) lets you double-click an empty area of the desktop to inspect a detail.
 
-| Area | Examples |
-| --- | --- |
-| Landscape | Season, weather, lake ice, lighting, simulated or NOAA-based auroras |
-| People and wildlife | 25 bundled characters, seasonal outfits, SVG skeletons, animation clips and cat breeds |
-| Stories | 720 local scenarios and 301 trips between displays, with multi-character routes, actions and conditions |
-| Displays | Independent layouts, residents and objects, mirrored views and neighbour visits |
-| Widgets | Clock with seconds, audio spectrum, weather, media and optional market quotes |
+## Privacy and runtime limits
 
-### Data and privacy
+Automatic weather sends the configured coordinates to [Open-Meteo](https://open-meteo.com/) at 15-minute intervals. Choose a manual forecast to stop these requests. Real auroras use NOAA data. Market quotes use Coinbase when enabled. Weather data is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-Automatic weather sends the selected coordinates to [Open-Meteo](https://open-meteo.com/) every 15 minutes. The initial default is central Omsk. Choose a manual weather preset to stop updates. Real auroras use the public NOAA forecast. Optional quotes use Coinbase. Weather data is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Studio saves local settings to `settings.local.js`. The wallpaper keeps world history in browser storage. Share a clean release archive to keep your personal profile private.
+Keep `settings.local.js`, `installation.local.json`, `blocks/local/` and personal character files local. Review text, art, names and character dependencies before sharing an archive. Only run panels and scripts from authors you trust.
 
-## Project layout
-
-| Directory | Contents |
-| --- | --- |
-| [src](src/) | Core loop, landscape, weather, actors, persistent world and widgets |
-| [scenarios](scenarios/) | Local stories and cross-display visits |
-| [studio](studio/) | Scenario editor, character designer and settings panels |
-| [characters](characters/) | Character packs and editable SVG sources |
-| [windows](windows/) | Optional desktop hit testing and zoom helper |
-| [tools](tools/) | Manifest generation, scenario discovery and release packaging |
-| [tests](tests/) | Unit tests, browser checks and Windows performance measurements |
-| [docs](docs/) | User guide and sample scenes |
-
-Wallpaper Engine opens `project.json` and `index.html` at the root. Use `manager.pyw` for Studio and `install.ps1` to apply the wallpaper.
+Scenes use a 16:9 canvas. Browser tests cover the editor and renderer. Native Wallpaper Engine behavior depends on the display configuration and graphics driver. One crash during a two-screen reload was reported on an earlier version. Its cause is still unknown.
 
 ## Development
 
-Use Node.js 24, npm, Python 3.12, PowerShell 7 and Microsoft Edge on Windows. The wallpaper itself uses Canvas 2D and plain JavaScript. Playwright is a development dependency.
+Use Node.js 24, Python 3.12, PowerShell 7 and Microsoft Edge on Windows. The runtime uses Canvas 2D and JavaScript. Playwright is a development dependency.
 
 ```powershell
 npm ci
 npm run build
 npm test
+npm run test:python
 npm run test:browser
 npm run test:studio
+npm run test:builder
+npm run test:extended
 npm run package
 ```
 
-The build regenerates the Wallpaper Engine manifest, character bundles and scenario script list. The package command uses the Git index, including staged changes, and creates a ZIP with blank settings and a SHA-256 checksum in `dist/`. Newly imported character files are ignored by default. Review and explicitly stage any new public models.
+[Source layout and build flow](docs/architecture.en.md) · [CI](https://github.com/kostin-ak/scene-harbor/actions/workflows/ci.yml) · [Gallery publishing](.github/workflows/gallery.yml)
 
-[GitHub Actions](https://github.com/kostin-ak/quiet-bay/actions/workflows/ci.yml) checks main and pull requests on Windows. A manual run adds extended playback tests. To release, match the version in both npm manifests and push a tag such as `v0.1.0`. Only a successful tag build can publish the ZIP and checksum to GitHub Releases. Nothing is uploaded to Steam Workshop.
-
-### Known limitations
-
-The landscape is composed for 16:9. CI exercises browser rendering and Studio. It cannot validate the native Wallpaper Engine process, physical multi-monitor setups or graphics drivers. One native crash was observed during development after reloading two displays. The trigger has not been established.
+The packager reads the Git index, including staged changes. It creates a clean release ZIP and a SHA-256 checksum in `dist/`. A version tag matching `package.json` publishes the tested artifacts on GitHub Releases. The gallery workflow publishes only `docs/gallery/`.
 
 ## License
 
-Copyright © 2026 [Alex Kostin](https://github.com/kostin-ak). Distributed under the [Mozilla Public License 2.0](LICENSE). See [NOTICE](NOTICE) for attribution and external data providers.
-
-Rebuild the gallery with `npm run gallery`. Scene selection, camera positions and timestamps are in [tools/gallery-scenes.cjs](tools/gallery-scenes.cjs). GitHub Pages publishes only `docs/gallery/`.
+Copyright © 2026 [Alex Kostin](https://github.com/kostin-ak). Distributed under [MPL-2.0](LICENSE). See [NOTICE](NOTICE) for attribution and data providers.

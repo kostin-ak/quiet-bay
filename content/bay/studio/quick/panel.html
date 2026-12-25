@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <title>Scene Harbor · Управление обоями</title>
+    <link rel="stylesheet" href="panel.css">
+    <script src="panel.js" defer></script>
+  </head>
+  <body>
+    <header class="masthead wrap">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"><i></i></div>
+        <div><h1>Scene Harbor</h1><p>Управление обоями</p></div>
+      </div>
+      <a style="color:#72dfc4" href="../../../../studio/editor.html" onclick="this.search=location.search">Открыть студию</a>
+      <div class="connection" id="connection" data-state="waiting" role="status"><i></i><span>Подключение</span></div>
+    </header>
+
+    <main class="wrap">
+      <section class="toolbar card" aria-label="Профиль экрана">
+        <label for="monitor">Экран</label>
+        <select id="monitor"><option value="*">Все экраны</option></select>
+        <p id="profile-note">Общие настройки для всех экранов</p>
+        <button type="button" id="reset" class="quiet">Сбросить быстрые настройки</button>
+      </section>
+
+      <div class="workspace">
+        <div class="preview-column">
+          <section class="preview card" aria-labelledby="preview-heading">
+            <div class="section-head">
+              <div><h2 id="preview-heading">Предпросмотр</h2><p id="preview-note">Текущая обстановка</p></div>
+              <button type="button" id="end-demo" class="quiet" hidden>Вернуться к пейзажу</button>
+            </div>
+            <div class="landscape">
+              <iframe id="preview" title="Живой предпросмотр обоев" src="../../../../index.html?panel=1" referrerpolicy="no-referrer"></iframe>
+            </div>
+            <div class="seasons" aria-label="Быстрый выбор времени года">
+              <button type="button" data-month="1" aria-pressed="false"><span class="winter"></span>Зима</button>
+              <button type="button" data-month="4" aria-pressed="false"><span class="spring"></span>Весна</button>
+              <button type="button" data-month="7" aria-pressed="false"><span class="summer"></span>Лето</button>
+              <button type="button" data-month="10" aria-pressed="false"><span class="autumn"></span>Осень</button>
+            </div>
+          </section>
+
+          <section class="demos card" aria-labelledby="demos-heading">
+            <h2 id="demos-heading">Примеры сценариев</h2>
+            <p class="hint" id="catalog-note">Загрузка сценариев из пейзажа…</p>
+            <div class="demos-list" id="demo-list"></div>
+          </section>
+        </div>
+
+        <section class="settings card" aria-label="Настройки обоев">
+          <div class="tabs" role="tablist" aria-label="Раздел настроек">
+            <button type="button" id="land-tab" role="tab" aria-selected="true" aria-controls="land-settings">Пейзаж</button>
+            <button type="button" id="rules-tab" role="tab" aria-selected="false" aria-controls="rules-settings" tabindex="-1">Сценарии</button>
+          </div>
+
+          <section id="land-settings" role="tabpanel" aria-labelledby="land-tab" class="tab-content">
+            <div id="fields" class="fields"></div>
+            <div class="small-actions">
+              <button type="button" id="clear-tracks" class="quiet" disabled>Стереть следы на снегу</button>
+            </div>
+          </section>
+
+          <section id="rules-settings" role="tabpanel" aria-labelledby="rules-tab" class="tab-content" hidden>
+            <div class="scenario-line">
+              <label class="field">Сценарий<select id="scenario" disabled><option>Загрузка…</option></select></label>
+              <button type="button" id="start-demo" class="outlined" disabled>Показать</button>
+            </div>
+            <div id="rules" hidden>
+              <p id="scenario-condition" class="hint"></p>
+              <div class="rule-controls">
+                <label class="check"><input id="rule-enabled" type="checkbox">Разрешить сценарий</label>
+                <label class="field">Пауза между запусками, с<input id="rule-cooldown" type="number" min="0" step="1" placeholder="0"></label>
+              </div>
+              <p class="hint cooldown-help">При паузе 0 действует интервал сценария.</p>
+              <div class="condition-head">
+                <h3>Дополнительные условия</h3>
+                <select id="rule-mode" aria-label="Как проверять условия"><option value="all">Все выполняются</option><option value="any">Любое выполняется</option></select>
+              </div>
+              <p class="hint" id="no-conditions">Действуют встроенные условия сценария.</p>
+              <div class="conditions" id="conditions"></div>
+              <div class="small-actions condition-actions">
+                <button type="button" id="add-condition" class="outlined">+ Условие</button>
+                <button type="button" id="reset-rule" class="quiet">Сбросить правило</button>
+                <button type="button" id="inherit-rules" class="quiet" hidden>Наследовать правила</button>
+              </div>
+            </div>
+          </section>
+
+          <footer class="save-bar">
+            <div id="message" class="save-message" role="status"></div>
+            <div class="save-buttons">
+              <button type="button" class="quiet" id="discard" disabled>Отменить</button>
+              <button type="button" class="primary" id="save" disabled>Применить</button>
+            </div>
+          </footer>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

@@ -7,7 +7,7 @@ const { chromium } = require('playwright-core'),
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'bay-editor-'));
 const root = path.resolve(__dirname, '..');
 for (const file of fs.readdirSync(root))
-  if (/\.(js|html|css|pyw|py)$/.test(file) || ['src','studio','scenarios','characters'].includes(file))
+  if (/\.(js|html|css|pyw|py)$/.test(file) || ['src','content','studio','scenarios','characters','blocks'].includes(file))
     fs.cpSync(path.join(root, file), path.join(tmp, file), { recursive: true });
 fs.writeFileSync(path.join(tmp, 'settings.local.js'), 'window.BaySettings({});');
 const fake = path.join(tmp, 'fake');
@@ -356,8 +356,12 @@ server.stderr.pipe(process.stderr);
     await p.waitForTimeout(160);
     assert.equal(await p.frames()[1].evaluate(() => previewState.kind), 'storm');
     await p.selectOption('#forecastOpt', 'storm');
-    await click('#save');
-    await p.waitForTimeout(300);
+    const [savedProfile] = await Promise.all([
+      p.waitForResponse(r=>r.request().method()==='POST' && new URL(r.url()).pathname==='/api/settings'),
+      click('#save')
+    ]);
+    assert.equal(savedProfile.status(),200);
+    assert.ok((await savedProfile.json()).installed);
     console.log(await p.locator('#status').innerText());
     const saved = JSON.parse(
       fs.readFileSync(path.join(tmp, 'settings.local.js'), 'utf8').trim().slice(19, -2),

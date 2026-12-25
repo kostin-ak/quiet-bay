@@ -1,0 +1,89 @@
+<article class="atlas" aria-labelledby="atlas-title">
+  <header class="masthead">
+    <span class="mark" aria-hidden="true"><i></i></span>
+    <div><h1 id="atlas-title">Небесный атлас</h1><p id="conditions">Местное время сцены</p></div>
+  </header>
+
+  <figure class="landscape" aria-labelledby="panorama-label">
+    <div class="viewport" id="viewport">
+      <canvas id="panorama" width="720" height="408" role="img" aria-label="Эскиз неба над горным озером"></canvas>
+      <button class="handle sun" type="button" data-body-handle="sun" aria-label="Переместить солнце стрелками или перетащить" hidden></button>
+      <button class="handle moon" type="button" data-body-handle="moon" aria-label="Переместить луну стрелками или перетащить" hidden></button>
+      <div class="preview-tag" id="panorama-label">Эскиз сцены</div>
+      <div class="readout" id="coordinates" aria-hidden="true"></div>
+    </div>
+    <figcaption>
+      <span id="gesture">Перетащите светило или переместите его клавишами со стрелками.</span>
+      <label class="preview-period"><span>Время эскиза</span><select id="preview-period" autocomplete="off">
+        <option value="scene">По сцене</option><option value="dawn">Рассвет</option><option value="day">День</option>
+        <option value="dusk">Закат</option><option value="night">Ночь</option>
+      </select></label>
+    </figcaption>
+  </figure>
+
+  <section class="atlas-section" aria-labelledby="palette-heading">
+    <div class="section-line"><h2 id="palette-heading">Палитра</h2><output id="palette-name"></output></div>
+    <div class="swatches" aria-label="Палитры неба" role="group">
+      <button type="button" class="swatch natural" data-palette="natural" aria-pressed="false">Местная</button>
+      <button type="button" class="swatch glacier" data-palette="glacier" aria-pressed="false">Ледник</button>
+      <button type="button" class="swatch copper" data-palette="copper" aria-pressed="false">Медь</button>
+      <button type="button" class="swatch violet" data-palette="violet" aria-pressed="false">Сирень</button>
+      <button type="button" class="swatch deep" data-palette="deep" aria-pressed="false">Индиго</button>
+      <button type="button" class="swatch manual" data-palette="manual" aria-pressed="false">Своя</button>
+    </div>
+    <div id="manual-palette" class="manual-palette" hidden>
+      <label class="field"><span>Время палитры</span><select id="color-period">
+        <option value="dawn">Рассвет</option><option value="day" selected>День</option><option value="dusk">Закат</option>
+        <option value="night">Ночь</option><option value="overcast">Пасмурно</option>
+      </select></label>
+      <div class="color-row">
+        <label><input type="color" data-stop="Top" value="#286ab1"><span>Зенит</span></label>
+        <label><input type="color" data-stop="Mid" value="#71c1dc"><span>Середина</span></label>
+        <label><input type="color" data-stop="Low" value="#ffedbd"><span>Горизонт</span></label>
+      </div>
+    </div>
+  </section>
+
+  <section class="atlas-section" aria-labelledby="celestial-heading">
+    <div class="section-line"><h2 id="celestial-heading">Светила</h2><button class="quiet" id="orbit" type="button">На небесную дугу</button></div>
+    <div class="segments" aria-label="Видимые светила" role="group">
+      <button type="button" data-light="auto" aria-pressed="false">Авто</button>
+      <button type="button" data-light="sun" aria-pressed="false">Солнце</button>
+      <button type="button" data-light="moon" aria-pressed="false">Луна</button>
+      <button type="button" data-light="both" aria-pressed="false">Оба</button>
+      <button type="button" data-light="none" aria-pressed="false">Скрыть</button>
+    </div>
+    <div class="phase" id="phases" aria-label="Лунная фаза" hidden>
+      <span>Фаза Луны</span>
+      <div class="phase-choices">
+        <button type="button" data-phase="0.16" title="Растущий серп" aria-label="Растущий серп">◔</button>
+        <button type="button" data-phase="0.25" title="Первая четверть" aria-label="Первая четверть">◐</button>
+        <button type="button" data-phase="0.5" title="Полнолуние" aria-label="Полнолуние">●</button>
+        <button type="button" data-phase="0.84" title="Убывающий серп" aria-label="Убывающий серп">◕</button>
+        <button type="button" data-phase="calendar" class="phase-auto" aria-label="Фаза по календарю">Календарь</button>
+      </div>
+    </div>
+  </section>
+
+  <details class="atlas-section atmosphere" open>
+    <summary>Атмосфера</summary>
+    <div class="sliders">
+      <label class="range"><span>Облачность</span><output data-value-for="cloudCover"></output><input type="range" min="0" max="1" step="0.01" data-setting="cloudCover" data-companion="cloudMode"></label>
+      <label class="range"><span>Дымка</span><output data-value-for="hazeDensity"></output><input type="range" min="0" max="3" step="0.05" data-setting="hazeDensity" data-companion="hazeMode"></label>
+      <label class="range"><span>Число звёзд</span><output data-value-for="starCount"></output><input type="range" min="0" max="900" step="10" data-setting="starCount"></label>
+      <label class="range"><span>Рассеянный свет</span><output data-value-for="skyHalo"></output><input type="range" min="0" max="1" step="0.01" data-setting="skyHalo"></label>
+    </div>
+    <div class="atmosphere-footer"><label class="switch"><input type="checkbox" data-setting="auroraAlways"><span>Сияние ночью</span></label><button class="quiet" type="button" id="weather">По погоде сцены</button></div>
+  </details>
+
+  <details class="atlas-section geometry">
+    <summary>Геометрия неба</summary>
+    <div class="sliders">
+      <label class="range"><span>Высота перехода</span><output data-value-for="skyHeight"></output><input type="range" min="200" max="1250" step="5" data-setting="skyHeight"></label>
+      <label class="range"><span>Угол градиента</span><output data-value-for="skyAngle"></output><input type="range" min="-180" max="180" step="1" data-setting="skyAngle"></label>
+      <label class="range"><span>Кривая перехода</span><output data-value-for="skyCurve"></output><input type="range" min="0.35" max="3" step="0.05" data-setting="skyCurve"></label>
+      <label class="range"><span>Доля лунного цикла</span><output data-value-for="moonPhaseValue"></output><input type="range" min="0" max="1" step="0.01" data-setting="moonPhaseValue" data-companion="moonPhase"></label>
+    </div>
+  </details>
+  <p class="availability" id="availability" role="status" hidden></p>
+</article>

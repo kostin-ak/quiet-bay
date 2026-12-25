@@ -18,8 +18,9 @@ public static class BayTelemetry {
 $hasNvml=[BayTelemetry]::Init()
 function Get-BayUsage {
  if($processIds) {
-   $tasks=@(Get-Process -Id $processIds)
-   $web=$processIds
+   $tasks=@(Get-Process -Id $processIds -ErrorAction SilentlyContinue | Sort-Object -Property Id)
+   if (!$tasks.Count) { throw 'No browser processes left' }
+   $web=$tasks.Id
    $hostIds=@()
  } else {
    $tasks=@(Get-Process -Name wallpaper64,webwallpaper64)

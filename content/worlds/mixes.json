@@ -1,0 +1,146 @@
+{
+  "oasismoon": {
+    "remove": [
+      "sky",
+      "stars",
+      "celestial",
+      "clouds"
+    ],
+    "sky": [
+      {
+        "block": "orbit-sky"
+      },
+      {
+        "block": "orbit-nebula"
+      },
+      {
+        "block": "orbit-stars"
+      },
+      {
+        "block": "orbit-leviathan",
+        "x": -124,
+        "y": -82,
+        "scaleX": 0.83,
+        "scaleY": 0.83
+      }
+    ],
+    "base": "dunes",
+    "title": "Кольца над оазисом"
+  },
+  "lakestation": {
+    "remove": [
+      "cabin",
+      "footpath",
+      "porch-light",
+      "porch-fir",
+      "roof-fir",
+      "house-lights",
+      "smoke",
+      "brownout",
+      "candlelight",
+      "trick-or-treat"
+    ],
+    "front": [
+      {
+        "block": "orbit-station",
+        "x": -70,
+        "y": 145,
+        "scaleX": 0.86,
+        "scaleY": 0.86
+      },
+      {
+        "block": "orbit-antenna",
+        "x": 54,
+        "y": 154,
+        "scaleX": 0.82,
+        "scaleY": 0.82
+      },
+      {
+        "block": "orbit-array",
+        "x": -120,
+        "y": 191,
+        "scaleX": 0.67,
+        "scaleY": 0.67
+      },
+      {
+        "block": "town-lantern",
+        "x": -505,
+        "y": 143,
+        "scaleX": 0.57,
+        "scaleY": 0.57
+      }
+    ],
+    "base": "bay",
+    "title": "Станция над озером"
+  },
+  "oasismarket": {
+    "front": [
+      {
+        "block": "town-market",
+        "x": -218,
+        "y": 79,
+        "scaleX": 0.79,
+        "scaleY": 0.79
+      },
+      {
+        "block": "town-market",
+        "x": 192,
+        "y": 66,
+        "scaleX": 0.64,
+        "scaleY": 0.64,
+        "params": {
+          "stripe": "#688b83"
+        }
+      },
+      {
+        "block": "town-lantern",
+        "x": -157,
+        "y": 142,
+        "scaleX": 0.68,
+        "scaleY": 0.68
+      },
+      {
+        "block": "town-lantern",
+        "x": 218,
+        "y": 125,
+        "scaleX": 0.52,
+        "scaleY": 0.52
+      }
+    ],
+    "base": "dunes",
+    "title": "Рынок у источника"
+  },
+  "squareorbit": {
+    "remove": [
+      "sky"
+    ],
+    "sky": [
+      {
+        "block": "orbit-sky"
+      },
+      {
+        "block": "orbit-nebula",
+        "opacity": 0.67
+      },
+      {
+        "block": "orbit-stars"
+      },
+      {
+        "block": "orbit-leviathan",
+        "x": -150,
+        "y": -114,
+        "scaleX": 0.89,
+        "scaleY": 0.89
+      },
+      {
+        "block": "orbit-moonlet",
+        "x": -12,
+        "y": -41,
+        "scaleX": 0.73,
+        "scaleY": 0.73
+      }
+    ],
+    "base": "town",
+    "title": "Планета над черепичными крышами"
+  }
+}

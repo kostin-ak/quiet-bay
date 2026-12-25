@@ -2,7 +2,7 @@
 <html lang="ru">
   <head>
     <meta charset="utf-8" />
-    <title>Тихая бухта</title>
+    <title>Scene Harbor</title>
     <style>
       * {
         box-sizing: border-box;
@@ -22,53 +22,60 @@
         pointer-events: none;
       }
     </style>
-    <link href="src/widgets/widgets.css" rel="stylesheet" />
+    <link href="content/widgets/widgets.css" rel="stylesheet" />
   </head>
   <body>
     <div id="landscape" style="position:absolute;inset:0;pointer-events:none"><canvas id="land"></canvas>
 
     <canvas id="motion"></canvas></div>
+    <script src="src/core/host.js"></script>
     <script src="src/core/display.js"></script>
+    <script src="src/blocks/model.js"></script>
+    <script src="blocks.js"></script>
     <script src="settings.local.js"></script>
-    <script src="src/core/schema.js"></script>
-    <script src="src/core/calendar.js"></script>
-    <script src="src/weather/weather.js"></script>
-    <script src="src/weather/geomagnetic.js"></script>
-    <script src="src/landscape/halloween.js"></script>
-    <script src="src/landscape/haunted.js"></script>
-    <script src="src/landscape/ornaments.js"></script>
-    <script src="src/core/state.js"></script>
-    <script src="src/landscape/peaks.js"></script>
-    <script src="src/landscape/fir.js"></script>
-    <script src="src/landscape/life.js"></script>
-    <script src="src/landscape/theme.js"></script>
-    <script src="src/landscape/art.js"></script>
-    <script src="src/landscape/shore.js"></script>
-    <script src="src/core/interaction.js"></script>
-    <script src="src/weather/lightning.js"></script>
-    <script src="src/weather/precip.js"></script>
-    <script src="src/widgets/quotes.js"></script>
-    <script src="src/widgets/widgets.js"></script>
-    <script src="src/world/orchard.js"></script>
-    <script src="src/world/soil.js"></script>
-    <script src="src/world/gardening.js"></script>
-    <script src="src/actors/winter-sports.js"></script>
-    <script src="src/world/trails.js"></script>
-    <script src="src/actors/swim.js"></script>
-    <script src="src/actors/skate.js"></script>
-    <script src="src/world/memory.js"></script>
-    <script src="src/world/snowman.js"></script>
-    <script src="src/actors/pastimes.js"></script>
-    <script src="src/actors/fauna.js"></script>
-    <script src="src/actors/rigs.js"></script>
+    <script src="content/environment/schema.js"></script>
+    <script src="content/environment/calendar.js"></script>
+    <script src="content/environment/weather.js"></script>
+    <script src="content/environment/geomagnetic.js"></script>
+    <script src="content/bay/landscape/halloween.js"></script>
+    <script src="content/bay/landscape/haunted.js"></script>
+    <script src="content/bay/landscape/ornaments.js"></script>
+    <script src="content/environment/state.js"></script>
+    <script src="content/bay/landscape/peaks.js"></script>
+    <script src="content/bay/landscape/fir.js"></script>
+    <script src="content/bay/landscape/life.js"></script>
+    <script src="content/bay/landscape/theme.js"></script>
+    <script src="content/bay/landscape/skylight.js"></script>
+    <script src="content/bay/landscape/palette.js"></script>
+    <script src="content/bay/landscape/art.js"></script>
+    <script src="content/bay/landscape/shore.js"></script>
+    <script src="content/bay/core/interaction.js"></script>
+    <script src="content/bay/weather/lightning.js"></script>
+    <script src="content/bay/weather/precip.js"></script>
+    <script src="content/widgets/quotes.js"></script>
+    <script src="content/widgets/widgets.js"></script>
+    <script src="content/bay/world/orchard.js"></script>
+    <script src="content/bay/world/soil.js"></script>
+    <script src="content/bay/world/gardening.js"></script>
+    <script src="content/bay/actors/winter-sports.js"></script>
+    <script src="content/bay/world/imprints.js"></script>
+    <script src="content/bay/world/trails.js"></script>
+    <script src="content/bay/actors/swim.js"></script>
+    <script src="content/bay/actors/skate.js"></script>
+    <script src="content/bay/world/memory.js"></script>
+    <script src="content/bay/world/snowman.js"></script>
+    <script src="content/bay/actors/pastimes.js"></script>
+    <script src="content/bay/actors/fauna.js"></script>
+    <script src="content/bay/actors/rigs.js"></script>
     <script src="characters.js"></script>
-    <script src="src/actors/visitors.js"></script>
-    <script src="src/world/props.js"></script>
-    <script src="src/actors/wardrobe.js"></script>
-    <script src="src/world/director.js"></script>
-    <script src="src/world/trips.js"></script>
-    <script src="src/world/crossing.js"></script>
-    <script src="src/world/world.js"></script>
+    <script src="content/bay/actors/visitors.js"></script>
+    <script src="content/bay/world/props.js"></script>
+    <script src="content/bay/actors/wardrobe.js"></script>
+    <script src="content/bay/world/director.js"></script>
+    <script src="content/bay/world/trips.js"></script>
+    <script src="content/bay/world/crossing.js"></script>
+    <script src="content/bay/transport/railway.js"></script>
+    <script src="content/bay/world/world.js"></script>
     <!-- scenarios:start -->
     <script src="scenarios/animal-games.js"></script>
     <script src="scenarios/animals.js"></script>
@@ -105,6 +112,14 @@
     <script src="scenarios/woodland.js"></script>
     <!-- scenarios:end -->
     <script src="src/core/lens.js"></script>
+    <script src="src/blocks/expressions.js"></script>
+    <script src="src/blocks/vector.js"></script>
+    <script src="content/effects/particles.js"></script>
+    <script src="content/bay/brushes.js"></script>
+    <script src="src/blocks/composer.js"></script>
+    <script src="content/environment/provider.js"></script>
+    <script src="content/bay/actions.js"></script>
+    <script src="content/bay/stage.js"></script>
     <script src="src/core/app.js"></script>
   </body>
 </html>

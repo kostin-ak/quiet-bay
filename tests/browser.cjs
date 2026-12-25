@@ -8,6 +8,9 @@ const path = require('node:path');
   try {
     const page = await browser.newPage({ timezoneId: 'Asia/Omsk', viewport: { width: 2560, height: 1440 } });
     const errors = [];
+    await page.route('**/settings.local.js*', r => r.fulfill({
+      contentType: 'application/javascript', body: 'window.BaySettings({});'
+    }));
     page.on('pageerror', (e) => errors.push(e.message));
     await page.addInitScript(() => {
       window.wallpaperRegisterAudioListener = (fn) => (window.feed = fn);

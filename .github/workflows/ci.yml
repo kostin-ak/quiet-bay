@@ -28,15 +28,19 @@ jobs:
         with:
           python-version: '3.12'
       - run: npm ci --ignore-scripts
-      - name: Generate project and character data
+      - name: Build content, templates and Studio extensions
         run: npm run build
       - name: Verify tracked manifests are current
         run: git diff --exit-code -- index.html project.json
+      - run: python -B tools/check_generated.py
       - run: npm test
+      - run: npm run test:python
       - name: Edge smoke tests and scenario catalogue
         run: npm run test:browser
       - name: Studio and character designer
         run: npm run test:studio
+      - name: Scene editor, trains, panels and offline export in Edge
+        run: npm run test:builder
       - name: Extended playback tests
         if: github.event_name == 'workflow_dispatch'
         run: |
@@ -48,8 +52,8 @@ jobs:
       - run: npm run package
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: QuietBay
-          path: dist/QuietBay-*
+          name: SceneHarbor
+          path: dist/SceneHarbor-*
           if-no-files-found: error
           retention-days: 14
 
@@ -62,13 +66,13 @@ jobs:
     steps:
       - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
         with:
-          name: QuietBay
+          name: SceneHarbor
       - name: Verify and publish the tested archive
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          sha256sum -c QuietBay-*.zip.sha256
-          gh release create "$GITHUB_REF_NAME" QuietBay-*.zip QuietBay-*.zip.sha256 \
-            --repo "$GITHUB_REPOSITORY" --verify-tag --title "Quiet Bay $GITHUB_REF_NAME" \
-            --notes "Download the QuietBay ZIP and extract it. Open studio/studio.html for a preview. See README.md (English) or README.ru.md (Russian) for installation and known limitations." \
+          sha256sum -c SceneHarbor-*.zip.sha256
+          gh release create "$GITHUB_REF_NAME" SceneHarbor-*.zip SceneHarbor-*.zip.sha256 \
+            --repo "$GITHUB_REPOSITORY" --verify-tag --title "Scene Harbor $GITHUB_REF_NAME" \
+            --notes "Download the SceneHarbor ZIP and extract it. Open studio/studio.html for a preview. See README.md (English) or README.ru.md (Russian) for installation and known limitations." \
             --generate-notes

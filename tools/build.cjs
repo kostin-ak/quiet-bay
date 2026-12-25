@@ -1,5 +1,5 @@
 'use strict';
-const { Layout, WidgetDefaults, WidgetZones } = require('../src/core/schema.js');
+const { Layout, WidgetDefaults, WidgetZones } = require('../content/environment/schema.js');
 const fs = require('node:fs');
 const properties = {};
 let order = 0;
@@ -126,9 +126,9 @@ add(
   'Погода от [Open-Meteo](https://open-meteo.com/). В режиме «Open-Meteo» сервис получает указанные координаты. Если вы закрыли редактор, выключите и снова включите его переключатель.',
 );
 const project = {
-  title: 'Тихая бухта',
+  title: 'Scene Harbor',
   description:
-    'Горное озеро в течение года. Время, погода и подвижные виджеты. Weather data by Open-Meteo (CC BY 4.0).',
+    'Живые миры, погода, сценарии и виджеты. Настройте свой мир для каждого экрана в Scene Harbor Studio. Weather data by Open-Meteo (CC BY 4.0).',
   file: 'index.html',
   type: 'web',
   preview: 'preview.jpg',

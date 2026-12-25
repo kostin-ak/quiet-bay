@@ -1,4 +1,8 @@
 * text=auto eol=lf
 *.baychar binary
+*.bayblock binary
+*.bayscene binary
+*.bayevent binary
+*.baypack binary
 *.jpg binary
 *.png binary

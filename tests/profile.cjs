@@ -7,7 +7,7 @@ const exec = require('node:util').promisify(require('node:child_process').execFi
 const root = path.resolve(__dirname, '..');
 const forecast = encodeURIComponent(process.argv[3] || 'clouds');
 const scenario = encodeURIComponent(process.argv[5] || 'train');
-async function run(i) {
+async function run(i,settle=1200) {
   if (!process.argv[2]) throw Error('Pass the baseline directory');
   const b = await chromium.launch({ channel: 'msedge', headless: true, args: ['--enable-gpu'] });
   try {
@@ -20,6 +20,8 @@ async function run(i) {
     const errors = [];
     for (const p of pages) {
       p.on('pageerror', (err) => errors.push(err.message));
+      await p.route('**/settings.local.js*',r=>r.fulfill({contentType:'application/javascript',body:'window.BaySettings({});'}));
+      await p.route(/^https?:/,r=>r.abort());
       await p.addInitScript(() => {
         let n = 4321;
         Math.random = () => (n = (Math.imul(n, 1664525) + 1013904223) >>> 0) / 4294967296;
@@ -44,12 +46,27 @@ async function run(i) {
               `&season=12&hour=14&scene=${scenario}&view=` +
               (k ? 'mirror' : 'normal'),
           );
+          if (scenario === 'train') {
+            // Different versions consume random numbers in different orders.
+            // Compare the same service, direction, number of cars and speed.
+            await p.evaluate(() => {
+              const train = { traffic: 'right', amount: 4, fleet: ['express'], pace: 26 };
+              BayEditor.set({ rules: { train } }, 'train');
+              window.count = 0;
+            });
+          }
           await p.waitForFunction(() => window.count >= 24);
           if (!(await p.evaluate((id) => World.active.includes(id), decodeURIComponent(scenario))))
             throw Error('Missing scene: ' + scenario);
         }),
       );
-      const ids = (await session.send('SystemInfo.getProcessInfo')).processInfo
+      // A detached initial tab can leave a short-lived spare renderer in CDP.
+      // Measure a stable set of live processes rather than accepting a PID
+      // disappearance half-way through the measurement.
+      const processes = async()=> (await session.send('SystemInfo.getProcessInfo')).processInfo;
+      const warm=await processes();
+      await new Promise(resolve=>setTimeout(resolve,settle));
+      const ids = (await processes()).filter(p=>warm.some(a=>a.id===p.id && a.type===p.type))
         .map((p) => p.id)
         .filter((id) => id > 0);
       const ticks = () => Promise.all(pages.map((p) => p.evaluate(() => [window.count, performance.now()])));
@@ -80,7 +97,17 @@ async function run(i) {
   }
 }
 async function main() {
-  for (let i = 0; i < Number(process.argv[4] || 4); i++) await run(i);
+  for (let i = 0; i < Number(process.argv[4] || 4); i++) {
+    for(let attempt=0;;attempt++) {
+      try { await run(i,1200+attempt*2600);break; }
+      catch(error) {
+        if(attempt>=2||!error.stderr?.includes('Wallpaper processes changed'))throw error;
+        // Never mix measurements from different sets of browser processes.
+        // Restart the whole sample with a longer settling period.
+        console.warn('Discarded a sample because an Edge process closed, retrying');
+      }
+    }
+  }
 }
 main().catch((e) => {
   console.error(e);

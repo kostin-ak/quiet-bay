@@ -3,7 +3,7 @@ const test = require('node:test'),
 global.window = {};
 global.Display = { prefs: {}, preview: false };
 global.Journal = { dirty() {} };
-require('../src/world/soil.js');
+require('../content/bay/world/soil.js');
 const soil = window.Soil;
 const s = { month: 7, climate: 22, night: 0, wind: 2, ground: 0, kind: 'clear', intensity: 0.9 };
 test('planting, watering, feeding, weeding, harvest and rest', () => {

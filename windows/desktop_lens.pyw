@@ -2,23 +2,30 @@
 import ctypes as c
 from ctypes import wintypes as w
 from pathlib import Path
+import sys
 import time
 
 from desktop_hit import is_blank
 
-ROOT = Path(r'C:\Program Files\Wallpaper Engine\projects\myprojects\QuietBay')
+SOURCE = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(SOURCE))
+from studio import installation
+
 user = c.WinDLL('user32')
 user.GetAsyncKeyState.restype = c.c_short
 
 
-def publish(tick):
+def publish(root, tick):
     # Atomically replace a single confirmation. No names, coordinates or click history.
-    temp = ROOT / 'lens.local.tmp'
+    temp = root / 'lens.local.tmp'
     temp.write_text(f'window.BayLens.confirm({tick});', encoding='ascii')
-    temp.replace(ROOT / 'lens.local.js')
+    temp.replace(root / 'lens.local.js')
 
 
 def main():
+    root = installation.find_installed(SOURCE)
+    if root is None:
+        return
     kernel = c.WinDLL('kernel32', use_last_error=True)
     kernel.CreateMutexW.restype = w.HANDLE
     mutex = kernel.CreateMutexW(None, False, r'Local\QuietBay.DesktopLens')
@@ -47,8 +54,8 @@ def main():
         if (previous and 0 < tick - previous[0] <= user.GetDoubleClickTime() + 14
                 and abs(x - previous[1]) <= 5 and abs(y - previous[2]) <= 5):
             try:
-                if (ROOT / '.quiet-bay').is_file():
-                    publish(tick)
+                if installation.has_marker(root):
+                    publish(root, tick)
             except OSError:
                 pass
         else:

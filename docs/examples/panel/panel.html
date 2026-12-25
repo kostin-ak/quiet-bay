@@ -1,0 +1,19 @@
+<section aria-labelledby="sky-title">
+  <h2 id="sky-title">Палитра неба</h2>
+  <label for="palette">Палитра</label>
+  <select id="palette">
+    <option value="natural">Погода и местное время</option>
+    <option value="manual">Свои цвета по времени суток</option>
+    <option value="glacier">Ледниковый воздух</option>
+    <option value="copper">Медный свет</option>
+    <option value="violet">Сиреневые сумерки</option>
+    <option value="deep">Глубокая синь</option>
+  </select>
+  <div class="mix-heading">
+    <label for="mix">Доля палитры</label>
+    <output id="percent" for="mix"></output>
+  </div>
+  <input id="mix" type="range" min="0" max="1" step="0.01">
+  <button id="copper" type="button">Медный свет · 100%</button>
+  <p id="status" role="status"></p>
+</section>

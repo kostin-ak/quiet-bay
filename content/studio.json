@@ -1,0 +1,67 @@
+[
+  {
+    "id": "quiet-bay",
+    "file": "quiet-bay.baypack",
+    "modules": [
+      "content/bay/landscape/theme.js",
+      "content/bay/studio/styles-pane.js",
+      "content/bay/studio/widgets-pane.js",
+      "content/bay/studio/yard-pane.js",
+      "content/bay/studio/customize.js",
+      "content/bay/studio/studio-screens.js",
+      "content/bay/studio/studio-objects.js",
+      "content/bay/studio/cat-pane.js",
+      "content/bay/studio/stories.js",
+      "content/bay/studio/environment.js",
+      "content/bay/studio/rail-pane.js",
+      "content/bay/studio/appearance.js",
+      "content/bay/studio/previews.js",
+      "content/bay/studio/tabs.js"
+    ],
+    "styles": [
+      "content/bay/studio/styles-pane.css",
+      "content/bay/studio/widgets-pane.css"
+    ],
+    "data": {
+      "appearance": "content/bay/appearance.json"
+    },
+    "match": "sky celestial clouds",
+    "assets": [
+      "content/bay/studio/quick/panel.html",
+      "content/bay/studio/quick/panel.css",
+      "content/bay/studio/quick/panel.js"
+    ],
+    "groups": {
+      "sky": "Небо",
+      "hills": "Горы",
+      "town": "Деревня",
+      "lake": "Вода",
+      "ground": "Земля",
+      "home": "Дом",
+      "plants": "Растения",
+      "weather": "Погода",
+      "holiday": "Праздники",
+      "effects": "Эффекты",
+      "props": "Предметы",
+      "actors": "Персонажи",
+      "transport": "Транспорт",
+      "stories": "Истории",
+      "widgets": "Виджеты"
+    }
+  },
+  {
+    "id": "world-tour",
+    "file": "world-tour.baypack",
+    "modules": [],
+    "styles": [],
+    "groups": {
+      "custom": "Мои блоки",
+      "orbit": "Орбита",
+      "dunes": "Дюны",
+      "rail": "Полустанок",
+      "reef": "Риф",
+      "attic": "Мансарда",
+      "particles": "Частицы"
+    }
+  }
+]

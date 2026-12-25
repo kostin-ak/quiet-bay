@@ -1,0 +1,16 @@
+[
+  {
+    "key": "palette",
+    "label": "Палитра неба",
+    "kind": "control",
+    "block": "sky",
+    "property": "skyPalette"
+  },
+  {
+    "key": "mix",
+    "label": "Доля выбранной палитры",
+    "kind": "control",
+    "block": "sky",
+    "property": "skyMix"
+  }
+]

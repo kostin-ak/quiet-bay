@@ -1,5 +1,6 @@
 # Machine-specific state and Windows shortcuts
 settings.local.js
+*.local.json
 lens.local.*
 *.lnk
 *.tmp
@@ -12,6 +13,7 @@ __pycache__/
 node_modules/
 dist/
 previews/
+/docs/gallery/player/
 .vscode/
 .idea/
 .DS_Store
@@ -19,5 +21,18 @@ Thumbs.db
 # Studio can generate local character bundles. Keep private additions out of git.
 characters.js
 character-downloads.js
+blocks.js
+blocks/local/
+*.baypack
+*.bayevent
+*.baywall
 characters/*.baychar
 characters/*.svg
+
+# Static authoring files and assembled collections generated from trusted source archives
+/studio-modules.js
+/studio-modules.css
+!blocks/packs/quiet-bay.baypack
+!blocks/packs/sky-workshop.baypack
+!blocks/packs/world-tour.baypack
+!blocks/packs/studies.baypack

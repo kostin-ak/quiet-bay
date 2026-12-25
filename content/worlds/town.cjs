@@ -1,0 +1,217 @@
+'use strict';
+
+const {
+  path, rect, ellipse, circle, line, group, repeat, label, trace, linear, vertical, radial, glow, transform,
+  color, slider, toggle, atNight, atTwilight, inWeather, inSeason, maker,
+} = require('./drawing.cjs');
+
+const block = maker('town');
+
+function arch(x, y, width, height, fill, more = {}) {
+  return group([
+    path(`M0 ${height} V${width / 2} A${width / 2} ${width / 2} 0 0 1 ${width} ${width / 2} V${height} Z`, fill, more),
+  ], { transform: transform(x, y) });
+}
+
+const tower = block('clock-tower', 'Каменная часовая башня', 'Часы со стрелками текущего времени, подсвеченным циферблатом и видимым боем колокола в начале часа.', [1090, 426, 221, 404], [
+  ellipse(108, 388, 108, 15, '#322c40a1'),
+  path('M17 385 L29 371 H182 L206 384 L192 396 H20 Z', vertical(370, 398, '$stoneLight', '$shadow')),
+  trace('M26 381 L32 375 H183 L199 384 M22 389 L51 388 M157 389 H193', '$stoneLight', 1.65),
+  path('M46 182 L153 177 L187 195 L181 374 L156 383 H45 Z', vertical(177, 386, '$stoneLight', '$stone', '$stone', '$shadow')),
+  path('M153 177 L187 195 L181 374 L156 383 Z', linear(154, 198, 185, 218, [[0, '$shadow'], [1, '#514f60']])),
+  path('M46 182 H153 L156 383 H45 Z', linear(44, 209, 157, 385, [[0, '$stoneLight'], [0.6, '$stone'], [1, '$shadow']])),
+  path('M48 193 L57 187 L57 379 L46 380 Z M141 181 L151 182 L156 382 H146 Z', '$stoneLight', { opacity: 0.46 }),
+  repeat(10, [group([
+    trace('M-3 0 h111 l30 -6', '$shadow', 1, { opacity: 0.59 }),
+    trace('M1 1 h108', '$stoneLight', 0.8, { opacity: 0.41 }),
+    line('=13+mod(index*29,75)', 0, '=13+mod(index*29,75)', 13.5, '$shadow', 1, { opacity: 0.51 }),
+    line('=4+mod(index*21,83)', 0.8, '=4+mod(index*21,83)', 8, '$stoneLight', 0.7, { opacity: 0.38 }),
+  ], { transform: { x: 48, y: '=206+index*15.3' } })]),
+  path('M42 362 H158 L184 355 V362 L159 371 H41 Z', '$shadow'),
+  path('M41 361 H158 L184 353 V357 L158 366 H41 Z', '$stoneLight'),
+  arch(72, 299, 52, 80, '#4d3e4f', { stroke: '$stoneLight', strokeWidth: 4.1 }),
+  arch(78, 305, 40, 74, vertical(0, 74, '#786368', '$wood', '#413948'), { stroke: '#947c70', strokeWidth: 1.4 }),
+  trace('M85 324 V378 M93 315 V378 M101 313 V378 M109 316 V378 M79 351 H117 M79 369 H117', '#3c3547ab', 1.5),
+  path('M89 332 H106 V346 H89 Z', '$lamp', { opacity: '$lampPower' }),
+  trace('M96.5 332 V346 M89 339 H106', '#5b4650', 1.3),
+  trace('M111 353 l3 2 -2 5', '#d2ab82', 1.5),
+  path('M29 181 L156 177 L194 190 L188 203 L160 212 H37 Z', vertical(180, 214, '$stoneLight', '$stone', '$shadow')),
+  trace('M29 184 L157 179 L194 191 M37 201 H159 L189 194 M40 210 H161', '$stoneLight', 1.3),
+  path('M53 117 L151 111 L181 131 L178 188 L151 198 H52 Z', linear(49, 122, 176, 177, [[0, '$stoneLight'], [0.79, '$stone'], [1, '$shadow']])),
+  path('M151 111 L181 131 L178 188 L151 198 Z', '$shadow'),
+  arch(66, 131, 57, 57, '#3e394d', { stroke: '$stoneLight', strokeWidth: 3.2 }),
+  arch(158, 136, 14, 43, '#35364d', { stroke: '$stone', strokeWidth: 1.3 }),
+  group([
+    glow(93, 159, 38, '#ffd5ab6a', { opacity: '=lampPower*(0.2+0.8*strike)' }),
+    group([
+      trace('M96 143 V137 M96 143 V147', '$metal', 2.8),
+      path('M84 160 C85 146 90 143 96 143 C102 143 108 146 108 160 L112 168 Q97 173 80 168 Z', linear(80, 148, 112, 165, [[0, '#946a5c'], [0.5, '$metal'], [1, '#8e615f']]), { stroke: '#714e52', strokeWidth: 1.5 }),
+      trace('M83 164 Q95 167 109 164 M85 169 Q97 172 107 169', '#e7bf8e', 1.3),
+      circle(96, 172, 2.8, '#b58469'),
+    ], { transform: { rotation: '=bellTurn', originX: 96, originY: 139 } }),
+  ], { clip: path('M67 189 V160 A28 28 0 0 1 123 160 V189 Z', null) }),
+  trace('M54 122 L148 119 L176 133 M52 188 H150 L178 180 M60 128 H65 M127 141 H150 M125 167 H150', '$stoneLight', 1.15),
+  path('M44 120 L75 103 L112 18 L155 49 L177 114 L190 131 L156 145 Z', linear(59, 104, 170, 127, [[0, '$slateLight'], [0.48, '$slate'], [1, '#30364e']])),
+  path('M112 18 L155 49 L177 114 L190 131 L156 145 L148 115 Z', vertical(23, 150, '$slateLight', '$slate', '#3a3b54')),
+  path('M33 126 L55 105 L111 18 L148 114 L156 145 L40 140 Z', linear(41, 106, 151, 129, [[0, '$slate'], [0.5, '$slateLight'], [1, '$slate']])),
+  trace('M42 126 Q88 116 147 133 M48 116 Q84 111 145 122 M59 101 Q93 99 141 111 M66 88 Q99 91 135 100 M76 74 Q98 78 130 87 M83 61 Q105 66 124 73 M91 49 L118 61 M98 38 L115 48 M105 27 L111 38 M58 123 L63 139 M77 121 L81 141 M98 123 L102 143 M121 127 L128 144 M161 103 L179 118', '#2b304b8e', 1.1),
+  trace('M34 126 L55 105 L111 18 L148 114 L156 145 M156 145 L190 131 M113 18 L155 49 L177 114', '$slateLight', 1.8),
+  path('M45 121 Q52 108 57 103 L108 20 L116 35 L91 71 L78 99 L70 108 L58 115 L54 123 Z M139 116 Q150 111 164 117 L187 130 L175 135 L161 137 L153 133 Z', '#e4e6e5', { opacity: 0.91, visible: '$snowCap' }),
+  trace('M111 18 V3 M104 10 H121', '$metal', 2), circle(111, 12, 3.4, '$metal'),
+  path('M48 174 Q60 161 76 161 Q98 150 122 163 Q140 166 152 183 L149 233 Q151 274 98 288 Q47 278 46 236 Z', vertical(156, 289, '$stoneLight', '$stone'), { stroke: '$shadow', strokeWidth: 2.3 }),
+  glow(98, 224, 56, '#ffdba97a', { opacity: '=lampPower*(0.45+0.55*strike)' }),
+  circle(98, 223, 46, '$shadow', { stroke: '$metal', strokeWidth: 2.1 }),
+  circle(98, 223, 40.5, radial(86, 206, 101, 227, 44, [[0, '$dial'], [0.74, '$dial'], [1, '$dialEdge']]), { stroke: '#523f4f', strokeWidth: 2.2 }),
+  circle(98, 223, 36.3, null, { stroke: '$metal', strokeWidth: 0.9 }),
+  repeat(60, [line(0, -35, 0, '=mod(index,5)==0?-31:-33.4', '$ink', '=mod(index,5)==0?1.65:0.7',
+    { transform: { x: 98, y: 223, rotation: '=index*6' } })]),
+  ...[['XII', 98, 197], ['III', 126, 223], ['VI', 98, 250], ['IX', 70, 223]].map(([roman, x, y]) => label(x, y, roman, 8.5, '$ink', { align: 'center', baseline: 'middle', fontFamily: 'Georgia', fontWeight: 'bold' })),
+  path('M-2.5 6 H2.5 L2.1 -13 L4.6 -16 L0 -23 L-4.6 -16 L-2.1 -13 Z', '$ink', { transform: { x: 98, y: 223, rotation: '$hourTurn' } }),
+  path('M-1.6 7 H1.6 L1.6 -22 L3.7 -25 L0 -32 L-3.7 -25 L-1.6 -22 Z', '$ink', { transform: { x: 98, y: 223, rotation: '$minuteTurn' } }),
+  group([line(0, 11, 0, -33, '$secondsColor', 1.2), circle(0, 10, 2.4, null, { stroke: '$secondsColor', strokeWidth: 0.8 })],
+    { visible: '$secondsHand', transform: { x: 98, y: 223, rotation: '=second*6' } }),
+  circle(98, 223, 3.3, '$metal', { stroke: '$ink', strokeWidth: 0.8 }),
+  path('M48 274 Q57 291 74 298 L60 299 Z M147 274 Q139 291 124 298 L138 298 Z', '$stoneLight', { opacity: 0.75 }),
+  trace('M34 240 L44 238 M156 243 L183 235 M157 264 L182 255 M181 275 L171 277', '$stone', 1),
+], {
+  phase: 'motion',
+  defaults: { stone: '#9e9291', stoneLight: '#c4b5a9', shadow: '#6f606f', slate: '#4e5971', slateLight: '#8497a7', wood: '#665058', metal: '#d3ac84', dial: '#e8d8ba', dialEdge: '#bdaa94', ink: '#493b4e', secondsColor: '#a75658', lamp: '#ffcb8e', lampPower: 0.25, secondsHand: true, chime: true, snowCap: false },
+  controls: [color('stone', 'Камень'), color('stoneLight', 'Светлый камень'), color('slate', 'Кровля'), color('dial', 'Циферблат'), color('metal', 'Металл'), color('secondsColor', 'Секундная стрелка'), color('lamp', 'Свет в окнах'), slider('lampPower', 'Подсветка'), toggle('secondsHand', 'Показывать секунды'), toggle('chime', 'Бой колокола'), toggle('snowCap', 'Снег на крыше')],
+  script: {
+    hourTurn: '(mod(hour,12)+minute/60+second/3600)*30',
+    minuteTurn: '(minute+second/60)*6',
+    beat: '0.72',
+    strikes: 'mod(hour+11,12)+1',
+    ringing: 'chime&&minute==0&&second<strikes*beat',
+    bellTurn: 'ringing*sin(second*tau/beat)*18',
+    strike: 'ringing*pow(0.5+0.5*sin(second*tau/beat),5)',
+  },
+  variants: [atNight({ stone: '#788091', stoneLight: '#9a9daf', shadow: '#50576e', slate: '#374967', slateLight: '#637790', dial: '#ffe2b5', dialEdge: '#c48268', lampPower: 0.9 }),
+    atTwilight({ stone: '#a99598', stoneLight: '#d4b8af', slate: '#56607a', metal: '#dfb38c', lampPower: 0.65 }),
+    inSeason({ snowCap: true, slateLight: '#91a5b6' }, 'winter'), inWeather({ snowCap: true, lampPower: 0.7 }, 'snow'),
+    inWeather({ slate: '#43516c', stone: '#8b8290' }, 'rain', 'storm')],
+});
+
+const mill = block('windmill', 'Ветряная мельница', 'Оштукатуренная мельница с лопастями, которые набирают ход на ветру.', [849, 527, 304, 313], [
+  ellipse(149, 289, 106, 17, '#2f304159'),
+  path('M79 281 L91 143 L131 118 L181 122 L216 143 L230 275 L206 295 H93 Z', linear(80, 170, 224, 242, [[0, '$wall'], [0.49, '$wall'], [1, '$shadow']])),
+  path('M188 124 L217 141 L230 274 L205 296 L196 161 Z', vertical(139, 296, '$shadow', '#655968')),
+  path('M79 281 Q149 288 229 275 L231 292 Q145 305 75 293 Z', vertical(275, 302, '$stone', '#655b69')),
+  trace('M80 285 Q155 294 230 280 M92 295 Q154 301 209 291', '#c4b8a990', 1.4),
+  path('M73 151 L92 132 L148 64 Q180 82 216 135 L230 144 L222 157 L101 167 Z', vertical(63, 168, '$roofLight', '$roof', '#523f55')),
+  path('M148 64 Q181 82 216 135 L230 144 L222 157 L176 155 Z', '$roof', { opacity: 0.69 }),
+  trace('M75 151 L148 64 Q180 81 215 134 L229 145 M91 146 Q146 133 220 145 M102 135 Q143 121 210 133 M115 119 Q153 110 194 117 M126 104 Q148 100 180 104 M136 90 Q150 86 165 92', '$roofLight', 1.6, { opacity: 0.75 }),
+  path('M79 149 L101 129 L147 63 L159 70 L139 101 L124 109 L112 129 L93 140 L91 150 Z', '#e4e5e3', { visible: '$snowCap' }),
+  arch(123, 236, 43, 53, vertical(0, 52, '$wood', '#4b4150'), { stroke: '$stone', strokeWidth: 3 }),
+  trace('M130 252 V289 M139 245 V287 M148 245 V287 M157 251 V287 M126 273 H164', '#443d51b8', 1.4),
+  circle(155, 267, 2.2, '#cfa77e'),
+  arch(116, 179, 25, 30, '#503f52', { stroke: '$stone', strokeWidth: 2.5 }),
+  arch(183, 199, 19, 27, '#503f52', { stroke: '$stone', strokeWidth: 2.25 }),
+  arch(120, 183, 17, 22, '$lamp', { opacity: '$lampPower' }),
+  arch(186, 202, 13, 19, '$lamp', { opacity: '$lampPower' }),
+  trace('M128 183 V207 M118 195 H138 M193 202 V223 M186 213 H201', '$wood', 1.3),
+  trace('M88 228 H106 M90 231 H98 M107 240 H116 M163 226 H174 M175 222 H184 M200 251 H219 M208 256 H220 M98 267 H110 M94 272 H105', '$stone', 1.6, { opacity: 0.7 }),
+  group([
+    repeat(4, [group([
+      path('M-4 3 L-3 -124 L4 -125 L4 3 Z', '$wood', { stroke: '$stone', strokeWidth: 1.1 }),
+      path('M5 -20 L23 -22 L26 -120 L4 -122 Z', linear(4, -118, 27, -20, [[0, '$sail'], [0.75, '$sailEdge'], [1, '$sail']]), { stroke: '$wood', strokeWidth: 1.5 }),
+      trace('M5 -33 L23 -35 M5 -46 L23 -48 M5 -59 L24 -61 M5 -73 L25 -75 M5 -87 L25 -89 M5 -101 L26 -103 M5 -113 L26 -114 M13 -22 L15 -121', '$wood', 1, { opacity: 0.55 }),
+      trace('M5 -20 L23 -22 L26 -120 L4 -122', '$stone', 1.2),
+    ], { transform: { rotation: '=index*90' } })]),
+  ], { transform: { x: 146, y: 145, rotation: '=sailTurn' } }),
+  circle(146, 145, 12, '$wood', { stroke: '$stone', strokeWidth: 2.6 }), circle(146, 145, 5, '$metal'),
+], {
+  phase: 'motion',
+  defaults: { wall: '#d3baa3', shadow: '#93817f', stone: '#a29187', roof: '#936767', roofLight: '#c38c7b', wood: '#6f534f', sail: '#e7d3b5', sailEdge: '#c4a99e', metal: '#c4a182', lamp: '#ffd299', lampPower: 0.19, speed: 0.73, snowCap: false },
+  controls: [color('wall', 'Штукатурка'), color('roof', 'Черепица'), color('sail', 'Полотно'), color('wood', 'Дерево'), color('lamp', 'Свет'), slider('lampPower', 'Подсветка'), slider('speed', 'Вращение лопастей в обе стороны', -2, 2, 0.05), toggle('snowCap', 'Снег на крыше')],
+  script: { sailTurn: 'time*speed*24+speed*2.2*sin(time*.95)*clamp(gust/20)' },
+  variants: [atNight({ wall: '#8d8494', shadow: '#655f76', roof: '#68556d', roofLight: '#847789', sail: '#b1a9b5', sailEdge: '#85869e', lampPower: 0.81 }),
+    atTwilight({ wall: '#e6bca3', roof: '#a66f70', roofLight: '#df9d84', lampPower: 0.57 }),
+    inSeason({ snowCap: true, sail: '#e6d9cd' }, 'winter'), inWeather({ snowCap: true }, 'snow'),
+    inWeather({ sail: '#b9a7a5' }, 'storm')],
+});
+
+const well = block('well', 'Колодец под черепицей', 'Каменная чаша с воротом, ведром и крышей на деревянных стойках.', [1250, 675, 188, 151], [
+  ellipse(99, 138, 82, 11, '#31324373'),
+  path('M23 110 A66 20 0 0 1 155 110 L153 132 Q130 151 94 149 Q47 149 27 133 Z', vertical(100, 149, '$stoneLight', '$stone', '#5a5264')),
+  ellipse(89, 109, 66, 20, '$stoneLight', { stroke: '#665869', strokeWidth: 1.65 }),
+  ellipse(89, 109, 53, 14, '#4d465b'),
+  ellipse(89, 111, 42, 9.5, vertical(102, 120, '$water', '#284657')),
+  ellipse(89, 113, 24, 4.7, null, { stroke: '#a6c8c0', strokeWidth: 0.8, opacity: '=0.45+0.19*sin(time*1.6)' }),
+  trace('M27 120 Q87 148 152 119 M34 132 Q88 154 144 132 M57 128 L57 140 M74 137 V147 M107 137 V147 M126 127 L126 140 M38 123 V132', '#685a68', 1.4),
+  path('M34 104 L37 40 L43 34 L49 39 L48 111 Z M127 105 L128 39 L136 35 L142 40 L140 111 Z', vertical(35, 112, '$wood', '#4f434e')),
+  trace('M41 43 L40 105 M132 45 L132 105 M43 71 L65 47 M135 70 L115 48', '$woodLight', 2.2),
+  rect(44, 60, 91, 10, '$wood', { radius: 2, stroke: '$woodLight', strokeWidth: 1.2 }),
+  trace('M135 63 L145 62 L151 66 L152 77 L159 76', '#99736a', 2.2),
+  trace('M82 61 V69 M85 60 V69 M88 60 V69', '#e4c19b', 1.3),
+  group([
+    trace('M86 66 V91', '#d2ae8d', 1.25),
+    path('M81 93 Q86 78 92 93', null, { stroke: '$woodLight', strokeWidth: 1.3 }),
+    path('M75 91 H96 L92 107 Q85 110 79 105 Z', vertical(91, 108, '$woodLight', '$wood'), { stroke: '#55424e', strokeWidth: 1.4 }),
+    trace('M79 97 H94 M79 104 H93', '#bcafad', 1.4),
+  ], { transform: { originX: 86, originY: 66, rotation: '=sin(time*1.4)*swing' } }),
+  path('M7 47 L45 12 H124 L164 44 L157 57 H15 Z', vertical(12, 57, '$roofLight', '$roof')),
+  path('M7 47 L45 12 H124 L164 44 L157 49 H15 Z', linear(14, 33, 161, 52, [[0, '$roof'], [0.48, '$roofLight'], [1, '$roof']])),
+  path('M14 48 L154 48 L160 46 L157 57 H15 Z', '$wood'),
+  trace('M7 47 L45 12 H124 L164 44 M21 43 H153 M29 34 H144 M39 25 H134 M54 16 L41 44 M73 16 L65 45 M93 16 L93 45 M112 15 L122 45', '$roofLight', 1.4),
+  path('M20 39 L45 12 H125 L143 26 L128 28 L112 27 L105 34 L79 34 L65 37 L54 33 L34 39 Z', '#e8e8e7', { visible: '$snowCap' }),
+], {
+  phase: 'motion',
+  defaults: { stone: '#9e9290', stoneLight: '#c7b9aa', wood: '#71545a', woodLight: '#b18a72', roof: '#936a70', roofLight: '#c58e83', water: '#60958e', snowCap: false, swing: 3.2 },
+  controls: [color('stone', 'Камень'), color('wood', 'Дерево'), color('roof', 'Черепица'), color('water', 'Вода'), slider('swing', 'Раскачивание ведра', 0, 12, 0.2), toggle('snowCap', 'Снег на крыше')],
+  variants: [atNight({ stoneLight: '#9192a6', stone: '#80798c', roof: '#644f69', roofLight: '#8b7182', water: '#527084' }),
+    atTwilight({ roof: '#a26b70', roofLight: '#db9a86' }), inSeason({ snowCap: true }, 'winter'),
+    inWeather({ snowCap: true }, 'snow'), inWeather({ swing: 7.3, water: '#517a81' }, 'rain', 'storm')],
+});
+
+const market = block('market', 'Рыночный прилавок', 'Деревянная торговая стойка с полосатым навесом, плетёными корзинами и товаром по сезону.', [1346, 679, 237, 149], [
+  ellipse(116, 138, 105, 10, '#4434407f'),
+  path('M26 52 H35 V140 H27 Z M189 51 H199 V137 H190 Z M51 37 H57 V125 H50 Z M217 42 H222 V124 H216 Z', '$wood'),
+  trace('M30 54 L31 136 M194 53 L194 130 M53 46 V115 M220 47 V117', '$edge', 1.6),
+  path('M16 87 L46 69 H220 L204 96 H22 Z', vertical(70, 96, '$edge', '$wood')),
+  path('M23 91 H203 L202 133 H23 Z', vertical(92, 136, '$wood', '#5c4854')),
+  trace('M25 97 H199 M23 127 H201 M37 98 V128 M70 98 V128 M109 98 V128 M150 98 V128 M178 98 V128', '$edge', 1.2, { opacity: 0.65 }),
+  path('M44 97 H111 V127 H44 Z', '$lining'),
+  trace('M47 100 H108 V124 H47 Z', '$edge', 1.4),
+  label(77, 114, 'РЫНОК', 10, '#ede0c5', { align: 'center', baseline: 'middle', fontFamily: 'Georgia', fontWeight: 'bold' }),
+  ...[57, 106, 156].map((x, i) => group([
+    ellipse(17, 83, 18, 5, '#503f52'),
+    path('M0 81 H34 L29 96 Q17 102 6 96 Z', vertical(81, 99, '#b88666', '#8e6058'), { stroke: '#694d56', strokeWidth: 1 }),
+    trace('M2 85 Q16 91 33 85 M4 90 Q16 94 31 90 M5 94 Q15 98 29 94 M8 84 L13 98 M14 84 L18 100 M22 84 L23 99 M28 84 L26 97', '#d4a47d94', 0.95),
+    ...[[6, 79], [13, 76], [19, 80], [25, 77], [30, 81]].map(([px, py], j) => circle(px, py, j % 3 === 1 ? 4.3 : 3.2, i % 2 ? '$produceTwo' : '$produce')),
+  ], { transform: transform(x, 0) })),
+  path('M10 55 L40 19 L224 16 L228 26 L207 55 L205 67 Q199 77 191 67 Q182 76 175 67 Q167 77 159 66 Q149 76 143 66 Q134 76 126 67 Q118 75 110 67 Q100 75 93 66 Q83 77 74 66 Q67 76 57 66 Q48 77 40 66 Q32 75 24 66 Q14 74 9 65 Z', vertical(18, 73, '$canvas', '$canvas', '$edge')),
+  ...[0, 1, 2, 3, 4, 5].map((i) => group([
+    path('M0 55 L30 19 L47 19 L16 55 L15 67 Q8 76 0 67 Z', vertical(19, 70, '$stripe', '$stripeShade')),
+    trace('M0 55 L30 19 M0 56 H14', '$edge', 0.65, { opacity: 0.6 }),
+  ], { transform: transform(11 + i * 32.5, -i * 0.32) })),
+  trace('M10 55 L40 19 L224 16 M12 56 H206 L228 26', '$canvas', 1.25),
+  path('M39 20 L224 16 L220 23 L191 23 L183 28 L160 25 L122 29 L102 25 L71 30 L53 27 L30 34 Z', '#e8e7e4', { visible: '$snowCap' }),
+], {
+  defaults: { wood: '#795b57', edge: '#c8a47f', canvas: '#eddbbb', stripe: '#a46c72', stripeShade: '#845964', lining: '#526a67', produce: '#bf785b', produceTwo: '#929964', snowCap: false },
+  controls: [color('wood', 'Дерево'), color('canvas', 'Полотно'), color('stripe', 'Полосы'), color('lining', 'Вывеска'), color('produce', 'Фрукты'), color('produceTwo', 'Овощи'), toggle('snowCap', 'Снег на навесе')],
+  variants: [atNight({ wood: '#5d4c61', canvas: '#b6acb8', stripe: '#7d617b', stripeShade: '#66536d', lining: '#435c6e' }),
+    atTwilight({ canvas: '#edcdb0', stripe: '#b5797b' }), inSeason({ produce: '#cd8d59', produceTwo: '#af784d' }, 'autumn'),
+    inSeason({ snowCap: true, produce: '#a06c68', produceTwo: '#abb1a2' }, 'winter'),
+    inWeather({ snowCap: true }, 'snow'), inWeather({ canvas: '#baa9a1', stripe: '#895e6e' }, 'rain', 'storm')],
+});
+
+const lantern = block('lantern', 'Кованый фонарь', 'Витая стойка со стеклянным фонарём и мягким подвижным свечением.', [1165, 689, 87, 136], [
+  ellipse(32, 127, 24, 5, '#473f50a1'),
+  path('M20 127 L24 120 H43 L48 127 L43 131 H24 Z', '$stone', { stroke: '#585266', strokeWidth: 1.15 }),
+  path('M28 120 L29 31 Q29 13 43 12 Q57 12 60 24 L57 25 Q55 16 43 17 Q34 17 34 31 L36 120 Z', '$iron'),
+  trace('M31 118 V31 Q31 15 43 14 M33 67 Q40 67 42 61 Q44 54 37 52 M33 51 Q40 49 43 43 Q47 39 44 31 Q41 26 37 29 Q33 33 36 37 M34 50 Q47 46 54 35', '$edge', 1.15),
+  glow(56, 49, 40, '#ffd38d82', { opacity: '=power*(0.89+0.11*sin(time*5.7))' }),
+  path('M41 37 L46 32 L55 28 L66 33 L72 37 L69 41 H43 Z M45 58 H68 L65 65 H48 Z M50 64 H63 L59 71 H53 Z', '$iron', { stroke: '$edge', strokeWidth: 1 }),
+  path('M45 40 H69 L65 58 H48 Z', vertical(39, 61, '#856f74', '$light', '#856f74'), { opacity: '=0.3+power*0.68' }),
+  trace('M45 40 L48 58 H65 L69 40 M53 41 L54 59 M61 41 L60 59 M41 39 H73 M56 28 V23', '$iron', 1.8),
+  circle(56, 23, 2, '$edge'),
+], {
+  phase: 'motion',
+  defaults: { stone: '#958b92', iron: '#494652', edge: '#a99791', light: '#ffd299', power: 0.12 },
+  controls: [color('iron', 'Металл'), color('edge', 'Патина'), color('light', 'Свет'), slider('power', 'Яркость')],
+  variants: [atNight({ power: 0.93, edge: '#8c8a9e' }), atTwilight({ power: 0.63 }),
+    inSeason({ stone: '#a5a0ae', light: '#ffddb3' }, 'winter'), inWeather({ power: 0.73 }, 'fog', 'rain', 'storm', 'snow')],
+});
+
+module.exports = { blocks: [tower, mill, well, market, lantern] };

@@ -1,0 +1,16 @@
+section {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid #495a78;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #1a2942, #332847);
+}
+
+h2, p { margin: 0; }
+select, input[type='range'] { width: 100%; }
+select { padding: 6px; }
+.mix-heading { display: flex; justify-content: space-between; gap: 8px; }
+output { color: #ffce9d; font-variant-numeric: tabular-nums; }
+button { justify-self: start; }
+#status { color: #c5d0e3; }

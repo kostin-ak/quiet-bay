@@ -1,0 +1,171 @@
+.world-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 22px;
+}
+.live-launch {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 15px;
+  border: 1px solid color-mix(in srgb, var(--world) 55%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--world) 13%, #0e1924);
+  color: var(--world);
+  font-size: 14px;
+  font-weight: 650;
+}
+.live-launch:hover {
+  background: color-mix(in srgb, var(--world) 24%, #0e1924);
+}
+.live-launch::before {
+  content: '';
+  border: solid transparent;
+  border-width: 5px 0 5px 8px;
+  border-left-color: currentColor;
+}
+#live-dialog {
+  width: min(1190px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #11212d;
+}
+.live-heading {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 9px clamp(12px, 2vw, 22px);
+  border-bottom: 1px solid var(--line);
+  background: #192e3d;
+}
+.live-heading h2 {
+  margin: 0;
+  font-size: clamp(18px, 2.4vw, 25px);
+}
+.live-content {
+  display: grid;
+  grid-template-areas: 'stage controls';
+  grid-template-columns: minmax(0, 1fr) clamp(208px, 22%, 265px);
+  align-items: start;
+  gap: clamp(12px, 2vw, 22px);
+  padding: clamp(12px, 2vw, 22px);
+}
+.live-controls {
+  grid-area: controls;
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.live-field {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  color: var(--soft);
+  font-size: 13px;
+  font-weight: 600;
+}
+.live-field select {
+  width: 100%;
+  min-height: 42px;
+  padding: 6px 9px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #182b39;
+  color: #f2f6fa;
+  font: inherit;
+  font-size: 14px;
+}
+#live-hint,
+#live-keyboard {
+  margin: 0;
+  color: var(--soft);
+  font-size: 13px;
+}
+#live-hint {
+  border-top: 1px solid var(--line);
+  margin-top: 3px;
+  padding-top: 10px;
+}
+#live-keyboard { font-size: 12px; }
+.live-stage {
+  grid-area: stage;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 9px;
+  background: #070f17;
+}
+.live-stage iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.live-stage iframe:focus-visible { outline-offset: -4px; }
+@media (max-width: 680px) {
+  .live-content {
+    grid-template-areas: 'stage' 'controls';
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .live-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .live-field:first-child,
+  #live-hint,
+  #live-keyboard {
+    grid-column: 1 / -1;
+  }
+}
+
+#live-dialog { overscroll-behavior: contain; }
+.live-stage { position: sticky; top: 66px; }
+.live-field select, #live-url { min-width: 0; max-width: 100%; }
+.live-tools { display: flex; flex-wrap: wrap; gap: 6px; }
+.live-tools button, #live-url {
+  flex: 1 1 auto;
+  padding: 8px 10px;
+  min-height: 36px;
+  font: inherit;
+  font-size: 13px;
+  border: 1px solid #52707c;
+  border-radius: 6px;
+  background: #192e3d;
+  color: #d3efed;
+}
+.live-tools button:not(:disabled):hover { background: #2a4757; cursor: pointer; }
+.live-tools button:disabled { opacity: .6; }
+.live-tools button[hidden], #live-url[hidden] { display: none; }
+@media (max-width: 680px) {
+  .live-tools,#live-url,.live-field[for="live-episode"] { grid-column: 1 / -1; }
+  .live-stage { position: static; }
+  .live-controls .live-field:first-child { grid-column:auto; }
+}
+
+.world-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
+.scene-source { color: var(--soft); font-size: 14px; padding: 8px 0; }
+.scene-source:hover { color: var(--world); }
+#view-live, #live-restore {
+  width: auto;
+  min-height: 38px;
+  height: auto;
+  padding: 7px 12px;
+  border-radius: 7px;
+  font-size: 14px;
+  color: #b0f3e5;
+}
+#live-restore { grid-column:1/-1; }
+#view-live[hidden], #live-restore[hidden], #hint[hidden] { display: none; }
+@media (max-width: 420px) {
+  .world-actions { gap: 7px 12px; }
+  .live-launch { font-size: 13px; padding-inline: 10px; }
+  .scene-source { font-size: 13px; }
+  #view-live { font-size: 12px; }
+}

@@ -1,93 +1,38 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><title>Тихая бухта • Просмотр</title>
-  <style>
-    body {
-      margin: 0;
-      background: #081426;
-      color: white;
-      font:
-        14px 'Segoe UI',
-        sans-serif;
-    }
-    iframe {
-      display: block;
-      width: 100%;
-      height: 100%;
-      border: none;
-      position: absolute;
-    }
-    nav {
-      position: fixed;
-      top: 1.5vh;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #0a1935de;
-      padding: 8px;
-      border-radius: 15px;
-      display: flex;
-      gap: 4px;
-      max-width: 96vw;
-      flex-wrap: wrap;
-      justify-content: center;
-      width: max-content;
-    }
-    button {
-      font: inherit;
-      background: transparent;
-      color: #e9f0ff;
-      border: none;
-      border-radius: 9px;
-      padding: 8px 12px;
-      cursor: pointer;
-    }
-    button:hover,
-    button.active {
-      background: #426991;
-    }
-  </style>
-  <iframe title="Обои"></iframe>
-  <nav></nav>
-  <script>
-    const presets = {
-      Сейчас: 'forecast=auto',
-      Ужин:'season=12&hour=20&forecast=clear&festival=christmas&scene=feast_19',
-      Снеговик:'season=1&hour=13&forecast=clear&festival=winter&scene=snowfriend',
-      Уборка:'season=12&hour=14&forecast=snow&scene=shovel',
-      Дрова:'season=12&hour=18&forecast=clouds&scene=firewood',
-      Погоня:'season=12&hour=15&forecast=clear&scene=chase',
-      Лиса:'season=12&hour=15&forecast=clear&scene=fox',
-      Заяц:'season=3&hour=10&forecast=clear&scene=hare',
-      Поезд:'season=12&hour=17&forecast=clear&scene=train',
-      Утки:'season=7&hour=14&forecast=clear&scene=ducks',
-      Рыба:'season=7&hour=15&forecast=clear&scene=fish',
-      Шар:'season=7&hour=11&forecast=clear&scene=balloon',
-      Змей:'season=6&hour=14&forecast=clear&festival=kites&scene=kite',
-      Хэллоуин:'season=10&hour=19&forecast=clear&festival=pumpkins',
-      Весна: 'season=4&hour=9&festival=easter&forecast=clear',
-      Лето: 'season=7&hour=13&forecast=clear',
-      Штиль: 'season=7&hour=8&forecast=clear&breeze=0',
-      Ветер: 'season=9&hour=16&forecast=clouds&breeze=10',
-      Лёд: 'season=2&hour=17&forecast=clear&lake=ice',
-      Осень: 'season=10&hour=17&forecast=clear',
-      Закат: 'season=12&hour=16&forecast=clear',
-      Сияние: 'season=12&hour=23&forecast=clear&showAurora=1',
-      Метель: 'season=12&hour=15&forecast=snow',
-      Гроза: 'season=7&hour=20&forecast=storm',
-      Туман: 'season=8&hour=7&forecast=fog',
-      Салют: 'season=6&hour=0&festival=fireworks&forecast=clear',
-      Виджеты: 'edit=true&forecast=auto',
-    };
-    for (const [label, query] of Object.entries(presets)) {
-      const b = document.createElement('button');
-      b.textContent = label;
-      b.onclick = () => {
-        document.querySelector('.active')?.classList.remove('active');
-        b.classList.add('active');
-        document.querySelector('iframe').src = '../index.html?' + query;
-      };
-      document.querySelector('nav').append(b);
-    }
-    document.querySelector('button').click();
-  </script>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Scene Harbor · Просмотр миров</title>
+    <link rel="stylesheet" href="preview.css" />
+    <script defer src="../src/blocks/model.js"></script>
+    <script defer src="../blocks.js"></script>
+    <script defer src="../content/bay/studio/previews.js"></script>
+    <script defer src="preview.js"></script>
+  </head>
+  <body>
+    <header class="preview-header">
+      <div>
+        <p>Scene Harbor</p>
+        <h1>Просмотр миров</h1>
+      </div>
+    </header>
+    <main class="preview-layout">
+      <section class="preview-screen" aria-labelledby="scene-title">
+        <div class="preview-toolbar">
+          <h2 id="scene-title" aria-live="polite">Тихая бухта</h2>
+          <button type="button" id="fullscreen" hidden>На весь экран</button>
+        </div>
+        <iframe id="scene-frame" title="Тихая бухта" allowfullscreen></iframe>
+      </section>
+      <aside class="preview-settings" aria-label="Выбор сцены">
+        <label for="world">Мир</label>
+        <select id="world"></select>
+        <p class="preview-note">Погода в сценах задана заранее. Просмотр работает без интернета.</p>
+        <div class="preview-demos" id="demos" aria-labelledby="demos-title">
+          <h2 id="demos-title">Примеры «Тихой бухты»</h2>
+        </div>
+      </aside>
+    </main>
+  </body>
 </html>

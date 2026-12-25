@@ -355,11 +355,12 @@
     dot(c, 0, 0, 2.5 + reach, '#fff8ce');
   }
   // Behind the railway, before its piers and the near forest occlude the gorge.
-  function valley(c, s, p) {
+  function valley(c, s, p, key) {
     const { mix } = Art;
     const rock = mix(p[4], p[6], 0.32);
     c.save();
     c.globalAlpha = 0.68;
+    if (key !== "switchback") {
     // Firs in the saddle are occluded by the railway piers.
     poly(
       c,
@@ -379,8 +380,9 @@
       const h = 6 + ((j * 13) % 12);
       poly(c, rock, [x - 3, y], [x, y - h], [x + 3, y]);
     }
+    }
     // The service road switchbacks from the lower lift through the pines.
-    if (World.rules('cablecar').enabled !== false) {
+    if (key !== 'valley' && World.rules('cablecar').enabled !== false) {
       const track = mix(p[5], p[8], 0.35 + 0.3 * s.ground);
       line(
         c,
@@ -405,7 +407,7 @@
     }
     c.restore();
   }
-  function farBank(c, s) {
+  function farBank(c, s, key) {
     const p = s.palette,
       { mix } = Art;
     const stone = mix(p[5], p[8], 0.43),
@@ -418,7 +420,8 @@
     };
     c.save();
     c.globalAlpha = 0.95;
-    if (World.rules('village').enabled !== false || World.rules('sunflash').enabled !== false) {
+    if (key !== 'lodge' && (World.rules('village').enabled !== false || World.rules('sunflash').enabled !== false)) {
+      if (key !== 'belfry') {
       poly(c, p[6], [1014, 725], [1041, 704], [1084, 692], [1157, 706], [1187, 729], [1012, 730]);
       for (let i = 0; i < 24; i++) {
         const x = 1028 + ((i * 23) % 145),
@@ -442,6 +445,8 @@
         box(x + 6, y - 4, 2, 3, i % 2 ? lamp : dark);
         box(x + 4, y, 2, 4, dark);
       }
+      }
+      if (key !== 'village') {
       // Bell tower, clock face and a row of lamps along the quay.
       box(1110, 681, 12, 33, stone);
       box(1119, 682, 3, 31, p[5]);
@@ -458,6 +463,8 @@
         [h * tau, 2.8],
       ])
         line(c, dark, 0.95, [1116, 694], [1116 + Math.sin(angle) * r, 694 - Math.cos(angle) * r]);
+      }
+      if (key !== 'belfry') {
       line(c, stone, 1.6, [1018, 721], [1063, 713], [1144, 720], [1170, 719]);
       for (let i = 0; i < 9; i++) {
         const x = 1032 + i * 16,
@@ -477,8 +484,9 @@
           poly(c, mix(p[8], p[5], 0.32), [x - 1, y - 18], [x - 1, y - 6], [x - 7, y - 6]);
         }
     }
+    }
     // A tiny forester's lodge on the opposite bank.
-    if (World.rules('firewatch').enabled !== false) {
+    if ((!key || key === 'lodge') && World.rules('firewatch').enabled !== false) {
       for (let i = 0; i < 3; i++) {
         const x = 496 + i * 21,
           y = 712 + (i % 2) * 4;
@@ -496,7 +504,7 @@
     c.restore();
   }
   // The fixed installations sit on the crests or the near promontory.
-  function structures(c, s) {
+  function structures(c, s, key) {
     const ids = [
       'village',
       'observatory',
@@ -508,13 +516,13 @@
       'harvest',
       'searchlight',
     ];
-    const enabled = ids.map((id) => World.rules(id).enabled !== false);
+    const enabled = ids.map((id) => (!key || key === ({ harvest:'field', searchlight:'firewatch' }[id] || id)) && World.rules(id).enabled !== false);
     c.save();
     c.globalAlpha = 0.91 - 0.38 * s.night - (s.kind === 'fog' ? 0.32 : 0);
     const dark = '#435568',
       stone = '#718293',
       roof = '#586c80';
-    alpine(c, s, enabled);
+    if (enabled[1] || enabled[2]) alpine(c, s, enabled);
     if (enabled[3]) lighthouse(c, s);
     if (enabled[5] || enabled[8]) {
       c.save();
@@ -701,11 +709,11 @@
       iceEdge.lineTo(x, y + h * 0.8);
     }
   }
-  function paint(c, s, t, dt) {
+  function paint(c, s, t, dt, key) {
     if (c.bayView?.bottom < 650) return;
     c.save();
     const sun = s.kind === 'clear' && s.night < 0.3 && (s.solar?.altitude ?? 15) > 4;
-    if (sun && s.ground > 0.12) {
+    if ((!key || key === 'glitter') && sun && s.ground > 0.12) {
       const strength = Math.min(1, s.ground * 1.4);
       for (let i = 0; i < 48; i++) {
         const x = (i * 173.31 + 37) % 1920;
@@ -723,7 +731,7 @@
         c.stroke();
       }
     }
-    if (s.ground > 0.12 && s.climate >= -5 && s.climate < 8 && !['storm', 'rain'].includes(s.kind)) {
+    if ((!key || key === 'icicles') && s.ground > 0.12 && s.climate >= -5 && s.climate < 8 && !['storm', 'rain'].includes(s.kind)) {
       icicles();
       c.globalAlpha = Math.min(0.88, s.ground * 1.8);
       c.fillStyle = '#a9c9dc';
@@ -746,7 +754,7 @@
       }
     }
     if (
-      [6, 7, 8].includes(s.month) &&
+      (!key || key === "pollen") && [6, 7, 8].includes(s.month) &&
       s.climate > 17 &&
       s.night < 0.5 &&
       ['clear', 'clouds'].includes(s.kind) &&

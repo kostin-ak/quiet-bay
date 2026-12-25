@@ -4,51 +4,97 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#0c1721" />
-    <title>Quiet Bay · Gallery</title>
+    <title>Scene Harbor · Live Wallpaper Gallery</title>
+    <meta name="description" content="Explore live wallpaper worlds built in Scene Harbor Studio, including Quiet Bay and the railway at Fjord Station." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Scene Harbor" />
+    <meta property="og:title" content="Scene Harbor · Live Wallpaper Gallery" />
+    <meta property="og:description" content="Explore live wallpaper worlds built in Scene Harbor Studio, including Quiet Bay and the railway at Fjord Station." />
+    <meta property="og:url" content="https://kostin-ak.github.io/scene-harbor/" />
+    <meta property="og:image" content="https://kostin-ak.github.io/scene-harbor/images/builder/orbit-blue-hour.jpg" />
+    <meta property="og:image:alt" content="A Scene Harbor wallpaper with a ringed planet above the horizon" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ru_RU" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://kostin-ak.github.io/scene-harbor/" />
+    <link rel="alternate" hreflang="en" href="https://kostin-ak.github.io/scene-harbor/" />
+    <link rel="alternate" hreflang="ru" href="https://kostin-ak.github.io/scene-harbor/?lang=ru" />
+    <link rel="alternate" hreflang="x-default" href="https://kostin-ak.github.io/scene-harbor/" />
+    <link rel="icon" href="harbor.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="gallery.css" />
+    <link rel="stylesheet" href="builder.css" />
+    <link rel="stylesheet" href="live.css" />
     <script defer src="matrices.js"></script>
+    <script defer src="builder-data.js"></script>
+    <script defer src="episodes.js"></script>
     <script defer src="gallery.js"></script>
   </head>
   <body id="top">
+    <a class="skip-link" href="#builder" id="skip">Skip to the worlds</a>
     <header>
-      <a href="https://github.com/kostin-ak/quiet-bay" class="brand">
-        <svg
-          viewBox="0 0 48 36"
-          width="42"
-          height="34"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linejoin="round"
-          stroke-linecap="round"
-          aria-hidden="true"
-        >
-          <path d="M2 23 17 4l10 13 7-8 12 14H2Zm10 5h25m-19 5h12M11 12l4 1 3-3 5 3" />
-          <circle cx="27" cy="6" r="3" fill="#ffc991" stroke="none" />
-        </svg>
-        Quiet Bay
+      <a href="#top" class="brand">
+        <img src="harbor.svg" width="40" height="40" alt="" />
+        <span>Scene Harbor</span>
       </a>
-      <a class="repo" href="https://github.com/kostin-ak/quiet-bay">GitHub ↗</a>
-      <nav aria-label="Language">
+      <nav class="site-links" aria-label="Explore Scene Harbor">
+        <a id="nav-worlds" href="#builder">Worlds</a>
+        <a id="nav-bay" href="#seasons">Quiet Bay</a>
+        <a id="nav-studio" href="#studio">Studio</a>
+        <a class="repo" href="https://github.com/kostin-ak/scene-harbor">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+      <nav class="language-nav" aria-label="Language">
         <a href="?lang=en" lang="en" hreflang="en">EN</a>
         <a href="?lang=ru" lang="ru" hreflang="ru">RU</a>
       </nav>
     </header>
     <main>
-      <h1 id="title">A year at the lake</h1>
-      <p id="intro">
-        Follow a season from dawn to night, or look down a column to watch the landscape change.
-      </p>
+      <div class="opening">
+        <div class="opening-copy">
+          <span class="opening-app">Scene Harbor Studio</span>
+          <h1 id="opening-title">Live wallpaper gallery</h1>
+          <p id="opening-intro">
+            Explore worlds assembled in Scene Harbor Studio and see how light, weather and events change each one.
+          </p>
+          <div class="opening-links">
+            <a class="explore" id="browse" href="#builder">Explore worlds <span aria-hidden="true">↓</span></a>
+            <a id="make-link" href="#studio">Build a wallpaper <span aria-hidden="true">↘</span></a>
+          </div>
+        </div>
+        <picture class="opening-art" aria-hidden="true">
+          <source media="(max-width: 650px)" srcset="images/builder/orbit-blue-hour-thumb.jpg" />
+          <img src="images/builder/orbit-blue-hour.jpg" width="960" height="540" alt="" fetchpriority="high" />
+        </picture>
+      </div>
       <nav id="chapters" aria-label="Gallery sections"></nav>
-      <section aria-labelledby="title" id="seasons"></section>
+      <section aria-labelledby="builder-title" id="builder">
+        <h2 id="builder-title">Worlds and scenes</h2>
+        <div id="world-links" class="world-links"></div>
+      </section>
+      <section aria-labelledby="title" id="seasons">
+        <h2 id="title">Quiet Bay through the seasons</h2>
+        <p id="intro">
+          Follow a season from dawn to night, or look down a column to watch the landscape change.
+        </p>
+      </section>
       <h2 id="events">Weather and celebrations</h2>
       <section aria-labelledby="events" id="special"></section>
+      <div id="bay-matrices"></div>
+      <section id="studio" aria-labelledby="studio-title">
+        <div>
+          <h2 id="studio-title">Build in Scene Harbor Studio</h2>
+          <p id="studio-intro">Download a Windows release and open Scene Harbor Studio. Start from a world in the library or arrange blocks on a blank canvas. Set the weather and time of day, add events and export your scene for Wallpaper Engine.</p>
+        </div>
+        <div class="studio-links">
+          <a id="studio-download" href="https://github.com/kostin-ak/scene-harbor/releases">Download Scene Harbor <span aria-hidden="true">↗</span></a>
+          <a id="studio-guide" href="https://github.com/kostin-ak/scene-harbor/blob/main/docs/guide.en.md">Studio guide <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
     </main>
     <footer>
-      <span>© 2026 Alex Kostin</span
-      ><a id="download" href="https://github.com/kostin-ak/quiet-bay/releases">Download Quiet Bay ↓</a>
+      <span>© 2026 Alex Kostin</span>
+      <a id="download" href="https://github.com/kostin-ak/scene-harbor/releases">Scene Harbor releases <span aria-hidden="true">↗</span></a>
     </footer>
-    <dialog aria-labelledby="caption">
+    <dialog id="still-dialog" aria-labelledby="caption">
       <div class="viewer">
         <div class="toolbar">
           <h2 id="caption" aria-live="polite"></h2>
@@ -58,15 +104,45 @@
           </button>
         </div>
         <img id="large" alt="" />
+        <p id="caption-detail" hidden></p>
         <div class="controls">
           <button id="prev">
             <svg viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8" /></svg>
           </button>
           <span id="hint">Use the arrow keys to browse</span>
+          <button type="button" id="view-live" aria-haspopup="dialog" hidden>Open live scene</button>
           <button id="next">
             <svg viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8" /></svg>
           </button>
         </div>
+      </div>
+    </dialog>
+    <dialog id="live-dialog" aria-labelledby="live-title">
+      <div class="live-heading">
+        <h2 id="live-title">Live preview</h2>
+        <button id="live-close" type="button" aria-label="Close live preview">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6" /></svg>
+        </button>
+      </div>
+      <div class="live-content">
+        <div class="live-controls">
+          <label class="live-field" for="live-world"><span id="live-world-label">World</span><select id="live-world"></select></label>
+          <label class="live-field" for="live-light"><span id="live-light-label">Time of day</span><select id="live-light"></select></label>
+          <label class="live-field" for="live-weather"><span id="live-weather-label">Weather</span><select id="live-weather"></select></label>
+          <label class="live-field" for="live-season"><span id="live-season-label">Season</span><select id="live-season"></select></label>
+          <label class="live-field" for="live-episode"><span id="live-episode-label">Story</span><select id="live-episode"></select></label>
+          <div class="live-tools">
+            <button type="button" id="live-replay">Replay</button>
+            <button type="button" id="live-pause">Pause</button>
+            <button type="button" id="live-focus" hidden>Full scene</button>
+            <button type="button" id="live-share">Copy link</button>
+          </div>
+          <button type="button" id="live-restore" hidden>Restore story conditions</button>
+          <input id="live-url" type="text" aria-label="Link to story" readonly hidden />
+          <p id="live-hint" aria-live="polite"></p>
+          <p id="live-keyboard">Press Esc to close.</p>
+        </div>
+        <div id="live-stage" class="live-stage"></div>
       </div>
     </dialog>
   </body>
