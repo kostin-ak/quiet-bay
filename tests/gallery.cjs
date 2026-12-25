@@ -257,6 +257,13 @@ async function checkStillToLive(page, lang) {
     await running.waitFor({ state: 'attached' });
     assert.equal(await running.getAttribute('lang'), lang);
   }
+  for (const paused of [false, true]) {
+    if (paused) await page.locator('#live-pause').click();
+    const clipped = await page.locator('.live-tools button:visible').evaluateAll(buttons =>
+      buttons.filter(b => b.scrollWidth > b.clientWidth || b.scrollHeight > b.clientHeight ||
+        b.clientWidth < 90).map(b => b.id));
+    assert.deepEqual(clipped, [], 'Live controls must fit both languages');
+  }
   await page.locator('#live-close').click();
   await frame.waitFor({ state: 'detached' });
   assert.equal(await tile.evaluate(el => el === document.activeElement), true);
